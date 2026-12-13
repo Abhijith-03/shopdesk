@@ -14,15 +14,17 @@ import argparse
 import random
 import sqlite3
 import sys
-from datetime import date, datetime, time, timedelta
+from datetime import datetime, time, timedelta
 from pathlib import Path
 
-RANDOM_SEED = 42
-REFERENCE_DATE = date(2026, 12, 12)  # the store's "today"
+from shopdesk.settings import get_settings
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RANDOM_SEED = 42
+# The store's "today" and the DB location come from settings, so the seed data and the
+# tools' policy checks always agree on what "N days ago" means.
+REFERENCE_DATE = get_settings().reference_date
+DEFAULT_DB_PATH = get_settings().db_path
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "shopdesk.db"
 
 NUM_CUSTOMERS = 50
 NUM_RANDOM_ORDERS = 200
@@ -146,7 +148,7 @@ def seed(db_path: Path) -> sqlite3.Connection:
 def print_summary(conn: sqlite3.Connection) -> None:
     print(f"Seeded database (REFERENCE_DATE = {REFERENCE_DATE.isoformat()}, seed = {RANDOM_SEED})")
     print("\nRows per table:")
-    for table in ("customers", "orders", "returns", "refunds", "handoffs"):
+    for table in ("customers", "orders", "returns", "refunds", "handoffs", "conversations"):
         (count,) = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
         print(f"  {table:<10} {count:>4}")
     print("\nOrders by status:")

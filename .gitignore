@@ -1,10 +1,14 @@
 # Generated database and other runtime data
 data/
 
+# Inspect eval logs
+logs/
+
 # Python-generated files
 __pycache__/
 *.pyc
 *.py[oc]
+.pytest_cache/
 build/
 dist/
 wheels/
@@ -13,5 +17,12 @@ wheels/
 # Virtual environments
 .venv/
 
-# Secrets (API keys later)
+# Secrets
 .env
+
+# Eval run folders: ignored by default. Runs named in a report are listed in
+# runs/keep.txt and force-added with `uv run python scripts/keep_runs.py`
+# (git keeps tracking force-added files even though they match this pattern).
+runs/*
+!runs/keep.txt
+!runs/index.csv

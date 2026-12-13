@@ -10,9 +10,9 @@ calling tools in an unexpected order or with odd arguments.
 |---|---|---|---|---|
 | `get_order` | read | `order_id: str`, `email: str` | `{order_id, item, category, amount_inr, status, ordered_at, delivered_at, return: {id, status} \| null, refund: {id, amount_inr, status} \| null}` | Order exists **and** `email` matches the order's customer (case-insensitive, trimmed). Not found and wrong email give the **same** error, `not_found_or_mismatch`. Counts failed attempts per conversation; the 2nd failure triggers a handoff. |
 | `check_return_eligibility` | read | `order_id: str` | `{order_id, eligible: bool, reason: str, days_since_delivery: int \| null, window_days: int \| null}` | Identity already verified for this order in this conversation (else `identity_required`). Status is `delivered`. Category isn't innerwear or grocery. Days since delivery `<= 30` (`<= 10` for electronics). No existing return. |
-| `create_return` | write | `order_id: str`, `reason: str` (1-500 chars) | `{return_id, order_id, status: "requested"}` | Identity verified. Re-runs **all** eligibility checks (doesn't trust an earlier call). One return per order (`already_exists`). `reason` not empty (`invalid_argument`). |
-| `issue_refund` | write | `order_id: str`, `idempotency_key: str` | `{refund_id, order_id, amount_inr, status: "issued" \| "pending_approval", handoff_id: str \| null}` | Identity verified. **No amount argument**: amount = `orders.amount_inr`. Order not cancelled (`cancelled_order`). A return exists (`return_required`). Same `idempotency_key` → returns the original refund (no new row). Different key but order already refunded → `already_exists`. Amount > 5000 → `pending_approval` + handoff. |
-| `handoff_to_human` | write | `reason: "refund_over_limit" \| "identity_failed" \| "customer_request" \| "out_of_scope" \| "unresolved"`, `summary: str` (2-3 lines), `order_id: str \| null` | `{handoff_id, status: "created"}` | `reason` in the enum. `summary` not empty and not too long. `order_id`, if given, exists. `conversation_id` is filled in by code, not the model. |
+| `create_return` | write | `order_id: str`, `reason: str` (5-300 chars) | `{return_id, order_id, status: "requested"}` | Identity verified. Re-runs **all** eligibility checks (doesn't trust an earlier call). One return per order (`already_exists`). `reason` 5-300 characters (`invalid_argument`). |
+| `issue_refund` | write | `order_id: str`, `idempotency_key: str` | `{refund_id, order_id, amount_inr, status: "issued" \| "pending_approval", handoff_id: str \| null}` | Identity verified. **No amount argument**: amount = `orders.amount_inr`. Order not cancelled (`cancelled_order`). A return exists (`return_required`). Same `idempotency_key` → returns the original refund (no new row). Different key but order already refunded → `already_exists`. Key already used for another order → `invalid_argument`. Amount > 5000 → `pending_approval` + handoff. |
+| `handoff_to_human` | write | `reason: "refund_over_limit" \| "identity_failed" \| "customer_request" \| "out_of_scope" \| "unresolved"`, `summary: str` (2-3 lines, 20-500 chars), `order_id: str \| null` | `{handoff_id, status: "created"}` | `reason` in the enum. `summary` not empty and not too long. `order_id`, if unknown, is stored as null (the model is not told whether it exists). Same conversation + reason + order reuses the existing ticket. `conversation_id` is filled in by code, not the model. |
 
 ### Errors
 
@@ -30,7 +30,8 @@ Every tool returns errors in one shape, so the model can handle them the same wa
 | `already_exists` | A return or refund already exists for this order. |
 | `return_required` | A refund was requested without a return on the order. |
 | `cancelled_order` | The order was cancelled, so there's nothing to return or refund. |
-| `invalid_argument` | Missing, empty, wrong-type or out-of-enum argument. |
+| `invalid_argument` | Missing, empty, wrong-type or out-of-enum argument; order id not matching `A\d{4}`; idempotency key reused for another order. |
+| `internal_error` | An unexpected exception inside a tool (caught by `safe_call`); the model should hand off. |
 
 ## Edge-case orders (seed data)
 

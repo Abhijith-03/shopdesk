@@ -1,0 +1,23 @@
+{
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/data/**": true,
+    "**/logs/**": true,
+    "**/runs/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/data": true,
+    "**/logs": true,
+    "**/runs": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "terminal.integrated.scrollback": 2000
+}

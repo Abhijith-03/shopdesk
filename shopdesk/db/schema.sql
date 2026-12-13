@@ -39,10 +39,11 @@ CREATE TABLE IF NOT EXISTS returns (
 );
 
 -- refunds: money going back to the customer. The amount is copied from the order by code,
--- never chosen by the model. idempotency_key makes "issue refund" safe to retry.
+-- never chosen by the model. idempotency_key makes "issue refund" safe to retry, and
+-- UNIQUE(order_id) is a last line of defence for "one refund per order" (the tool checks first).
 CREATE TABLE IF NOT EXISTS refunds (
     id               TEXT PRIMARY KEY,          -- F0001, F0002, ...
-    order_id         TEXT NOT NULL REFERENCES orders(id),
+    order_id         TEXT NOT NULL UNIQUE REFERENCES orders(id),
     amount_inr       INTEGER NOT NULL CHECK (amount_inr > 0),
     idempotency_key  TEXT NOT NULL UNIQUE,
     status           TEXT NOT NULL CHECK (status IN ('issued','pending_approval')),
@@ -59,5 +60,15 @@ CREATE TABLE IF NOT EXISTS handoffs (
     created_at       TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_id);
-CREATE INDEX IF NOT EXISTS idx_refunds_order   ON refunds(order_id);
+-- conversations: one row per chat. state = ConversationState as JSON (who is verified,
+-- failed attempts); messages = the model message history as JSON, so a chat can resume.
+CREATE TABLE IF NOT EXISTS conversations (
+    id          TEXT PRIMARY KEY,
+    state       TEXT NOT NULL,                  -- JSON
+    messages    TEXT NOT NULL,                  -- JSON (Pydantic AI message history)
+    created_at  TEXT NOT NULL,
+    updated_at  TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_orders_customer       ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_handoffs_conversation ON handoffs(conversation_id);
