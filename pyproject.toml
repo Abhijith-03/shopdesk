@@ -1,0 +1,10 @@
+[project]
+name = "shopdesk"
+version = "0.1.0"
+description = "ShopDesk: a customer-support agent for a small online store (orders, returns, refunds)."
+readme = "README.md"
+authors = [
+    { name = "Abhijith-03" }
+]
+requires-python = ">=3.12"
+dependencies = []
