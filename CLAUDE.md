@@ -306,10 +306,10 @@ Done when: all documents exist and every phase is ticked.
 ## 10. Progress
 
 - [x] P1 · Agent core
-- [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs blocked: Ollama not installed, see reports/P2.md)
+- [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs pending: Ollama installed but no model downloaded yet, see reports/P2.md)
 - [ ] P3 · Knowledge and tracing (built and checked with the JSONL trace fallback; Langfuse not run: needs ~16 GB RAM, see reports/P3.md)
 - [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels and judge agreement still TODO)
-- [ ] P5 · Safety and production (built and checked: 201 tests, 20/20 parallel conversations, retried refund pays once, multi-turn 0.99; Docker run waits for the owner's go-ahead, see reports/P5.md)
+- [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
 - [ ] P6 · Safety and performance evals
 - [ ] P7 · CI gate
 - [ ] P8 · Monitoring and grader gaming
