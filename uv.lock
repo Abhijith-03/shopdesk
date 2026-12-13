@@ -2592,8 +2592,9 @@ wheels = [
 name = "shopdesk"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["dev", "evals"]
 dependencies = [
-    { name = "inspect-ai" },
+    { name = "fastapi" },
     { name = "model2vec" },
     { name = "numpy" },
     { name = "opentelemetry-exporter-otlp-proto-http" },
@@ -2601,16 +2602,21 @@ dependencies = [
     { name = "pydantic-ai-slim", extra = ["openai"] },
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
 dev = [
+    { name = "httpx" },
     { name = "pytest" },
+]
+evals = [
+    { name = "inspect-ai" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "inspect-ai", specifier = ">=0.3.297" },
+    { name = "fastapi", specifier = "==0.168.0" },
     { name = "model2vec", specifier = ">=0.13.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.46.1" },
@@ -2618,10 +2624,15 @@ requires-dist = [
     { name = "pydantic-ai-slim", extras = ["openai"], specifier = "==2.81.0" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "python-dotenv", specifier = "==1.2.4" },
+    { name = "uvicorn", specifier = "==0.56.0" },
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = "==9.2.0" }]
+dev = [
+    { name = "httpx", specifier = "==0.29.0" },
+    { name = "pytest", specifier = "==9.2.0" },
+]
+evals = [{ name = "inspect-ai", specifier = "==0.3.297" }]
 
 [[package]]
 name = "shortuuid"

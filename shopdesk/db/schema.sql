@@ -57,6 +57,7 @@ CREATE TABLE IF NOT EXISTS handoffs (
     order_id         TEXT REFERENCES orders(id),  -- nullable: not every handoff is about an order
     reason           TEXT NOT NULL,
     summary          TEXT NOT NULL,
+    summary_by       TEXT NOT NULL DEFAULT 'model',  -- 'model' or 'code' (template, P5 rewrites)
     created_at       TEXT NOT NULL
 );
 

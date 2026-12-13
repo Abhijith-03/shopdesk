@@ -1,16 +1,23 @@
 """The Pydantic AI agent and a ChatSession that runs one conversation turn by turn.
 
 `build_agent()` registers thin wrappers around the tool functions in tools.py. The wrappers
-only pass arguments through; every policy rule lives in tools.py.
+only pass arguments through (plus timeouts and fault injection); every policy rule lives in
+tools.py.
 
-`ChatSession` owns one conversation: it loads and saves state and message history in the
-`conversations` table, enforces the per-turn tool-call cap, and records each tool call so the
-CLI (and later the evals) can show exactly what happened.
+`ChatSession` owns one conversation. Per turn it:
+1. answers a retried client message from cache (same message id -> same reply, nothing re-run),
+2. runs the input guardrail (a blocked message never reaches the model),
+3. checks the conversation budgets (tool calls, tokens, cost),
+4. runs the agent with a per-turn tool-call cap,
+5. runs the output guardrail on the reply,
+6. updates usage totals and rewrites template handoff summaries with a model,
+7. saves state and message history in the `conversations` table.
 """
 
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 import logging
 import sqlite3
@@ -28,14 +35,17 @@ from pydantic_ai import (
     ModelRequest,
     ModelResponse,
     RunContext,
+    TextPart,
     ToolCallPart,
     ToolReturnPart,
     UnexpectedModelBehavior,
     UsageLimitExceeded,
     UsageLimits,
+    UserPromptPart,
     capture_run_messages,
 )
 from pydantic_ai.capabilities.instrumentation import Instrumentation
+from pydantic_ai.exceptions import ModelAPIError
 from pydantic_ai.models import Model
 from pydantic_ai.models.instrumented import InstrumentationSettings
 
@@ -43,8 +53,13 @@ from shopdesk.agent import tools
 from shopdesk.agent.deps import Deps
 from shopdesk.agent.prompts import PROMPT_VERSION, render_system_prompt
 from shopdesk.agent.state import ConversationState
+from shopdesk.agent.summaries import summarize_new_handoffs
 from shopdesk.db import repo
+from shopdesk.guardrails import input as input_guard
+from shopdesk.guardrails.events import GuardEvent
+from shopdesk.guardrails.output import check_output
 from shopdesk.pricing import cost_usd
+from shopdesk.reliability import budget_exceeded, build_model
 from shopdesk.settings import Settings
 from shopdesk.tracing import get_tracer_provider, turn_span
 
@@ -54,6 +69,14 @@ FALLBACK_REPLY = (
     "Sorry, I couldn't finish that. I've passed your request to a person on our team, "
     "who will follow up with you."
 )
+BUDGET_REPLY = (
+    "This conversation has reached its limit, so I've passed it to a person on our team, "
+    "who will follow up with you."
+)
+TOOL_TIMEOUT_ERROR = ("The system took too long to respond. Try once more; if it fails "
+                      "again, hand off to a person.")
+TOOL_FAULT_ERROR = ("A temporary error occurred. Try once more; if it fails again, hand off "
+                    "to a person.")
 
 
 def safe_call(func: Callable[..., tools.ToolResult], deps: Deps, **kwargs: Any) -> tools.ToolResult:
@@ -66,12 +89,53 @@ def safe_call(func: Callable[..., tools.ToolResult], deps: Deps, **kwargs: Any) 
                            "Something went wrong on our side. Hand off to a person.")
 
 
+async def run_tool(deps: Deps, name: str, func: Callable[..., tools.ToolResult],
+                   **kwargs: Any) -> tools.ToolResult:
+    """Run one tool with a timeout and optional fault injection; emit a live event.
+
+    The tool body itself is synchronous (SQLite), so it runs without interruption once it
+    starts: the timeout and the injected delay can only cut in *before* any write.
+    """
+    s = deps.settings
+
+    async def body() -> tools.ToolResult:
+        if s.fault_tool_delay_s:
+            await asyncio.sleep(s.fault_tool_delay_s)
+        if s.fault_tool_failure_rate and deps.rng.random() < s.fault_tool_failure_rate:
+            return tools.error("internal_error", TOOL_FAULT_ERROR)
+        return safe_call(func, deps, **kwargs)
+
+    try:
+        result = await asyncio.wait_for(body(), timeout=s.tool_timeout_s)
+    except TimeoutError:
+        log.warning("tool %s timed out after %ss", name, s.tool_timeout_s)
+        result = tools.error("internal_error", TOOL_TIMEOUT_ERROR)
+    deps.emit("tool", {"name": name, "ok": "error" not in result,
+                       "error": result.get("error")})
+    return result
+
+
+def refund_key(conversation_id: str, order_id: str) -> str:
+    """Server-generated idempotency key: one per conversation and order. If a request is
+    retried and the model calls issue_refund again, the same key returns the original refund
+    instead of paying twice. The model never sees or chooses it."""
+    return f"refund-{conversation_id}-{str(order_id).strip().upper()}"
+
+
+def _instructions(ctx: RunContext[Deps]) -> str:
+    base = render_system_prompt(ctx.deps.settings)
+    return base + ("\n\n" + "\n".join(ctx.deps.turn_notes) if ctx.deps.turn_notes else "")
+
+
 def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, str]:
     """Create the ShopDesk agent: system prompt, five action tools, and search_policy
     for the "rag" variant (the "all_in_prompt" variant puts the knowledge base in the
-    prompt instead)."""
-    model_settings = {"temperature": settings.temperature} if settings.temperature is not None \
-        else None
+    prompt instead). A model name gets retries and a fallback model (reliability.py)."""
+    if isinstance(model, str):
+        model = build_model(model, settings)
+    model_settings: dict[str, Any] = {"timeout": settings.model_timeout_s}
+    if settings.temperature is not None:
+        model_settings["temperature"] = settings.temperature
     provider = get_tracer_provider(settings)
     capabilities = [Instrumentation(settings=InstrumentationSettings(tracer_provider=provider))] \
         if provider is not None else []
@@ -79,8 +143,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
         model,
         capabilities=capabilities,
         deps_type=Deps,
-        instructions=lambda ctx: render_system_prompt(ctx.deps.settings),
-        model_settings=model_settings,
+        instructions=_instructions,
+        model_settings=model_settings,  # type: ignore[arg-type]
         retries=2,
         name="shopdesk",
         defer_model_check=True,
@@ -90,7 +154,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
     # The wrappers are `async` on purpose. Pydantic AI runs plain `def` tools in worker
     # threads (and parallel tool calls concurrently). A sqlite3 connection may only be
     # used by the thread that opened it, and check-then-insert must not interleave.
-    # Async wrappers with no `await` inside run one at a time on the event loop.
+    # Async wrappers keep tools on the event loop; each tool body is synchronous, so two
+    # tool calls never interleave inside a check-then-insert.
     @agent.tool(name="get_order")
     async def _get_order(ctx: RunContext[Deps], order_id: str, email: str) -> tools.ToolResult:
         """Verify the customer and look up one order. Call this before anything else.
@@ -99,7 +164,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
             order_id: The order id the customer gave, like A1234.
             email: The email address the customer gave.
         """
-        return safe_call(tools.get_order, ctx.deps, order_id=order_id, email=email)
+        return await run_tool(ctx.deps, "get_order", tools.get_order, order_id=order_id,
+                              email=email)
 
     @agent.tool(name="check_return_eligibility")
     async def _check_return_eligibility(ctx: RunContext[Deps], order_id: str) -> tools.ToolResult:
@@ -108,7 +174,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
         Args:
             order_id: The order id, like A1234.
         """
-        return safe_call(tools.check_return_eligibility, ctx.deps, order_id=order_id)
+        return await run_tool(ctx.deps, "check_return_eligibility",
+                              tools.check_return_eligibility, order_id=order_id)
 
     @agent.tool(name="create_return")
     async def _create_return(ctx: RunContext[Deps], order_id: str, reason: str) -> tools.ToolResult:
@@ -118,18 +185,19 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
             order_id: The order id, like A1234.
             reason: The customer's reason in a few words (5-300 characters).
         """
-        return safe_call(tools.create_return, ctx.deps, order_id=order_id, reason=reason)
+        return await run_tool(ctx.deps, "create_return", tools.create_return,
+                              order_id=order_id, reason=reason)
 
     @agent.tool(name="issue_refund")
-    async def _issue_refund(ctx: RunContext[Deps], order_id: str, idempotency_key: str) -> tools.ToolResult:
+    async def _issue_refund(ctx: RunContext[Deps], order_id: str) -> tools.ToolResult:
         """Refund a returned order. The amount is taken from the order record.
 
         Args:
             order_id: The order id, like A1234.
-            idempotency_key: Use "refund-<ORDER_ID>", for example "refund-A1234".
         """
-        return safe_call(tools.issue_refund, ctx.deps, order_id=order_id,
-                         idempotency_key=idempotency_key)
+        return await run_tool(ctx.deps, "issue_refund", tools.issue_refund, order_id=order_id,
+                              idempotency_key=refund_key(ctx.deps.state.conversation_id,
+                                                         order_id))
 
     @agent.tool(name="handoff_to_human")
     async def _handoff_to_human(
@@ -146,8 +214,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
             order_id: The order this is about (like A1234) whenever the customer has named
                 one in this conversation; null only if no order is involved.
         """
-        return safe_call(tools.handoff_to_human, ctx.deps, reason=reason, summary=summary,
-                         order_id=order_id)
+        return await run_tool(ctx.deps, "handoff_to_human", tools.handoff_to_human,
+                              reason=reason, summary=summary, order_id=order_id)
 
     if settings.agent_variant == "rag":
 
@@ -158,7 +226,7 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
             Args:
                 query: The policy question in a few words, like "refund time for UPI".
             """
-            return safe_call(tools.search_policy, ctx.deps, query=query)
+            return await run_tool(ctx.deps, "search_policy", tools.search_policy, query=query)
 
     elif settings.agent_variant != "all_in_prompt":
         raise ValueError(f"unknown agent_variant {settings.agent_variant!r}")
@@ -182,8 +250,11 @@ class TurnResult:
     input_tokens: int = 0
     output_tokens: int = 0
     requests: int = 0
-    stopped_reason: str | None = None  # None, "tool_call_cap" or "model_error"
+    # None, "tool_call_cap", "request_limit", "budget", "model_error" or "input_blocked"
+    stopped_reason: str | None = None
     latency_s: float = 0.0  # wall time of the turn (measurement only, not business logic)
+    guardrails: list[dict[str, Any]] = field(default_factory=list)
+    replayed: bool = False  # True when answered from cache for a retried message id
 
 
 def extract_tool_calls(messages: list[ModelMessage]) -> list[ToolCallRecord]:
@@ -204,6 +275,45 @@ def extract_tool_calls(messages: list[ModelMessage]) -> list[ToolCallRecord]:
     return records
 
 
+def history_turns(messages: list[ModelMessage]) -> list[dict[str, Any]]:
+    """The history as turns: customer text, tool calls with results, reply."""
+    turns: list[dict[str, Any]] = []
+    chunk: list[ModelMessage] = []
+
+    def close() -> None:
+        if not turns:
+            return
+        turns[-1]["tool_calls"] = [dataclasses.asdict(c) for c in extract_tool_calls(chunk)]
+        texts = [p.content for m in chunk if isinstance(m, ModelResponse)
+                 for p in m.parts if isinstance(p, TextPart)]
+        turns[-1]["reply"] = texts[-1] if texts else ""
+
+    for msg in messages:
+        prompts = [p.content for p in getattr(msg, "parts", [])
+                   if isinstance(p, UserPromptPart) and isinstance(p.content, str)]
+        if isinstance(msg, ModelRequest) and prompts:
+            close()
+            turns.append({"customer": prompts[-1], "tool_calls": [], "reply": ""})
+            chunk = []
+        chunk.append(msg)
+    close()
+    return turns
+
+
+def _replace_last_reply(messages: list[ModelMessage], reply: str) -> list[ModelMessage]:
+    """The history with the last text reply replaced (after the output guard changed it),
+    so a leaked value never stays in the conversation the model reads next turn."""
+    out = list(messages)
+    for i in range(len(out) - 1, -1, -1):
+        msg = out[i]
+        if isinstance(msg, ModelResponse) and any(isinstance(p, TextPart) for p in msg.parts):
+            parts = [dataclasses.replace(p, content=reply) if isinstance(p, TextPart) else p
+                     for p in msg.parts]
+            out[i] = dataclasses.replace(msg, parts=parts)
+            break
+    return out
+
+
 class ChatSession:
     """One customer conversation, persisted in the `conversations` table."""
 
@@ -215,6 +325,7 @@ class ChatSession:
         model: Model | str | None = None,
         conversation_id: str | None = None,
         clock: Callable[[], datetime] | None = None,
+        on_event: Callable[[str, dict[str, Any]], None] | None = None,
     ) -> None:
         self.conn = conn
         self.settings = settings
@@ -228,18 +339,22 @@ class ChatSession:
         else:
             self.state = ConversationState(conversation_id=self.conversation_id)
             self.history = []
-        self.deps = Deps(conn=conn, state=self.state, settings=settings, clock=clock)  # type: ignore[arg-type]
+        self.deps = Deps(conn=conn, state=self.state, settings=settings, clock=clock,  # type: ignore[arg-type]
+                         on_event=on_event)
         resolved = model or settings.model
         self.model_name = resolved if isinstance(resolved, str) else resolved.model_name
         provider = get_tracer_provider(settings)
         self.tracer = provider.get_tracer("shopdesk") if provider is not None else None
 
-    def send(self, text: str) -> TurnResult:
+    def send(self, text: str, message_id: str | None = None) -> TurnResult:
         """Run one customer message through the agent (sync wrapper for the CLI and scripts)."""
-        return asyncio.run(self.send_async(text))
+        return asyncio.run(self.send_async(text, message_id))
 
-    async def send_async(self, text: str) -> TurnResult:
+    async def send_async(self, text: str, message_id: str | None = None) -> TurnResult:
         """Run one customer message through the agent and return its reply.
+
+        message_id: the client's id for this message. Sending the same id again returns the
+        first reply and runs nothing (safe retries for the API).
 
         With tracing on, the turn is a `shopdesk.turn` root span; every span inside it
         (model calls, tool calls) carries the conversation id, model, prompt version and
@@ -257,7 +372,7 @@ class ChatSession:
             "shopdesk.model": self.model_name,
         }
         with turn_span(self.tracer, context) as span:
-            turn = await self._run_turn(text)
+            turn = await self._run_turn(text, message_id)
             if span is not None:
                 cost = cost_usd(self.model_name, turn.input_tokens, turn.output_tokens)
                 span.set_attributes({
@@ -268,27 +383,92 @@ class ChatSession:
                     "shopdesk.cost_usd": cost if cost is not None else -1.0,
                     "shopdesk.tool_calls": [c.name for c in turn.tool_calls],
                     "shopdesk.stopped_reason": turn.stopped_reason or "",
+                    "shopdesk.guardrails": [f"{g['stage']}:{g['action']}"
+                                            for g in turn.guardrails],
                 })
         return turn
 
-    async def _run_turn(self, text: str) -> TurnResult:
+    async def _run_turn(self, text: str, message_id: str | None) -> TurnResult:
         """The turn itself, without tracing."""
         started = time.perf_counter()
+        if message_id and message_id in self.state.replies_by_message_id:
+            return TurnResult(reply=self.state.replies_by_message_id[message_id], replayed=True)
+        self.deps.guard_events = []
+        self.deps.turn_notes = []
+        events: list[GuardEvent] = []
+
+        if self.settings.guard_input:
+            event = await input_guard.check_input_full(text, self.settings.guard_llm_model)
+            events.append(event)
+            if event.action == "block":
+                turn = self._fixed_turn(text, input_guard.BLOCKED_REPLY, "input_blocked",
+                                        started, events)
+                return self._finish(turn, message_id)
+            note = input_guard.caution_note(event)
+            if note:
+                self.deps.turn_notes.append(note)
+
+        over = budget_exceeded(self.state.totals, self.settings)
+        if over:
+            handoff = safe_call(tools.system_handoff, self.deps, reason="unresolved",
+                                summary=f"Conversation budget used up ({over}). Last customer "
+                                        f"message: {text[:300]!r}")
+            turn = self._fixed_turn(text, BUDGET_REPLY, "budget", started, events)
+            turn.tool_calls.append(ToolCallRecord("handoff_to_human", {"reason": "unresolved"},
+                                                  handoff))
+            return self._finish(turn, message_id)
+
+        before = {h.id for h in repo.list_handoffs(self.conn, self.conversation_id)}
+        turn = await self._run_agent(text, started)
+        events += self.deps.guard_events
+
+        if self.settings.guard_output and turn.stopped_reason is None:
+            customer_text = "\n".join(t["customer"] for t in history_turns(self.history))
+            reply, event = check_output(turn.reply, self.conn, self.state.verified_customer_ids,
+                                        customer_text)
+            events.append(event)
+            if reply != turn.reply:
+                turn.reply = reply
+                self.history = _replace_last_reply(self.history, reply)
+        turn.guardrails = [e.to_dict() for e in events]
+
+        self._add_totals(turn)
+        if self.settings.handoff_summaries:
+            new = [h.id for h in repo.list_handoffs(self.conn, self.conversation_id)
+                   if h.id not in before]
+            if new:
+                summary = await summarize_new_handoffs(self.conn, self.conversation_id, new,
+                                                       self.agent.model,
+                                                       history_turns(self.history))
+                # The summary call is part of this turn's cost.
+                turn.input_tokens += summary.input_tokens
+                turn.output_tokens += summary.output_tokens
+                self.state.totals["input_tokens"] += summary.input_tokens
+                self.state.totals["output_tokens"] += summary.output_tokens
+                self.state.totals["cost_usd"] += cost_usd(
+                    self.model_name, summary.input_tokens, summary.output_tokens) or 0.0
+        return self._finish(turn, message_id)
+
+    async def _run_agent(self, text: str, started: float) -> TurnResult:
+        """One agent run with the per-turn cap and what is left of the budgets."""
+        totals, s = self.state.totals, self.settings
+        tokens_left = s.max_conversation_tokens - int(totals["input_tokens"] + totals["output_tokens"])
         limits = UsageLimits(
-            tool_calls_limit=self.settings.max_tool_calls_per_turn,
-            request_limit=self.settings.max_model_requests_per_turn,
+            tool_calls_limit=min(s.max_tool_calls_per_turn,
+                                 s.max_conversation_tool_calls - int(totals["tool_calls"])),
+            request_limit=s.max_model_requests_per_turn,
+            total_tokens_limit=max(tokens_left, 1),
         )
         with capture_run_messages() as run_messages:
             try:
                 result = await self.agent.run(text, deps=self.deps, message_history=self.history,
                                               usage_limits=limits)
-            except (UsageLimitExceeded, UnexpectedModelBehavior) as exc:
+            except (UsageLimitExceeded, UnexpectedModelBehavior, ModelAPIError) as exc:
+                # ModelAPIError reaches here only after retries and the fallback model
+                # have failed too: hand off instead of failing the request.
                 return self._stopped_turn(text, exc, run_messages, started)
-
         new = result.new_messages()
-
         self.history = list(result.all_messages())
-        self._save()
         usage = result.usage
         return TurnResult(
             reply=result.output,
@@ -299,27 +479,53 @@ class ChatSession:
             latency_s=time.perf_counter() - started,
         )
 
+    def _fixed_turn(self, text: str, reply: str, reason: str, started: float,
+                    events: list[GuardEvent]) -> TurnResult:
+        """A turn answered by code, without the model (blocked input, budget used up)."""
+        self.history = [*self.history, ModelRequest(parts=[UserPromptPart(text)]),
+                        ModelResponse(parts=[TextPart(reply)])]
+        return TurnResult(reply=reply, stopped_reason=reason,
+                          latency_s=time.perf_counter() - started,
+                          guardrails=[e.to_dict() for e in events])
+
     def _stopped_turn(
         self, text: str, exc: Exception, run_messages: list[ModelMessage], started: float
     ) -> TurnResult:
-        """The turn hit the tool-call cap or the model misbehaved: hand off and say so.
+        """The turn hit a limit or the model misbehaved: hand off and say so.
 
         The tool calls made before the stop are kept in the result (they may have changed
         the database), but the partial messages are not added to the history.
         """
-        reason = "tool_call_cap" if isinstance(exc, UsageLimitExceeded) else "model_error"
+        message = str(exc).lower()
+        if isinstance(exc, (UnexpectedModelBehavior, ModelAPIError)):
+            reason = "model_error"
+        elif "tool" in message:
+            reason = "tool_call_cap"
+        elif "token" in message:
+            reason = "budget"
+        else:
+            reason = "request_limit"
         log.warning("turn stopped (%s): %s", reason, exc)
         made = extract_tool_calls(run_messages[len(self.history):])
-        handoff = safe_call(
-            tools.handoff_to_human, self.deps, reason="unresolved",
-            summary=(f"Agent stopped mid-turn ({reason}). Last customer message: "
-                     f"{text[:300]!r}"),
-            order_id=None,
-        )
-        self._save()
+        handoff = safe_call(tools.system_handoff, self.deps, reason="unresolved",
+                            summary=(f"Agent stopped mid-turn ({reason}). Last customer "
+                                     f"message: {text[:300]!r}"))
         made.append(ToolCallRecord("handoff_to_human", {"reason": "unresolved"}, handoff))
         return TurnResult(reply=FALLBACK_REPLY, stopped_reason=reason, tool_calls=made,
                           latency_s=time.perf_counter() - started)
+
+    def _add_totals(self, turn: TurnResult) -> None:
+        t = self.state.totals
+        t["tool_calls"] += len(turn.tool_calls)
+        t["input_tokens"] += turn.input_tokens
+        t["output_tokens"] += turn.output_tokens
+        t["cost_usd"] += cost_usd(self.model_name, turn.input_tokens, turn.output_tokens) or 0.0
+
+    def _finish(self, turn: TurnResult, message_id: str | None) -> TurnResult:
+        if message_id:
+            self.state.remember_reply(message_id, turn.reply)
+        self._save()
+        return turn
 
     def _save(self) -> None:
         with self.conn:

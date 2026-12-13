@@ -7,10 +7,12 @@ fresh database and state.
 
 from __future__ import annotations
 
+import random
 import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, time
+from typing import Any
 
 from shopdesk.agent.state import ConversationState
 from shopdesk.settings import Settings
@@ -28,10 +30,26 @@ class Deps:
     state: ConversationState
     settings: Settings
     clock: Callable[[], datetime] = field(default=None)  # type: ignore[assignment]
+    # Per-turn extras (P5): guardrail decisions made inside tools, an optional callback for
+    # live events (the API streams tool calls), and notes added to the prompt this turn.
+    guard_events: list[Any] = field(default_factory=list)
+    on_event: Callable[[str, dict[str, Any]], None] | None = None
+    turn_notes: list[str] = field(default_factory=list)
+    rng: random.Random = field(default=None)  # type: ignore[assignment]  # fault injection
 
     def __post_init__(self) -> None:
         if self.clock is None:
             self.clock = fixed_clock(self.settings)
+        if self.rng is None:  # seeded per conversation: fault injection is reproducible
+            self.rng = random.Random(self.state.conversation_id)
+
+    def emit(self, kind: str, data: dict[str, Any]) -> None:
+        """Send a live event to the listener, if any (never raises)."""
+        if self.on_event is not None:
+            try:
+                self.on_event(kind, data)
+            except Exception:  # noqa: BLE001
+                pass
 
     def policy_searcher(self):  # noqa: ANN201 - PolicySearcher (imported lazily)
         """The process-wide policy searcher for these settings (built on first use)."""

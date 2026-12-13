@@ -63,7 +63,7 @@ def test_a9001_flow_end_to_end(conn, settings):
         call("check_return_eligibility", order_id="A9001"),
         say("Your shoes can be returned. What is the reason?"),
         call("create_return", order_id="A9001", reason="Too tight at the toes"),
-        call("issue_refund", order_id="A9001", idempotency_key="refund-A9001"),
+        call("issue_refund", order_id="A9001"),
         say("Done: return created and Rs 3,200 refunded."),
     ])
     session = ChatSession(conn, settings, model=model, conversation_id="conv-a9001")

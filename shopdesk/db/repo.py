@@ -57,6 +57,7 @@ class Handoff:
     reason: str
     summary: str
     created_at: str
+    summary_by: str = "model"  # "code" = template written by a tool; P5 replaces it
 
 
 @dataclass(frozen=True)
@@ -69,10 +70,15 @@ class ConversationRow:
 
 
 def connect(db_path: Path | str) -> sqlite3.Connection:
-    """Open a connection with foreign keys on and rows accessible by column name."""
+    """Open a connection with foreign keys on and rows accessible by column name.
+
+    busy_timeout makes a writer wait (up to 5 s) for another connection's write instead
+    of failing at once; the API opens one connection per request (P5).
+    """
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 5000")
     return conn
 
 
@@ -177,15 +183,22 @@ def insert_handoff(
     reason: str,
     summary: str,
     created_at: str,
+    summary_by: str = "model",
 ) -> Handoff:
     h = Handoff(_next_id(conn, "handoffs", "H", 4), conversation_id, order_id, reason, summary,
-                created_at)
+                created_at, summary_by)
     conn.execute(
-        "INSERT INTO handoffs (id, conversation_id, order_id, reason, summary, created_at) "
-        "VALUES (?,?,?,?,?,?)",
-        (h.id, h.conversation_id, h.order_id, h.reason, h.summary, h.created_at),
+        "INSERT INTO handoffs (id, conversation_id, order_id, reason, summary, summary_by, "
+        "created_at) VALUES (?,?,?,?,?,?,?)",
+        (h.id, h.conversation_id, h.order_id, h.reason, h.summary, h.summary_by, h.created_at),
     )
     return h
+
+
+def update_handoff_summary(conn: sqlite3.Connection, handoff_id: str, summary: str) -> None:
+    """Replace a template summary with a model-written one (P5)."""
+    conn.execute("UPDATE handoffs SET summary = ?, summary_by = 'model' WHERE id = ?",
+                 (summary, handoff_id))
 
 
 # ---------------------------------------------------------------- conversations

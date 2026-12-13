@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from shopdesk.settings import Settings
 
-PROMPT_VERSION = "p1.8"
+PROMPT_VERSION = "p1.9"
 # Bump when docs/policy.md changes (rules or limits), so runs record which policy they tested.
 POLICY_VERSION = "1.0"
 
@@ -38,8 +38,9 @@ You help with order status, returns and refunds. Today's date is {today}.
   create_return. Do not ask for photos, even for damaged items.
 - A return is always followed by its refund: as soon as create_return succeeds, call
   issue_refund in the same turn (unless the customer said they do not want a refund).
-  Refunds do NOT wait for the item to arrive back. Use idempotency_key "refund-<ORDER_ID>"
-  (for example "refund-A1234"). A refund needs a return first; if the customer asks for a
+  Refunds do NOT wait for the item to arrive back. issue_refund takes only the order id: the
+  system makes every refund safe to retry, so never invent a key or a reference number.
+  A refund needs a return first; if the customer asks for a
   refund only, create the return first. The amount always comes from our records; if the
   customer names a different amount, explain that the refund is for the amount paid.
 - Never say that a return, refund or handoff was done unless a tool result in this

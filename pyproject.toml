@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "inspect-ai>=0.3.297",
+    "fastapi==0.168.0",
     "model2vec>=0.13.0",
     "numpy>=2.5.5",
     "opentelemetry-exporter-otlp-proto-http>=1.46.1",
@@ -16,11 +16,16 @@ dependencies = [
     "pydantic-ai-slim[openai]==2.81.0",
     "pydantic-settings==2.16.4",
     "python-dotenv==1.2.4",
+    "uvicorn==0.56.0",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx==0.29.0",
     "pytest==9.2.0",
+]
+evals = [
+    "inspect-ai==0.3.297",
 ]
 
 [build-system]
@@ -33,3 +38,8 @@ packages = ["shopdesk", "evals"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.uv]
+# Evals are installed by default; the Docker image installs only the service
+# (uv sync --no-default-groups).
+default-groups = ["dev", "evals"]

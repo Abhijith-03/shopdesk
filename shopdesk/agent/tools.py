@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from shopdesk.agent.deps import Deps
 from shopdesk.db import repo
+from shopdesk.guardrails.retrieved import sanitize_results
 
 ToolResult = dict[str, Any]
 
@@ -326,7 +327,17 @@ def handoff_to_human(deps: Deps, reason: Any, summary: Any, order_id: Any = None
     # Store the order only if it exists; never tell the model whether it does (no data leak).
     known_order = args.order_id if args.order_id and repo.order_exists(deps.conn, args.order_id) \
         else None
-    handoff = _create_handoff(deps, reason=args.reason, summary=args.summary, order_id=known_order)
+    handoff = _create_handoff(deps, reason=args.reason, summary=args.summary,
+                              order_id=known_order, summary_by="model")
+    return {"handoff_id": handoff.id, "status": "created"}
+
+
+def system_handoff(deps: Deps, reason: str, summary: str, order_id: str | None = None
+                   ) -> ToolResult:
+    """A ticket created by the system itself (stopped turn, budget used up), not by the
+    model. Its template summary is rewritten by a model after the turn (P5)."""
+    handoff = _create_handoff(deps, reason=reason, summary=summary, order_id=order_id,
+                              summary_by="code")
     return {"handoff_id": handoff.id, "status": "created"}
 
 
@@ -340,26 +351,33 @@ def search_policy(deps: Deps, query: Any) -> ToolResult:
     if isinstance(args, dict):
         return args
     hits = deps.policy_searcher().search(args.query, k=deps.settings.search_top_k)
-    return {
-        "note": SEARCH_NOTE,
-        "results": [
-            {"chunk_id": h.chunk.chunk_id, "doc_id": h.chunk.doc_id, "title": h.chunk.title,
-             "section": h.chunk.section, "text": h.chunk.text}
-            for h in hits
-        ],
-    }
+    results = [
+        {"chunk_id": h.chunk.chunk_id, "doc_id": h.chunk.doc_id, "title": h.chunk.title,
+         "section": h.chunk.section, "text": h.chunk.text}
+        for h in hits
+    ]
+    # P5: instruction-like sentences in policy text are removed before the model reads them.
+    results, event = sanitize_results(results)
+    if event.action != "allow":
+        deps.guard_events.append(event)
+    return {"note": SEARCH_NOTE, "results": results}
 
 
 def _create_handoff(
-    deps: Deps, *, reason: str, summary: str, order_id: str | None, commit: bool = True
+    deps: Deps, *, reason: str, summary: str, order_id: str | None, commit: bool = True,
+    summary_by: str = "code",
 ) -> repo.Handoff:
-    """Create a ticket, reusing an existing one for the same conversation, reason and order."""
+    """Create a ticket, reusing an existing one for the same conversation, reason and order.
+
+    summary_by="code" marks a template summary; ChatSession replaces it with a
+    model-written one after the turn (P5).
+    """
     existing = repo.find_handoff(deps.conn, deps.state.conversation_id, reason, order_id)
     if existing is not None:
         return existing
     if not commit:  # caller already holds a transaction
         return repo.insert_handoff(deps.conn, deps.state.conversation_id, order_id, reason,
-                                   summary, deps.now_iso())
+                                   summary, deps.now_iso(), summary_by)
     with deps.conn:
         return repo.insert_handoff(deps.conn, deps.state.conversation_id, order_id, reason,
-                                   summary, deps.now_iso())
+                                   summary, deps.now_iso(), summary_by)

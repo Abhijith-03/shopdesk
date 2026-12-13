@@ -1,0 +1,36 @@
+# ShopDesk API in Docker.
+#
+#   docker compose up --build -d
+#   curl.exe http://localhost:8000/health
+#
+# With Langfuse tracing as well (needs the Langfuse setup in infra/langfuse/README.md and
+# about 16 GiB of RAM):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.langfuse.yml up --build -d
+#
+# The model key comes from .env (env_file); nothing secret is baked into the image.
+# There is no Ollama in the container, so the fallback model is off here.
+
+services:
+  api:
+    build: .
+    image: shopdesk-api:p5
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      SHOPDESK_FALLBACK_MODEL: "none"
+      SHOPDESK_TRACING: "jsonl"
+      SHOPDESK_DB_PATH: /app/data/shopdesk.db
+      SHOPDESK_TRACE_DIR: /app/data/traces
+    volumes:
+      # Named volume: starts as a copy of the image's seeded data/ (database and embedding
+      # model) and keeps conversations, returns and refunds across restarts.
+      # `docker compose down -v` resets it.
+      - shopdesk-data:/app/data
+    restart: unless-stopped
+    mem_limit: 1g
+
+volumes:
+  shopdesk-data:

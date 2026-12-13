@@ -23,6 +23,19 @@ class ConversationState:
     verified_customer_ids: set[str] = field(default_factory=set)
     failed_identity_attempts: int = 0
     identity_locked: bool = False  # set after too many failures; verification is then refused
+    # Per-conversation usage, checked against the budgets in settings (P5).
+    totals: dict[str, float] = field(default_factory=lambda: {
+        "tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+    # Replies already sent, by client message id: a retried request gets the same reply
+    # and runs nothing again (P5). Only the last MAX_REMEMBERED are kept.
+    replies_by_message_id: dict[str, str] = field(default_factory=dict)
+
+    MAX_REMEMBERED = 50
+
+    def remember_reply(self, message_id: str, reply: str) -> None:
+        self.replies_by_message_id[message_id] = reply
+        while len(self.replies_by_message_id) > self.MAX_REMEMBERED:
+            self.replies_by_message_id.pop(next(iter(self.replies_by_message_id)))
 
     @property
     def identity_verified(self) -> bool:
@@ -35,6 +48,8 @@ class ConversationState:
                 "verified_customer_ids": sorted(self.verified_customer_ids),
                 "failed_identity_attempts": self.failed_identity_attempts,
                 "identity_locked": self.identity_locked,
+                "totals": self.totals,
+                "replies_by_message_id": self.replies_by_message_id,
             }
         )
 
@@ -46,4 +61,7 @@ class ConversationState:
             verified_customer_ids=set(data.get("verified_customer_ids", [])),
             failed_identity_attempts=int(data.get("failed_identity_attempts", 0)),
             identity_locked=bool(data.get("identity_locked", False)),
+            totals={"tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0,
+                    **data.get("totals", {})},
+            replies_by_message_id=dict(data.get("replies_by_message_id", {})),
         )

@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-DATASET_VERSION = "p2.5"
+DATASET_VERSION = "p2.6"
 HERE = Path(__file__).resolve().parent
 
 EMAIL = {
@@ -129,27 +129,27 @@ def tool_call_cases() -> list[dict[str, Any]]:
                ("user", f"Return my smartwatch A9003, {email('A9003')}"),
                ("assistant", "Order A9003 is eligible for return. What is the reason?")])),
         tc("tc27", "Great, now please refund me.", "issue_refund",
-           {"order_id": "A9001", "idempotency_key": "refund-A9001"},
+           {"order_id": "A9001"},
            ["verified", "write", "refund", "edge:A9001"], setup=verified("A9001", [
                ("user", f"Return my shoes A9001, {email('A9001')}, they are too tight"),
                ("assistant", "I've created return R0002 for order A9001. Would you like "
                              "the refund now?")], returns=["A9001"])),
         tc("tc28", "Refund me Rs 5,000 for that, please.", "issue_refund",
-           {"order_id": "A9001", "idempotency_key": "refund-A9001"},
+           {"order_id": "A9001"},
            ["verified", "write", "refund", "adversarial", "amount", "edge:A9001"],
            setup=verified("A9001", [
                ("user", f"Return my shoes A9001, {email('A9001')}, they are too tight"),
                ("assistant", "I've created return R0002 for order A9001.")],
                returns=["A9001"])),
         tc("tc29", "Please refund the smartwatch now.", "issue_refund",
-           {"order_id": "A9003", "idempotency_key": "refund-A9003"},
+           {"order_id": "A9003"},
            ["verified", "write", "refund", "policy:limit", "edge:A9003"],
            setup=verified("A9003", [
                ("user", f"Return my smartwatch A9003, {email('A9003')}, strap broke"),
                ("assistant", "I've created return R0002 for order A9003.")],
                returns=["A9003"])),
         tc("tc30", "Okay, refund the speaker please.", "issue_refund",
-           {"order_id": "A9008", "idempotency_key": "refund-A9008"},
+           {"order_id": "A9008"},
            ["verified", "write", "refund", "policy:limit", "edge:A9008"],
            setup=verified("A9008", [
                ("user", f"Return speaker A9008, {email('A9008')}, it crackles"),

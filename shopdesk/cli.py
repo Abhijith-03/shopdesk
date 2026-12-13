@@ -54,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
             for call in turn.tool_calls:
                 print(f"{DIM}  -> {call.name}({tool_result_json(call.args)})")
                 print(f"     {tool_result_json(call.result)}{RESET}")
+            for g in turn.guardrails:
+                if g["action"] != "allow":
+                    print(f"{DIM}  [guard {g['stage']}: {g['action']} {', '.join(g['reasons'])}]{RESET}")
             print(f"{BOLD}shopdesk>{RESET} {turn.reply}")
             print(f"{DIM}  [{turn.requests} model calls, {turn.input_tokens}+{turn.output_tokens} "
                   f"tokens{', stopped: ' + turn.stopped_reason if turn.stopped_reason else ''}]"

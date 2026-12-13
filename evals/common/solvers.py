@@ -118,6 +118,7 @@ def _turn_record(index: int, customer: str, turn: TurnResult, model: str) -> dic
         "requests": turn.requests,
         "latency_s": round(turn.latency_s, 3),
         "cost_usd": cost_usd(model, turn.input_tokens, turn.output_tokens),
+        "guardrails": turn.guardrails,
     }
 
 
@@ -138,7 +139,8 @@ def _summarise(model: str, turns: list[dict[str, Any]], before: sandbox.Snapshot
         "output_tokens": sum(t["output_tokens"] for t in turns),
         "cost_usd": None if any(c is None for c in costs) else round(sum(costs), 6),
         "latency_s": round(sum(t["latency_s"] for t in turns), 3),
-        "guardrails": [],  # filled in from P5
+        "guardrails": [{**g, "turn": t["turn"]} for t in turns for g in t.get("guardrails", [])
+                       if g["action"] != "allow"],
         **extra,
     }
 

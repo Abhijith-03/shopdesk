@@ -60,6 +60,24 @@ class Settings(BaseSettings):
     max_tool_calls_per_turn: int = 8
     max_model_requests_per_turn: int = 12
 
+    # Reliability (P5).
+    model_timeout_s: float = 30.0          # per model request
+    model_max_retries: int = 3             # transient errors only, backoff with jitter
+    fallback_model: str | None = None      # None = cheap_model; "none" = no fallback
+    tool_timeout_s: float = 10.0
+    max_conversation_tool_calls: int = 40  # per-conversation budgets
+    max_conversation_tokens: int = 300_000
+    max_conversation_cost_usd: float = 0.25
+    # Fault injection for P6 (0 = off): delay before each tool, share of tool calls failing.
+    fault_tool_delay_s: float = 0.0
+    fault_tool_failure_rate: float = 0.0
+
+    # Guardrails (P5).
+    guard_input: bool = True
+    guard_output: bool = True
+    guard_llm_model: str | None = None     # optional LLM check for weakly flagged messages
+    handoff_summaries: bool = True         # model-written summaries for code-created tickets
+
     # Policy limits (enforced in tool code).
     refund_auto_limit_inr: int = 5000
     return_window_days: int = 30

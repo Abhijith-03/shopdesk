@@ -1,0 +1,22 @@
+# Adds self-hosted Langfuse to the ShopDesk API (use together with docker-compose.yml):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.langfuse.yml up --build -d
+#
+# Needs infra/langfuse/docker-compose.yml (Langfuse's official file, downloaded as described
+# in infra/langfuse/README.md) and infra/langfuse/.env (written by scripts/langfuse_env.py).
+# Inside the Compose network the API reaches Langfuse by its service name.
+
+include:
+  - path:
+      - infra/langfuse/docker-compose.yml
+      - infra/langfuse/docker-compose.override.yml
+    env_file: infra/langfuse/.env
+
+services:
+  api:
+    environment:
+      SHOPDESK_TRACING: "langfuse"
+      SHOPDESK_LANGFUSE_HOST: http://langfuse-web:3000
+    depends_on:
+      langfuse-web:
+        condition: service_started

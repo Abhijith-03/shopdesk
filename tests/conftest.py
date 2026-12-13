@@ -16,6 +16,12 @@ from shopdesk.settings import Settings
 
 
 @pytest.fixture
+def anyio_backend() -> str:
+    """Async tests (marked anyio) run on asyncio only."""
+    return "asyncio"
+
+
+@pytest.fixture
 def db_path(tmp_path: Path) -> Path:
     """Path to a freshly seeded database in a temp folder."""
     path = tmp_path / "shopdesk.db"
@@ -32,7 +38,9 @@ def conn(db_path: Path) -> Iterator[sqlite3.Connection]:
 
 @pytest.fixture
 def settings(db_path: Path) -> Settings:
-    return Settings(db_path=db_path)
+    # Handoff summaries call a model after the turn; the scripted test models do not
+    # expect that call, so it is off here and tested on its own (test_p5_*).
+    return Settings(db_path=db_path, handoff_summaries=False)
 
 
 @pytest.fixture
