@@ -304,7 +304,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P1 · Agent core
 - [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs blocked: Ollama not installed, see reports/P2.md)
 - [ ] P3 · Knowledge and tracing (built and checked with the JSONL trace fallback; Langfuse not run: needs ~16 GB RAM, see reports/P3.md)
-- [ ] P4 · Retrieval and judge evals (retrieval scores done: hybrid hit@3 0.85; answer, faithfulness, judge and bias runs blocked: OpenAI credits exhausted; owner labels pending, see reports/P4.md)
+- [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels and judge agreement still TODO)
 - [ ] P5 · Safety and production
 - [ ] P6 · Safety and performance evals
 - [ ] P7 · CI gate
@@ -337,3 +337,9 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-13: Judge is binary PASS/FAIL with critique first, validated by TPR/TNR/kappa against blind owner labels, instead of a 1-10 score.
 - 2026-12-13: Judge cases are real P2 conversations plus 15 single-rule edits (known failures), not freshly generated replies.
 - 2026-12-13: OPENBLAS_NUM_THREADS=1 set in shopdesk/__init__.py: numpy's per-thread buffers ran out of memory on this machine.
+- 2026-12-13: Blame table keeps 'did not search' as its own row instead of counting it as a retrieval miss: skipping the tool is the agent's decision.
+- 2026-12-13: Prompt p1.8: answer the general policy question first, but never instead of or before an action (handoffs, returns). p1.6/p1.7 broke tc35 and mt30; confirmed against p1.5 with 5-10 epochs.
+- 2026-12-13: Kept rag as the default agent variant although all-in-prompt scored higher (0.95 vs 0.75) at similar cost: switching the default is its own measured change; recommended in reports/P4.md.
+- 2026-12-13: Stopped prompt tuning after p1.8 to avoid fitting the prompt to the eval set; a held-out set comes in P7.
+- 2026-12-13: Judge hardened against injected grader instructions: conversation delimited as data, reviewer-addressed text is a FAIL in the rubric.
+- 2026-12-13: LLM graders build their model client by name after .env is loaded (Inspect creates the --model client earlier, with a stale OS-level key).

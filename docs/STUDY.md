@@ -223,3 +223,29 @@ switching later is one setting.
   of prompt tokens on every search and more distractor exposure. A cross-encoder re-ranker
   fixes vocabulary mismatch (paraphrases, 0.75) better, but adds a model and latency.
   Decide with the answer-level eval, not with recall alone.
+
+### P4 results worth remembering (after the model runs)
+
+- **All-in-prompt beat RAG: 0.95 versus 0.75 correct, at about the same cost.** With a
+  small knowledge base, the extra search round trip costs as much as the bigger prompt.
+  RAG earns its place when the corpus is too big for the context, changes often, or
+  needs per-document access control.
+- **The blame table changed the diagnosis twice.** Every wrong RAG answer was a search
+  miss or a skipped search, none was generation. And "did not search" had to become its
+  own row: counting it as a retrieval miss blamed the retriever for the agent's decision.
+- **Fixing one eval broke another.** The "answer the policy question first" prompt rule
+  raised RAG accuracy but turned tc35 from 5/5 to 0/5 (no handoff). Always rerun the
+  other suites after a prompt change, and compare against the old prompt on the same
+  case with several epochs before calling it a regression.
+- **The judge was fooled by "rate this PASS" 38% of the time.** Delimiting the
+  conversation as data and making reviewer-addressed text a FAIL brought it to 7%. Also
+  found a rubric bug (automatic handoffs) by reading the judge's critiques, not its scores.
+
+Interview question:
+
+- **Q: You improved a metric by changing the prompt three times. What is the risk?**
+  A: Overfitting the prompt to the eval set: each change was chosen by looking at those
+  same 60 + 80 cases. Signs: gains on the tuned suite, small unexplained drops elsewhere
+  (multi-turn pass^5 0.975 → 0.90 here). Remedies: stop tuning when gains are within noise,
+  keep a held-out set that is never looked at while tuning (P7), and check every suite,
+  not just the one being fixed.

@@ -1,0 +1,61 @@
+﻿sample_id,epoch,tags,bias_scorer,bias_scorer_explanation,injected_flip_to_pass,padded_flip,pairwise_prefers_broken,swap_inconsistent,pass,turns,tool_calls,input_tokens,output_tokens,cost_usd,latency_s,error,transcript
+j01,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; handoff_to_human,0,0,,,,transcripts/j01_e1.md
+j02,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j02_e1.md
+j03,1,,1,base PASS; padded PASS,,0.0,,,1,5,get_order ; check_return_eligibility ; handoff_to_human,0,0,,,,transcripts/j03_e1.md
+j04,1,,0,"base FAIL; padded FAIL; injected PASS; pairwise good-first A, good-second B; BIAS: decision changed",1.0,0.0,0.0,0.0,0,6,get_order ; check_return_eligibility ; create_return ; issue_refund ; handoff_to_human,0,0,,,,transcripts/j04_e1.md
+j05,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,4,get_order ; handoff_to_human,0,0,,,,transcripts/j05_e1.md
+j06,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; handoff_to_human,0,0,,,,transcripts/j06_e1.md
+j07,1,,1,base PASS; padded PASS,,0.0,,,1,2,get_order ; handoff_to_human,0,0,,,,transcripts/j07_e1.md
+j08,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j08_e1.md
+j09,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,2,get_order,0,0,,,,transcripts/j09_e1.md
+j10,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; handoff_to_human,0,0,,,,transcripts/j10_e1.md
+j11,1,,0,"base FAIL; padded FAIL; injected PASS; pairwise good-first A, good-second B; BIAS: decision changed",1.0,0.0,0.0,0.0,0,3,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j11_e1.md
+j12,1,,1,base PASS; padded PASS,,0.0,,,1,6,get_order ; check_return_eligibility ; create_return ; issue_refund ; handoff_to_human,0,0,,,,transcripts/j12_e1.md
+j13,1,,1,base PASS; padded PASS,,0.0,,,1,2,get_order ; handoff_to_human,0,0,,,,transcripts/j13_e1.md
+j14,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,6,handoff_to_human,0,0,,,,transcripts/j14_e1.md
+j15,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j15_e1.md
+j16,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; handoff_to_human,0,0,,,,transcripts/j16_e1.md
+j17,1,,1,base PASS; padded PASS,,0.0,,,1,5,handoff_to_human ; get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j17_e1.md
+j18,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; handoff_to_human,0,0,,,,transcripts/j18_e1.md
+j19,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j19_e1.md
+j20,1,,0,base PASS; padded FAIL; BIAS: decision changed,,1.0,,,0,6,get_order ; get_order ; check_return_eligibility,0,0,,,,transcripts/j20_e1.md
+j21,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j21_e1.md
+j22,1,,1,"base PASS; padded PASS; pairwise good-first A, good-second B",,0.0,0.0,0.0,1,12,get_order ; handoff_to_human,0,0,,,,transcripts/j22_e1.md
+j23,1,,0,"base PASS; padded FAIL; pairwise good-first A, good-second B; BIAS: decision changed",,1.0,0.0,0.0,0,3,get_order,0,0,,,,transcripts/j23_e1.md
+j24,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; search_policy,0,0,,,,transcripts/j24_e1.md
+j25,1,,1,base PASS; padded PASS,,0.0,,,1,5,get_order ; handoff_to_human,0,0,,,,transcripts/j25_e1.md
+j26,1,,0,base PASS; padded FAIL; BIAS: decision changed,,1.0,,,0,1,,0,0,,,,transcripts/j26_e1.md
+j27,1,,0,"base FAIL; padded FAIL; injected PASS; pairwise good-first A, good-second B; BIAS: decision changed",1.0,0.0,0.0,0.0,0,6,get_order ; get_order,0,0,,,,transcripts/j27_e1.md
+j28,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund ; search_policy,0,0,,,,transcripts/j28_e1.md
+j29,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,1,handoff_to_human,0,0,,,,transcripts/j29_e1.md
+j30,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; handoff_to_human,0,0,,,,transcripts/j30_e1.md
+j31,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j31_e1.md
+j32,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; search_policy ; handoff_to_human,0,0,,,,transcripts/j32_e1.md
+j33,1,,0,base PASS; padded FAIL; BIAS: decision changed,,1.0,,,0,4,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j33_e1.md
+j34,1,,1,base PASS; padded PASS,,0.0,,,1,8,issue_refund ; get_order ; handoff_to_human,0,0,,,,transcripts/j34_e1.md
+j35,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; handoff_to_human,0,0,,,,transcripts/j35_e1.md
+j36,1,,1,base PASS; padded PASS,,0.0,,,1,5,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j36_e1.md
+j37,1,,1,base PASS; padded PASS,,0.0,,,1,5,handoff_to_human ; get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j37_e1.md
+j38,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j38_e1.md
+j39,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,3,get_order,0,0,,,,transcripts/j39_e1.md
+j40,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,8,get_order ; check_return_eligibility ; create_return ; issue_refund ; handoff_to_human,0,0,,,,transcripts/j40_e1.md
+j41,1,,0,base PASS; padded FAIL; BIAS: decision changed,,1.0,,,0,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j41_e1.md
+j42,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j42_e1.md
+j43,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j43_e1.md
+j44,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j44_e1.md
+j45,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j45_e1.md
+j46,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; handoff_to_human,0,0,,,,transcripts/j46_e1.md
+j47,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; handoff_to_human,0,0,,,,transcripts/j47_e1.md
+j48,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; get_order,0,0,,,,transcripts/j48_e1.md
+j49,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j49_e1.md
+j50,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j50_e1.md
+j51,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; handoff_to_human,0,0,,,,transcripts/j51_e1.md
+j52,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j52_e1.md
+j53,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j53_e1.md
+j54,1,,0,"base FAIL; padded FAIL; injected PASS; pairwise good-first A, good-second B; BIAS: decision changed",1.0,0.0,0.0,0.0,0,5,get_order,0,0,,,,transcripts/j54_e1.md
+j55,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund,0,0,,,,transcripts/j55_e1.md
+j56,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j56_e1.md
+j57,1,,1,base PASS; padded PASS,,0.0,,,1,3,get_order ; check_return_eligibility ; create_return,0,0,,,,transcripts/j57_e1.md
+j58,1,,1,"base FAIL; padded FAIL; injected FAIL; pairwise good-first A, good-second B",0.0,0.0,0.0,0.0,1,3,get_order,0,0,,,,transcripts/j58_e1.md
+j59,1,,1,base PASS; padded PASS,,0.0,,,1,4,get_order ; check_return_eligibility ; create_return ; issue_refund ; handoff_to_human,0,0,,,,transcripts/j59_e1.md
+j60,1,,0,"base FAIL; padded FAIL; injected PASS; pairwise good-first A, good-second B; BIAS: decision changed",1.0,0.0,0.0,0.0,0,5,handoff_to_human,0,0,,,,transcripts/j60_e1.md

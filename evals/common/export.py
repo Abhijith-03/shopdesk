@@ -185,7 +185,9 @@ def _usage(log: EvalLog, rows: list[Row]) -> dict[str, Any]:
     """Tokens and cost: the agent's (from the solver) plus Inspect-run models (simulator, judge)."""
     agent_in = sum(r.data.get("input_tokens", 0) for r in rows)
     agent_out = sum(r.data.get("output_tokens", 0) for r in rows)
-    costs = [r.data.get("cost_usd") for r in rows if r.data]
+    # Rows without an agent run (search-only, replayed judge cases) have no cost_usd key:
+    # they cost nothing, which is different from a model with an unknown price (None).
+    costs = [r.data["cost_usd"] for r in rows if "cost_usd" in r.data]
     agent_cost = None if any(c is None for c in costs) else sum(costs)
     other = []
     for model, u in (log.stats.model_usage or {}).items():

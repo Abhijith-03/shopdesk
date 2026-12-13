@@ -38,7 +38,11 @@ async def grade_json(model_name: str | None, system: str, user: str,
     {"verdict": "GRADER_ERROR", "critique": <raw text>} so the caller can fail the sample
     with a readable explanation instead of crashing the run.
     """
-    model = get_model(model_name, config=GenerateConfig(temperature=0.0, seed=7))
+    # Resolve None to the task model's *name* and build a fresh client: Inspect creates the
+    # --model client before the task file (and the project .env) is loaded, so reusing it
+    # can carry a stale OPENAI_API_KEY from the OS environment.
+    name = model_name or str(get_model())
+    model = get_model(name, config=GenerateConfig(temperature=0.0, seed=7))
     messages: list[Any] = [ChatMessageSystem(content=system), ChatMessageUser(content=user)]
     raw = ""
     for _ in range(2):

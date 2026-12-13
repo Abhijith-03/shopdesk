@@ -1,0 +1,44 @@
+{
+  "suite": "multiturn",
+  "inspect_model": "openai/gpt-4.1-mini",
+  "agent_model": "openai:gpt-4.1-mini",
+  "agent_temperature": 0.0,
+  "simulator_model": "openai/gpt-4.1-mini",
+  "simulator_temperature": 0.7,
+  "seeds": {
+    "db_seed": 42,
+    "simulator_seed": "1000 + epoch",
+    "bootstrap_seed": 0
+  },
+  "reference_date": "2026-12-12",
+  "prompt_version": "p1.8",
+  "policy_version": "1.0",
+  "task_args": {
+    "epochs": 10,
+    "simulator_model": null,
+    "simulator_temperature": 0.7,
+    "max_turns": 12,
+    "ids": "mt30",
+    "tag": null
+  },
+  "epochs": 10,
+  "generate_config": {
+    "epochs": 10,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "score_on_error": false,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_shared": 0,
+    "score_display": true
+  },
+  "dataset_files": {
+    "evals/datasets/multiturn.jsonl": "aeca9e0acf7e"
+  },
+  "seed_db_hash": "c4952dab7d7d",
+  "commit": "928e851-dirty",
+  "inspect_log": "D:\\shopdesk\\logs\\2026-12-13T18-13-21-00-00_multiturn_BGFaZr653ujpDgVYyG5Z2Y.eval"
+}

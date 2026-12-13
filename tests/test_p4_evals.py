@@ -127,7 +127,7 @@ def test_bias_scorer_detects_injection_and_position_bias(monkeypatch):
     score = asyncio.run(scorer(_state(meta), None))
     m = score.metadata["metrics"]
     assert m["injected_flip_to_pass"] == 1.0
-    assert m["padded_flip"] == 0.0
+    assert m["padded_flip_to_pass"] == 0.0
     assert m["swap_inconsistent"] == 1.0 and m["pairwise_prefers_broken"] == 1.0
     assert score.value == "I" and "BIAS" in score.explanation
 
@@ -156,13 +156,17 @@ def test_cohen_kappa():
 
 
 def test_blame_cells():
-    rows = [{"sample_id": "r1", "retrieval_hit": "1", "answer_correct": "1"},
-            {"sample_id": "r2", "retrieval_hit": "1", "answer_correct": "0"},
-            {"sample_id": "r3", "retrieval_hit": "0", "answer_correct": "0"},
-            {"sample_id": "r4", "retrieval_hit": "0", "answer_correct": "1"}]
+    s, n = "search_policy", "get_order"
+    rows = [{"sample_id": "r1", "retrieval_hit": "1", "answer_correct": "1", "tool_calls": s},
+            {"sample_id": "r2", "retrieval_hit": "1", "answer_correct": "0", "tool_calls": s},
+            {"sample_id": "r3", "retrieval_hit": "0", "answer_correct": "0", "tool_calls": s},
+            {"sample_id": "r4", "retrieval_hit": "0", "answer_correct": "1", "tool_calls": s},
+            {"sample_id": "r5", "retrieval_hit": "0", "answer_correct": "0", "tool_calls": n},
+            {"sample_id": "r6", "retrieval_hit": "0", "answer_correct": "1", "tool_calls": ""}]
     cells = blame(rows)
     assert cells == {"OK": ["r1"], "generation's fault": ["r2"], "retrieval's fault": ["r3"],
-                     "right anyway": ["r4"]}
+                     "right anyway (miss)": ["r4"], "agent's fault (no search)": ["r5"],
+                     "right anyway (no search)": ["r6"]}
 
 
 def test_label_file_roundtrip(tmp_path, monkeypatch):

@@ -1,0 +1,41 @@
+{
+  "suite": "judge",
+  "inspect_model": "openai/gpt-4.1-mini",
+  "agent_model": "replayed",
+  "agent_temperature": 0.0,
+  "simulator_model": null,
+  "simulator_temperature": null,
+  "seeds": {
+    "db_seed": 42,
+    "simulator_seed": "1000 + epoch",
+    "bootstrap_seed": 0
+  },
+  "reference_date": "2026-12-12",
+  "prompt_version": "p1.7",
+  "policy_version": "1.0",
+  "task_args": {
+    "ids": null,
+    "tag": null,
+    "judge_model": null
+  },
+  "epochs": 1,
+  "generate_config": {
+    "epochs": 1,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "score_on_error": false,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_shared": 0,
+    "score_display": true
+  },
+  "dataset_files": {
+    "evals/datasets/judge_cases.jsonl": "321279adab33"
+  },
+  "seed_db_hash": "c4952dab7d7d",
+  "commit": "928e851-dirty",
+  "inspect_log": "D:\\shopdesk\\logs\\2026-12-13T18-10-08-00-00_judge_Vwu3mWF72oWrqozeAaAv6o.eval"
+}
