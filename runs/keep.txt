@@ -7,3 +7,6 @@
 20261213-223421_multiturn_gpt-4.1-mini
 20261213-223720_tool_calls_gpt-4.1-mini
 20261213-223740_multiturn_gpt-4.1-mini
+20261213-225120_p1-a9001_gpt-4.1-mini
+20261213-225246_tool_calls_gpt-4.1-mini
+20261213-225305_multiturn_gpt-4.1-mini

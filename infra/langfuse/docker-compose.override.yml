@@ -1,0 +1,19 @@
+# ShopDesk additions to Langfuse's official docker-compose.yml (see README.md).
+# Docker Compose merges this file with docker-compose.yml in the same folder automatically.
+#
+# Headless initialisation: on first start, Langfuse creates the org, project, API keys and
+# a user from these variables, so no clicking through the UI is needed. Values come from
+# infra/langfuse/.env, written by scripts/langfuse_env.py (git-ignored, never committed).
+# Per the Langfuse docs, do not wrap these values in double quotes.
+services:
+  langfuse-web:
+    environment:
+      LANGFUSE_INIT_ORG_ID: shopdesk-org
+      LANGFUSE_INIT_ORG_NAME: ShopDesk
+      LANGFUSE_INIT_PROJECT_ID: shopdesk
+      LANGFUSE_INIT_PROJECT_NAME: ShopDesk
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${SHOPDESK_LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${SHOPDESK_LANGFUSE_SECRET_KEY}
+      LANGFUSE_INIT_USER_EMAIL: owner@shopdesk.local
+      LANGFUSE_INIT_USER_NAME: ShopDesk owner
+      LANGFUSE_INIT_USER_PASSWORD: ${SHOPDESK_LANGFUSE_USER_PASSWORD}

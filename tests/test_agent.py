@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from collections import deque
 
+import pytest
+
 from pydantic_ai import ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
@@ -34,16 +36,24 @@ def say(text: str) -> ModelResponse:
     return ModelResponse(parts=[TextPart(text)])
 
 
-def test_all_five_tools_are_registered(conn, settings):
+ACTION_TOOLS = {"get_order", "check_return_eligibility", "create_return", "issue_refund",
+                "handoff_to_human"}
+
+
+@pytest.mark.parametrize("variant, expected", [
+    ("rag", ACTION_TOOLS | {"search_policy"}),
+    ("all_in_prompt", ACTION_TOOLS),
+])
+def test_tools_registered_per_variant(conn, settings, variant, expected):
     seen: set[str] = set()
 
     def respond(messages, info: AgentInfo) -> ModelResponse:
         seen.update(t.name for t in info.function_tools)
         return say("Hello")
 
-    ChatSession(conn, settings, model=FunctionModel(respond)).send("hi")
-    assert seen == {"get_order", "check_return_eligibility", "create_return", "issue_refund",
-                    "handoff_to_human"}
+    variant_settings = settings.model_copy(update={"agent_variant": variant})
+    ChatSession(conn, variant_settings, model=FunctionModel(respond)).send("hi")
+    assert seen == expected
 
 
 def test_a9001_flow_end_to_end(conn, settings):

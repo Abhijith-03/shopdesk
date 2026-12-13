@@ -36,10 +36,16 @@ from shopdesk.agent import tools
 from shopdesk.agent.agent import ChatSession, TurnResult
 from shopdesk.agent.prompts import PROMPT_VERSION
 from shopdesk.db import repo
-from shopdesk.settings import get_settings
+from shopdesk.settings import Settings, get_settings
 
 STORE_KEY = "shopdesk"
 MAX_CUSTOMER_TURNS = 12
+
+
+def eval_settings() -> Settings:
+    """App settings for eval runs: tracing off (200 traced conversations would write tens
+    of MB of spans; evals keep their own transcripts in runs/)."""
+    return get_settings().model_copy(update={"tracing": "none"})
 
 
 def to_pydantic_ai_model(inspect_model: str) -> str:
@@ -153,7 +159,7 @@ def shopdesk_single_turn(agent_model: str | None = None) -> Solver:
     """Run one customer message (the sample input) through ShopDesk after the case setup."""
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
-        settings = get_settings()
+        settings = eval_settings()
         model = agent_model or to_pydantic_ai_model(str(state.model))
         with sandbox.fresh_db(settings.db_path) as conn:
             session = ChatSession(conn, settings, model=model,
@@ -178,7 +184,7 @@ def shopdesk_conversation(
     """Run a whole conversation between ShopDesk and a simulated customer."""
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
-        settings = get_settings()
+        settings = eval_settings()
         model = agent_model or to_pydantic_ai_model(str(state.model))
         scenario = Scenario.from_dict(state.metadata["scenario"])
         # Different seed per epoch, so epochs are independent tries at the same scenario.

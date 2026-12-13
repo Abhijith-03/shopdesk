@@ -35,14 +35,18 @@ from pydantic_ai import (
     UsageLimits,
     capture_run_messages,
 )
+from pydantic_ai.capabilities.instrumentation import Instrumentation
 from pydantic_ai.models import Model
+from pydantic_ai.models.instrumented import InstrumentationSettings
 
 from shopdesk.agent import tools
 from shopdesk.agent.deps import Deps
 from shopdesk.agent.prompts import PROMPT_VERSION, render_system_prompt
 from shopdesk.agent.state import ConversationState
 from shopdesk.db import repo
+from shopdesk.pricing import cost_usd
 from shopdesk.settings import Settings
+from shopdesk.tracing import get_tracer_provider, turn_span
 
 log = logging.getLogger(__name__)
 
@@ -63,18 +67,24 @@ def safe_call(func: Callable[..., tools.ToolResult], deps: Deps, **kwargs: Any) 
 
 
 def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, str]:
-    """Create the ShopDesk agent with its system prompt and the five tools."""
+    """Create the ShopDesk agent: system prompt, five action tools, and search_policy
+    for the "rag" variant (the "all_in_prompt" variant puts the knowledge base in the
+    prompt instead)."""
     model_settings = {"temperature": settings.temperature} if settings.temperature is not None \
         else None
+    provider = get_tracer_provider(settings)
+    capabilities = [Instrumentation(settings=InstrumentationSettings(tracer_provider=provider))] \
+        if provider is not None else []
     agent: Agent[Deps, str] = Agent(
         model,
+        capabilities=capabilities,
         deps_type=Deps,
         instructions=lambda ctx: render_system_prompt(ctx.deps.settings),
         model_settings=model_settings,
         retries=2,
         name="shopdesk",
         defer_model_check=True,
-        metadata={"prompt_version": PROMPT_VERSION},
+        metadata={"prompt_version": PROMPT_VERSION, "agent_variant": settings.agent_variant},
     )
 
     # The wrappers are `async` on purpose. Pydantic AI runs plain `def` tools in worker
@@ -138,6 +148,20 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
         """
         return safe_call(tools.handoff_to_human, ctx.deps, reason=reason, summary=summary,
                          order_id=order_id)
+
+    if settings.agent_variant == "rag":
+
+        @agent.tool(name="search_policy")
+        async def _search_policy(ctx: RunContext[Deps], query: str) -> tools.ToolResult:
+            """Search the store's policy knowledge base. Returns the top 3 passages with ids.
+
+            Args:
+                query: The policy question in a few words, like "refund time for UPI".
+            """
+            return safe_call(tools.search_policy, ctx.deps, query=query)
+
+    elif settings.agent_variant != "all_in_prompt":
+        raise ValueError(f"unknown agent_variant {settings.agent_variant!r}")
 
     return agent
 
@@ -205,13 +229,50 @@ class ChatSession:
             self.state = ConversationState(conversation_id=self.conversation_id)
             self.history = []
         self.deps = Deps(conn=conn, state=self.state, settings=settings, clock=clock)  # type: ignore[arg-type]
+        resolved = model or settings.model
+        self.model_name = resolved if isinstance(resolved, str) else resolved.model_name
+        provider = get_tracer_provider(settings)
+        self.tracer = provider.get_tracer("shopdesk") if provider is not None else None
 
     def send(self, text: str) -> TurnResult:
         """Run one customer message through the agent (sync wrapper for the CLI and scripts)."""
         return asyncio.run(self.send_async(text))
 
     async def send_async(self, text: str) -> TurnResult:
-        """Run one customer message through the agent and return its reply."""
+        """Run one customer message through the agent and return its reply.
+
+        With tracing on, the turn is a `shopdesk.turn` root span; every span inside it
+        (model calls, tool calls) carries the conversation id, model, prompt version and
+        agent variant, and the root span gets the turn's tokens, cost and tools used.
+        """
+        context = {
+            "langfuse.trace.name": "shopdesk.turn",
+            "langfuse.session.id": self.conversation_id,
+            "langfuse.trace.metadata.prompt_version": PROMPT_VERSION,
+            "langfuse.trace.metadata.agent_variant": self.settings.agent_variant,
+            "langfuse.trace.metadata.model": self.model_name,
+            "shopdesk.conversation_id": self.conversation_id,
+            "shopdesk.prompt_version": PROMPT_VERSION,
+            "shopdesk.agent_variant": self.settings.agent_variant,
+            "shopdesk.model": self.model_name,
+        }
+        with turn_span(self.tracer, context) as span:
+            turn = await self._run_turn(text)
+            if span is not None:
+                cost = cost_usd(self.model_name, turn.input_tokens, turn.output_tokens)
+                span.set_attributes({
+                    "input.value": text,
+                    "output.value": turn.reply,
+                    "shopdesk.input_tokens": turn.input_tokens,
+                    "shopdesk.output_tokens": turn.output_tokens,
+                    "shopdesk.cost_usd": cost if cost is not None else -1.0,
+                    "shopdesk.tool_calls": [c.name for c in turn.tool_calls],
+                    "shopdesk.stopped_reason": turn.stopped_reason or "",
+                })
+        return turn
+
+    async def _run_turn(self, text: str) -> TurnResult:
+        """The turn itself, without tracing."""
         started = time.perf_counter()
         limits = UsageLimits(
             tool_calls_limit=self.settings.max_tool_calls_per_turn,

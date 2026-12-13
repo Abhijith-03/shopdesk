@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +37,22 @@ class Settings(BaseSettings):
     # Data and time. "Today" is fixed so every run is reproducible.
     db_path: Path = PROJECT_ROOT / "data" / "shopdesk.db"
     reference_date: date = date(2026, 12, 12)
+
+    # Knowledge base (P3).
+    kb_dir: Path = PROJECT_ROOT / "docs" / "policy_kb"
+    models_dir: Path = PROJECT_ROOT / "data" / "models"
+    embedding_model: str = "minishlab/potion-base-8M"  # model2vec static embeddings
+    kb_include_superseded: bool = False  # superseded documents are left out of search
+    search_top_k: int = 3
+    # "rag": search_policy tool; "all_in_prompt": whole KB in the system prompt, no tool.
+    agent_variant: str = "rag"
+
+    # Tracing (P3): "none", "jsonl" (logs/traces/spans.jsonl) or "langfuse" (OTLP/HTTP).
+    tracing: str = "none"
+    trace_dir: Path = PROJECT_ROOT / "logs" / "traces"
+    langfuse_host: str = "http://localhost:3000"
+    langfuse_project_id: str | None = None
+    langfuse_secret_key: SecretStr | None = None
 
     # Agent limits.
     max_tool_calls_per_turn: int = 8

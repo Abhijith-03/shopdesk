@@ -33,6 +33,13 @@ class Deps:
         if self.clock is None:
             self.clock = fixed_clock(self.settings)
 
+    def policy_searcher(self):  # noqa: ANN201 - PolicySearcher (imported lazily)
+        """The process-wide policy searcher for these settings (built on first use)."""
+        from shopdesk.knowledge.search import get_searcher
+
+        s = self.settings
+        return get_searcher(s.kb_dir, s.embedding_model, s.models_dir, s.kb_include_superseded)
+
     def now_iso(self) -> str:
         """Current time as an ISO string, from the injected clock (never datetime.now())."""
         return self.clock().isoformat(timespec="seconds")

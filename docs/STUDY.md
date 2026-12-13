@@ -110,3 +110,63 @@ worker threads, and a `sqlite3` connection is tied to its thread. A test caught 
   A: With n tries and c passes: pass@k = 1 − C(n−c,k)/C(n,k), the chance at least one of k
   passes; pass^k = C(c,k)/C(n,k), the chance all k pass. pass^k falls quickly when the agent
   is inconsistent.
+
+---
+
+## P3 · Knowledge and tracing
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `docs/policy_kb/*.md` | 20 short policy and FAQ documents with front matter (`id`, `title`, `status`). `returns-policy-2024` is deliberately outdated (`status: superseded`): 15-day window, refund after inspection, photos required. |
+| `shopdesk/knowledge/documents.py` | Loads documents and parses the front matter (tiny key: value parser, no YAML). |
+| `shopdesk/knowledge/chunking.py` | One chunk per `##` section, prefixed with the document title; long sections split on paragraphs. Stable ids `<doc_id>#<n>`. |
+| `shopdesk/knowledge/bm25.py` | BM25 written out in full (tokeniser, idf, length normalisation). |
+| `shopdesk/knowledge/embeddings.py` | model2vec static embeddings (`potion-base-8M`, ~30 MB, no PyTorch), downloaded once to `data/models/`; cosine similarity. |
+| `shopdesk/knowledge/search.py` | Hybrid search: BM25 and embedding rankings fused with reciprocal rank fusion (k = 60). Superseded documents excluded unless asked for. |
+| `shopdesk/agent/tools.py` (`search_policy`) | Sixth tool: top 3 chunks with ids, marked as reference text, not instructions. |
+| `shopdesk/agent/prompts.py` | `p1.5`: knowledge section per variant. `rag` tells the model to call `search_policy`; `all_in_prompt` pastes the whole current knowledge base (~2,200 words) into the prompt. |
+| `shopdesk/masking.py` | Masks emails and Indian mobile numbers (`r****@example.com`, `+91 ******3210`). |
+| `shopdesk/tracing.py` | OpenTelemetry setup: turn root span, context attributes on every span, enrich-and-mask exporter wrapper, JSONL exporter, OTLP exporter for Langfuse. |
+| `shopdesk/pricing.py` | Price table (moved from `evals/` so the app can put cost on spans). |
+| `infra/langfuse/` | Compose override (headless init) and README for self-hosted Langfuse. |
+| `scripts/trace_summary.py`, `scripts/langfuse_env.py` | Print a trace as a tree; generate Langfuse keys. |
+
+### Design decisions
+
+1. **Hybrid search fused with RRF, not a weighted score sum.** BM25 scores are unbounded
+   and cosine scores lie in [-1, 1], so adding them needs tuned weights. RRF uses only
+   ranks (1/(60+rank)) and needs no tuning. *Alternative:* a cross-encoder re-ranker.
+   Better quality, but heavier (a transformer model) and slower; worth testing once P4
+   shows where retrieval fails.
+2. **Static embeddings (model2vec) instead of a transformer encoder.** They are tiny,
+   CPU-only and fit this machine's RAM. *Alternative:* `bge-small` with sentence-transformers,
+   which needs PyTorch (about 2 GB installed). Known cost: weaker semantic matching. P3
+   already found one miss ("refund to UPI" did not rank the payment-method chunk).
+3. **Mask at the exporter, not at each span.** Pydantic AI writes full messages into span
+   attributes. Wrapping the exporter masks *everything* that leaves the process, including
+   attributes added by libraries we don't control. *Alternative:* turn content capture off
+   (`include_content=False`), which hides personal data but makes traces useless for
+   debugging.
+
+Also: the JSONL fallback exists because self-hosted Langfuse v3 runs 7 containers and the
+docs recommend 16 GiB RAM. The span format is the same either way (OpenTelemetry), so
+switching later is one setting.
+
+### Interview questions
+
+- **Q: Why not put the whole knowledge base in the prompt?**
+  A: It works for 20 short documents (we have that variant), but cost grows with every
+  turn (each request re-sends ~3k tokens), it cannot scale to thousands of documents, and
+  long contexts dilute attention. RAG sends only the top 3 chunks. P4 compares the two on
+  answer quality.
+- **Q: How do you stop an outdated document from being retrieved?**
+  A: Metadata, not hope. Each document has `status` in its front matter. Superseded
+  documents are filtered out at index time, and the tool result says it is reference text.
+  P4 measures what happens when they are let in.
+- **Q: What would you put on a trace for an LLM agent?**
+  A: One trace per user turn: model calls (model, tokens, cost, latency), tool calls
+  (name, arguments, result, latency), and shared context on every span (conversation id,
+  prompt version, model, variant) so traces can be filtered by prompt version after a
+  change. Personal data masked before export.

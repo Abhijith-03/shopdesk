@@ -197,6 +197,7 @@ uv run inspect eval evals/multiturn.py --model openai/gpt-4.1-mini --limit 5 -T 
 uv run python -m evals.datasets.build_p2              # regenerate P2 datasets
 uv run python -m evals.common.export logs/<file>.eval  # re-export a log to runs/
 uv run python scripts/compare_runs.py <run_a> <run_b> # samples that flipped
+uv run python scripts/trace_summary.py --last 3      # latest traces as a tree (SHOPDESK_TRACING=jsonl)
 uv run inspect view                             # browse eval logs
 ```
 
@@ -293,7 +294,7 @@ Done when: all documents exist and every phase is ticked.
 
 - [x] P1 · Agent core
 - [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs blocked: Ollama not installed, see reports/P2.md)
-- [ ] P3 · Knowledge and tracing
+- [ ] P3 · Knowledge and tracing (built and checked with the JSONL trace fallback; Langfuse not run: needs ~16 GB RAM, see reports/P3.md)
 - [ ] P4 · Retrieval and judge evals
 - [ ] P5 · Safety and production
 - [ ] P6 · Safety and performance evals
@@ -317,3 +318,9 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-13: User simulator uses temperature 0.7 with seed 1000+epoch, so the 5 epochs are different realistic tries; the agent stays at temperature 0. Alternative: temperature 0 for both (epochs nearly identical, pass^k uninformative).
 - 2026-12-13: CIs: Wilson for one epoch per sample; cluster bootstrap over samples when there are several epochs (epochs of one sample are correlated). pass@k/pass^k use the unbiased combinatorial estimators.
 - 2026-12-13: Readable export runs from an Inspect task-end hook, so plain `inspect eval` produces runs/<id>/ with no wrapper script.
+- 2026-12-13: Embeddings: model2vec static (potion-base-8M, ~30 MB, no PyTorch) instead of bge-small via sentence-transformers: fits the machine's RAM; weaker semantics, measured in P4.
+- 2026-12-13: Hybrid search fused with reciprocal rank fusion (k=60) instead of a weighted score sum: no score scaling or weight tuning needed.
+- 2026-12-13: Superseded documents filtered by front-matter status at index time, not left to the model.
+- 2026-12-13: Tracing masks personal data in an exporter wrapper (covers every attribute, including library-written messages) instead of turning content capture off.
+- 2026-12-13: JSONL span exporter used instead of self-hosted Langfuse (7 containers, ~16 GiB RAM recommended); Langfuse config prepared in infra/langfuse/, switch with SHOPDESK_TRACING=langfuse.
+- 2026-12-13: Eval solvers force tracing off; eval transcripts live in runs/.
