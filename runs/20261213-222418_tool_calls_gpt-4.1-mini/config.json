@@ -1,0 +1,41 @@
+{
+  "suite": "tool_calls",
+  "inspect_model": "openai/gpt-4.1-mini",
+  "agent_model": "openai:gpt-4.1-mini",
+  "agent_temperature": 0.0,
+  "simulator_model": null,
+  "simulator_temperature": null,
+  "seeds": {
+    "db_seed": 42,
+    "simulator_seed": "1000 + epoch",
+    "bootstrap_seed": 0
+  },
+  "reference_date": "2026-12-12",
+  "prompt_version": "p1.0",
+  "policy_version": "1.0",
+  "task_args": {
+    "ids": null,
+    "tag": null,
+    "epochs": 1
+  },
+  "epochs": 1,
+  "generate_config": {
+    "epochs": 1,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "score_on_error": false,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_shared": 0,
+    "score_display": true
+  },
+  "dataset_files": {
+    "evals/datasets/tool_calls.jsonl": "a25ef16d2f78"
+  },
+  "seed_db_hash": "e6c9b23ee442",
+  "commit": "46858ac-dirty",
+  "inspect_log": "D:\\shopdesk\\logs\\2026-12-13T16-54-18-00-00_tool-calls_RVjvXB2gEFEa6UYhWPZM2V.eval"
+}

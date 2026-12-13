@@ -79,6 +79,9 @@ def test_tool_call_cap_stops_the_turn_and_hands_off(conn, settings):
     assert turn.stopped_reason == "tool_call_cap"
     assert turn.reply == FALLBACK_REPLY
     assert count(conn, "handoffs", "reason = 'unresolved'") == 1
+    # The calls made before the cap are kept in the record (8 allowed, then the handoff).
+    assert [c.name for c in turn.tool_calls].count("check_return_eligibility") >= 8
+    assert turn.tool_calls[-1].name == "handoff_to_human"
 
 
 def test_state_and_history_survive_a_restart(conn, settings):

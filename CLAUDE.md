@@ -192,7 +192,11 @@ uv run python -m shopdesk.cli                   # chat with ShopDesk
 uv run pytest                                   # unit tests
 uv run python scripts/run_a9001.py              # live A9001 check on the hosted model
 uv run python scripts/keep_runs.py              # git-add run folders listed in runs/keep.txt
-uv run inspect eval evals/tool_calls.py --model $env:SHOPDESK_MODEL
+uv run inspect eval evals/tool_calls.py --model openai/gpt-4.1-mini --limit 5 --display none
+uv run inspect eval evals/multiturn.py --model openai/gpt-4.1-mini --limit 5 -T epochs=1 --display none
+uv run python -m evals.datasets.build_p2              # regenerate P2 datasets
+uv run python -m evals.common.export logs/<file>.eval  # re-export a log to runs/
+uv run python scripts/compare_runs.py <run_a> <run_b> # samples that flipped
 uv run inspect view                             # browse eval logs
 ```
 
@@ -288,7 +292,7 @@ Done when: all documents exist and every phase is ticked.
 ## 10. Progress
 
 - [x] P1 · Agent core
-- [ ] P2 · Tool-call and multi-turn evals
+- [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs blocked: Ollama not installed, see reports/P2.md)
 - [ ] P3 · Knowledge and tracing
 - [ ] P4 · Retrieval and judge evals
 - [ ] P5 · Safety and production
@@ -309,3 +313,7 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-13: `.env` overrides OS environment variables (load_dotenv override=True), so a stale global key cannot silently win.
 - 2026-12-13: runs/* is git-ignored; kept runs are listed in runs/keep.txt and force-added by scripts/keep_runs.py (git cannot read an allow-list file itself).
 - 2026-12-13: Low-memory workflow: .vscode excludes .venv/data/logs/runs from watching and search; scripts print one line per step plus a summary and write details to files.
+- 2026-12-13: Inspect solvers run the Pydantic AI agent directly (Inspect --model openai/x is mapped to openai:x) instead of Inspect's agent bridge: simpler, and the agent stays exactly as shipped. Cost: agent tokens are tracked by the solver, not by Inspect's usage stats.
+- 2026-12-13: User simulator uses temperature 0.7 with seed 1000+epoch, so the 5 epochs are different realistic tries; the agent stays at temperature 0. Alternative: temperature 0 for both (epochs nearly identical, pass^k uninformative).
+- 2026-12-13: CIs: Wilson for one epoch per sample; cluster bootstrap over samples when there are several epochs (epochs of one sample are correlated). pass@k/pass^k use the unbiased combinatorial estimators.
+- 2026-12-13: Readable export runs from an Inspect task-end hook, so plain `inspect eval` produces runs/<id>/ with no wrapper script.

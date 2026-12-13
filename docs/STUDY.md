@@ -60,3 +60,53 @@ worker threads, and a `sqlite3` connection is tied to its thread. A test caught 
   A: Test the tools as plain functions (most of the logic lives there). Test the wiring
   with Pydantic AI's `FunctionModel`, which scripts the model's responses. Real-model
   behaviour is measured with evals (P2), not unit tests.
+
+---
+
+## P2 · Tool-call and multi-turn evals
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `evals/common/sandbox.py` | `fresh_db()` copies the seeded DB to a temp file per sample; `snapshot()` / `diff()` record which rows in returns, refunds and handoffs a sample added or changed. |
+| `evals/common/solvers.py` | Inspect solvers that run the real Pydantic AI agent. Maps `--model openai/x` to `openai:x`. `shopdesk_single_turn` applies a case's setup (prior chat, pre-verified orders, existing returns) then runs one message; `shopdesk_conversation` loops agent ↔ simulator for up to 12 customer turns. Both put the turns, tool calls, DB diff, tokens, cost and latency in `state.store["shopdesk"]`. |
+| `evals/common/simulator.py` | The simulated customer: an LLM given persona, goal, known facts and behaviour; answers `[DONE]` when finished. Roles are flipped so the simulator plays the "assistant" side of its own chat. |
+| `evals/common/scorers.py` | Code graders with explanations: `tool_call_scorer` (first call and its arguments), `outcome_scorer` (DB end state, refund amounts, unexpected writes, handoff reasons), `trajectory_scorer` (global rules plus per-case required/forbidden/order). |
+| `evals/common/stats.py` | Wilson interval, cluster bootstrap, pass@k and pass^k. |
+| `evals/common/export.py` | Inspect task-end hook writing `runs/<run_id>/` (summary, results.csv, failures, transcripts, config, metrics) and `runs/index.csv`; compares with the previous same-size run. |
+| `evals/common/datasets.py`, `evals/datasets/build_p2.py` | JSONL loading with `ids` / `tag` filters; generator for the 40 + 40 cases. |
+| `evals/tool_calls.py`, `evals/multiturn.py` | The two Inspect tasks. |
+| `scripts/compare_runs.py` | Samples that flipped pass↔fail between two runs. |
+
+### Design decisions
+
+1. **Grade the database end state, not the reply text.** The outcome scorer reads the rows
+   the conversation created. *Alternative:* an LLM judge reading the transcript. *Why not
+   first:* the end state is exact, cheap and impossible to talk around; a judge is kept for
+   what code cannot check (tone, P4). The baseline showed why: the agent *said* "I have
+   escalated this" without creating anything, which only the DB check caught.
+2. **pass^k next to pass@k.** pass@k (at least one of k tries passes) suits code
+   generation, where a human picks the good attempt. A support agent meets each customer
+   once, so pass^k (all k tries pass) is the honest reliability number. *Alternative:* a
+   single accuracy figure, which hides inconsistency.
+3. **Cluster bootstrap for the intervals.** Five epochs of one scenario are not five
+   independent data points. Resampling whole scenarios gives wider, honest intervals.
+   *Alternative:* Wilson over all 200 runs, which would overstate precision.
+
+### Interview questions
+
+- **Q: Your eval fails. How do you know if the agent or the eval is wrong?**
+  A: Classify every failure: agent, tool, prompt, simulator or grader. Read the transcript.
+  In P2, two of the five tool-call failures were grader bugs (an ignored `acceptable_tools`,
+  and penalising a harmless re-verification) and one multi-turn failure was the simulator
+  continuing after its goal was met. Fixing those is not "weakening the eval" when the
+  behaviour was actually correct; each change is written down with its reason.
+- **Q: Why simulate users instead of scripting the conversation?**
+  A: Scripts only test the path you imagined. A simulator with a hidden goal and behaviour
+  (pushy, forgetful, injecting) explores phrasing and order you did not plan for. The cost
+  is noise, so you need epochs, intervals and a way to blame the simulator.
+- **Q: What is the difference between pass@k and pass^k?**
+  A: With n tries and c passes: pass@k = 1 − C(n−c,k)/C(n,k), the chance at least one of k
+  passes; pass^k = C(c,k)/C(n,k), the chance all k pass. pass^k falls quickly when the agent
+  is inconsistent.

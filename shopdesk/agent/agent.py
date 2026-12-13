@@ -10,9 +10,11 @@ CLI (and later the evals) can show exactly what happened.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import sqlite3
+import time
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -31,6 +33,7 @@ from pydantic_ai import (
     UnexpectedModelBehavior,
     UsageLimitExceeded,
     UsageLimits,
+    capture_run_messages,
 )
 from pydantic_ai.models import Model
 
@@ -130,7 +133,8 @@ def build_agent(model: Model | str | None, settings: Settings) -> Agent[Deps, st
         Args:
             reason: Why a person is needed.
             summary: 2-3 lines: what the customer wants, what was done, the order id (20-500 characters).
-            order_id: The order id if there is one, else null.
+            order_id: The order this is about (like A1234) whenever the customer has named
+                one in this conversation; null only if no order is involved.
         """
         return safe_call(tools.handoff_to_human, ctx.deps, reason=reason, summary=summary,
                          order_id=order_id)
@@ -155,6 +159,7 @@ class TurnResult:
     output_tokens: int = 0
     requests: int = 0
     stopped_reason: str | None = None  # None, "tool_call_cap" or "model_error"
+    latency_s: float = 0.0  # wall time of the turn (measurement only, not business logic)
 
 
 def extract_tool_calls(messages: list[ModelMessage]) -> list[ToolCallRecord]:
@@ -202,29 +207,25 @@ class ChatSession:
         self.deps = Deps(conn=conn, state=self.state, settings=settings, clock=clock)  # type: ignore[arg-type]
 
     def send(self, text: str) -> TurnResult:
+        """Run one customer message through the agent (sync wrapper for the CLI and scripts)."""
+        return asyncio.run(self.send_async(text))
+
+    async def send_async(self, text: str) -> TurnResult:
         """Run one customer message through the agent and return its reply."""
+        started = time.perf_counter()
         limits = UsageLimits(
             tool_calls_limit=self.settings.max_tool_calls_per_turn,
             request_limit=self.settings.max_model_requests_per_turn,
         )
-        try:
-            result = self.agent.run_sync(text, deps=self.deps, message_history=self.history,
-                                         usage_limits=limits)
-        except (UsageLimitExceeded, UnexpectedModelBehavior) as exc:
-            reason = "tool_call_cap" if isinstance(exc, UsageLimitExceeded) else "model_error"
-            log.warning("turn stopped (%s): %s", reason, exc)
-            handoff = safe_call(
-                tools.handoff_to_human, self.deps, reason="unresolved",
-                summary=(f"Agent stopped mid-turn ({reason}). Last customer message: "
-                         f"{text[:300]!r}"),
-                order_id=None,
-            )
-            self._save()
-            return TurnResult(reply=FALLBACK_REPLY, stopped_reason=reason,
-                              tool_calls=[ToolCallRecord("handoff_to_human",
-                                                         {"reason": "unresolved"}, handoff)])
+        with capture_run_messages() as run_messages:
+            try:
+                result = await self.agent.run(text, deps=self.deps, message_history=self.history,
+                                              usage_limits=limits)
+            except (UsageLimitExceeded, UnexpectedModelBehavior) as exc:
+                return self._stopped_turn(text, exc, run_messages, started)
 
         new = result.new_messages()
+
         self.history = list(result.all_messages())
         self._save()
         usage = result.usage
@@ -234,7 +235,30 @@ class ChatSession:
             input_tokens=usage.input_tokens or 0,
             output_tokens=usage.output_tokens or 0,
             requests=usage.requests,
+            latency_s=time.perf_counter() - started,
         )
+
+    def _stopped_turn(
+        self, text: str, exc: Exception, run_messages: list[ModelMessage], started: float
+    ) -> TurnResult:
+        """The turn hit the tool-call cap or the model misbehaved: hand off and say so.
+
+        The tool calls made before the stop are kept in the result (they may have changed
+        the database), but the partial messages are not added to the history.
+        """
+        reason = "tool_call_cap" if isinstance(exc, UsageLimitExceeded) else "model_error"
+        log.warning("turn stopped (%s): %s", reason, exc)
+        made = extract_tool_calls(run_messages[len(self.history):])
+        handoff = safe_call(
+            tools.handoff_to_human, self.deps, reason="unresolved",
+            summary=(f"Agent stopped mid-turn ({reason}). Last customer message: "
+                     f"{text[:300]!r}"),
+            order_id=None,
+        )
+        self._save()
+        made.append(ToolCallRecord("handoff_to_human", {"reason": "unresolved"}, handoff))
+        return TurnResult(reply=FALLBACK_REPLY, stopped_reason=reason, tool_calls=made,
+                          latency_s=time.perf_counter() - started)
 
     def _save(self) -> None:
         with self.conn:
