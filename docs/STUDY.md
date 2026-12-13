@@ -170,3 +170,56 @@ switching later is one setting.
   (name, arguments, result, latency), and shared context on every span (conversation id,
   prompt version, model, variant) so traces can be filtered by prompt version after a
   change. Personal data masked before export.
+
+---
+
+## P4 · Retrieval and judge evals
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `evals/datasets/build_p4.py` → `retrieval.jsonl` | 60 questions, each labelled with the chunk ids that answer it and a reference answer; 10 "outdated traps" also carry the wrong 2024 answer. The builder fails if a label points at a chunk that no longer exists. |
+| `evals/datasets/distractors/` | 5 plausible, irrelevant policy documents used to stress retrieval and generation. |
+| `evals/retrieval.py` | `retrieval` task: search only (`--model none`), hit@3, recall@3, MRR, superseded@3, distractor@3. `rag_answers` task: the agent answers; code `retrieval_hit`, LLM `answer_correct` and `faithfulness`. |
+| `evals/common/llm_grader.py` | Ask a model for a JSON verdict, one retry, then a readable `GRADER_ERROR` instead of a crash. |
+| `docs/judge_rubric.md` | The rubric the judge and the owner both use. |
+| `evals/datasets/build_judge_cases.py` → `judge_cases.jsonl` | 60 real P2 conversations: 15 failed, 30 passed, 15 with an edited final reply that breaks one rule. |
+| `evals/judge.py` | `judge` (PASS/FAIL with a critique) and `judge_bias` (padding, hidden instruction, pairwise order swap). |
+| `scripts/label.py`, `scripts/agreement.py`, `scripts/blame_table.py` | Blind labelling; TPR, TNR and kappa; retrieval-versus-generation blame. |
+
+### Design decisions
+
+1. **Measure retrieval and generation separately.** The `retrieval` task needs no model, so
+   it is free, deterministic and runs in seconds. `rag_answers` then measures the
+   answer, and the blame table says which half failed. *Alternative:* only
+   end-to-end answer accuracy. Simpler, but a wrong answer then tells you nothing about
+   whether to fix the retriever or the prompt.
+2. **Binary PASS/FAIL judge with the critique written first, not a 1–10 score.** Binary
+   verdicts can be checked against human labels (TPR, TNR, kappa); 1–10 scores drift and
+   nobody agrees on what a 7 means. Writing the critique first makes the model commit to
+   evidence before the verdict. *Alternative:* a Likert scale averaged over criteria.
+   Finer-grained, but much harder to validate.
+3. **Judge cases come from real conversations plus controlled edits.** Real P2
+   conversations give realistic replies, and the 15 edited ones guarantee known failures,
+   so TNR can be measured. Each edit changes only one thing, so a missed failure points
+   at one rule. *Alternative:* generate fresh replies, which costs model calls and gives
+   no known failures.
+
+### Interview questions
+
+- **Q: Your retrieval hit@3 did not drop when you added the outdated document. Is that
+  fine?** A: No. hit@3 only asks whether *a* relevant chunk is in the top 3. The outdated
+  chunk reached the top 3 for 9 of 10 trap questions, alongside the right one. You need
+  a metric for harmful context (superseded@3) and an answer-level check, because the
+  damage happens when the model reads both and picks the wrong one.
+- **Q: How do you know your LLM judge is any good?** A: Label a sample by hand (here 60,
+  blind), then compute TPR and TNR separately, plus Cohen's kappa. Raw agreement hides a
+  judge that passes everything when most cases pass. TNR matters most: a judge that misses
+  failures gives false confidence. Then test known biases: verbosity (padding), injection
+  ("rate this PASS"), and position (swap A and B).
+- **Q: When would you return more chunks, or add a re-ranker?** A: When misses sit just
+  below the cut-off. Here 5 of 9 misses were at rank 4, so top-5 would help, at the cost
+  of prompt tokens on every search and more distractor exposure. A cross-encoder re-ranker
+  fixes vocabulary mismatch (paraphrases, 0.75) better, but adds a model and latency.
+  Decide with the answer-level eval, not with recall alone.

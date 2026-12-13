@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     search_top_k: int = 3
     # "rag": search_policy tool; "all_in_prompt": whole KB in the system prompt, no tool.
     agent_variant: str = "rag"
+    # Extra documents added to the knowledge base (P4 uses it for distractor documents).
+    kb_extra_dir: Path | None = None
 
     # Tracing (P3): "none", "jsonl" (logs/traces/spans.jsonl) or "langfuse" (OTLP/HTTP).
     tracing: str = "none"

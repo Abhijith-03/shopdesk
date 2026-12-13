@@ -104,7 +104,8 @@ def knowledge_section(settings: Settings) -> str:
     if settings.agent_variant == "all_in_prompt":
         from shopdesk.knowledge.documents import load_documents  # local: avoid import cycle
 
-        docs = [d for d in load_documents(settings.kb_dir)
+        extra = load_documents(settings.kb_extra_dir) if settings.kb_extra_dir else []
+        docs = [d for d in load_documents(settings.kb_dir) + extra
                 if settings.kb_include_superseded or not d.superseded]
         body = "\n\n".join(f"#### {d.title} [{d.doc_id}]\n{d.body}" for d in docs)
         return f"{_ALL_IN_PROMPT_HEADER}\n\n{body}"

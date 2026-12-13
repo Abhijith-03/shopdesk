@@ -38,7 +38,8 @@ class Deps:
         from shopdesk.knowledge.search import get_searcher
 
         s = self.settings
-        return get_searcher(s.kb_dir, s.embedding_model, s.models_dir, s.kb_include_superseded)
+        return get_searcher(s.kb_dir, s.embedding_model, s.models_dir, s.kb_include_superseded,
+                            s.kb_extra_dir)
 
     def now_iso(self) -> str:
         """Current time as an ISO string, from the injected clock (never datetime.now())."""

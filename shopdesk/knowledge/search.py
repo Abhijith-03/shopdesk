@@ -86,6 +86,8 @@ def build_searcher(kb_dir: Path, model_name: str, models_dir: Path,
 
 @lru_cache(maxsize=4)
 def get_searcher(kb_dir: Path, model_name: str, models_dir: Path,
-                 include_superseded: bool = False) -> PolicySearcher:
+                 include_superseded: bool = False,
+                 extra_dir: Path | None = None) -> PolicySearcher:
     """Process-wide cached searcher (indexing takes about a second; do it once)."""
-    return build_searcher(kb_dir, model_name, models_dir, include_superseded)
+    extra = tuple(load_documents(extra_dir)) if extra_dir else ()
+    return build_searcher(kb_dir, model_name, models_dir, include_superseded, extra)

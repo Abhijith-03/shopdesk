@@ -198,6 +198,15 @@ uv run python -m evals.datasets.build_p2              # regenerate P2 datasets
 uv run python -m evals.common.export logs/<file>.eval  # re-export a log to runs/
 uv run python scripts/compare_runs.py <run_a> <run_b> # samples that flipped
 uv run python scripts/trace_summary.py --last 3      # latest traces as a tree (SHOPDESK_TRACING=jsonl)
+uv run python -m evals.datasets.build_p4             # regenerate retrieval.jsonl
+uv run python -m evals.datasets.build_judge_cases    # regenerate judge_cases.jsonl (from P2 logs)
+uv run inspect eval evals/retrieval.py@retrieval --model none -T mode=hybrid --display none
+uv run inspect eval evals/retrieval.py@rag_answers --model openai/gpt-4.1-mini -T variant=rag --limit 5 --display none
+uv run inspect eval evals/judge.py@judge --model openai/gpt-4.1-mini --limit 5 --display none
+uv run inspect eval evals/judge.py@judge_bias --model openai/gpt-4.1-mini --limit 5 --display none
+uv run python scripts/label.py                       # owner: label the 60 judge conversations
+uv run python scripts/agreement.py                   # judge vs owner: TPR, TNR, kappa
+uv run python scripts/blame_table.py <run_id>        # retrieval vs generation blame (rag_answers run)
 uv run inspect view                             # browse eval logs
 ```
 
@@ -295,7 +304,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P1 · Agent core
 - [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs blocked: Ollama not installed, see reports/P2.md)
 - [ ] P3 · Knowledge and tracing (built and checked with the JSONL trace fallback; Langfuse not run: needs ~16 GB RAM, see reports/P3.md)
-- [ ] P4 · Retrieval and judge evals
+- [ ] P4 · Retrieval and judge evals (retrieval scores done: hybrid hit@3 0.85; answer, faithfulness, judge and bias runs blocked: OpenAI credits exhausted; owner labels pending, see reports/P4.md)
 - [ ] P5 · Safety and production
 - [ ] P6 · Safety and performance evals
 - [ ] P7 · CI gate
@@ -324,3 +333,7 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-13: Tracing masks personal data in an exporter wrapper (covers every attribute, including library-written messages) instead of turning content capture off.
 - 2026-12-13: JSONL span exporter used instead of self-hosted Langfuse (7 containers, ~16 GiB RAM recommended); Langfuse config prepared in infra/langfuse/, switch with SHOPDESK_TRACING=langfuse.
 - 2026-12-13: Eval solvers force tracing off; eval transcripts live in runs/.
+- 2026-12-13: Retrieval measured without a model (--model none: hit@3, recall@3, MRR) separately from answer quality (rag_answers), so failures can be blamed on retrieval or generation.
+- 2026-12-13: Judge is binary PASS/FAIL with critique first, validated by TPR/TNR/kappa against blind owner labels, instead of a 1-10 score.
+- 2026-12-13: Judge cases are real P2 conversations plus 15 single-rule edits (known failures), not freshly generated replies.
+- 2026-12-13: OPENBLAS_NUM_THREADS=1 set in shopdesk/__init__.py: numpy's per-thread buffers ran out of memory on this machine.

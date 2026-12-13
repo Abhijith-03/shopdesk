@@ -34,7 +34,7 @@ from evals.common.pricing import cost_usd
 from evals.common.simulator import DONE, Scenario, UserSimulator
 from shopdesk.agent import tools
 from shopdesk.agent.agent import ChatSession, TurnResult
-from shopdesk.agent.prompts import PROMPT_VERSION
+from shopdesk.agent.prompts import PROMPT_VERSION, render_system_prompt
 from shopdesk.db import repo
 from shopdesk.settings import Settings, get_settings
 
@@ -42,10 +42,11 @@ STORE_KEY = "shopdesk"
 MAX_CUSTOMER_TURNS = 12
 
 
-def eval_settings() -> Settings:
+def eval_settings(overrides: dict[str, Any] | None = None) -> Settings:
     """App settings for eval runs: tracing off (200 traced conversations would write tens
-    of MB of spans; evals keep their own transcripts in runs/)."""
-    return get_settings().model_copy(update={"tracing": "none"})
+    of MB of spans; evals keep their own transcripts in runs/), plus any task overrides
+    (for example the agent variant in the retrieval suite)."""
+    return get_settings().model_copy(update={"tracing": "none", **(overrides or {})})
 
 
 def to_pydantic_ai_model(inspect_model: str) -> str:
@@ -155,11 +156,17 @@ def _finish(state: TaskState, summary: dict[str, Any]) -> TaskState:
 
 
 @solver
-def shopdesk_single_turn(agent_model: str | None = None) -> Solver:
-    """Run one customer message (the sample input) through ShopDesk after the case setup."""
+def shopdesk_single_turn(agent_model: str | None = None,
+                         settings_overrides: dict[str, Any] | None = None,
+                         keep_system_prompt: bool = False) -> Solver:
+    """Run one customer message (the sample input) through ShopDesk after the case setup.
+
+    keep_system_prompt stores the rendered system prompt in the summary, so a faithfulness
+    grader can see everything the agent was given.
+    """
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
-        settings = eval_settings()
+        settings = eval_settings(settings_overrides)
         model = agent_model or to_pydantic_ai_model(str(state.model))
         with sandbox.fresh_db(settings.db_path) as conn:
             session = ChatSession(conn, settings, model=model,
@@ -169,6 +176,9 @@ def shopdesk_single_turn(agent_model: str | None = None) -> Solver:
             turn = await session.send_async(state.input_text)
             turns = [_turn_record(1, state.input_text, turn, model)]
             summary = _summarise(model, turns, before, sandbox.snapshot(conn), {})
+        summary["agent_variant"] = settings.agent_variant
+        if keep_system_prompt:
+            summary["system_prompt"] = render_system_prompt(settings)
         return _finish(state, summary)
 
     return solve

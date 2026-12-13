@@ -59,6 +59,7 @@ class Row:
     metadata: dict[str, Any]
     input: str
     error: str | None
+    numbers: dict[str, float] = field(default_factory=dict)  # numeric metrics, e.g. recall@3
     passed: bool = field(init=False)
 
     def __post_init__(self) -> None:
@@ -88,9 +89,13 @@ def _row(s: EvalSample) -> Row:
     }
     data = (s.store or {}).get(STORE_KEY) or {}
     error = s.error.message.splitlines()[0][:300] if s.error else None
+    # Scorers may report numeric metrics in Score.metadata["metrics"] (e.g. recall@3, MRR).
+    numbers = {k: float(v) for sc in (s.scores or {}).values()
+               for k, v in ((sc.metadata or {}).get("metrics") or {}).items()}
     return Row(sample_id=str(s.id), epoch=int(s.epoch), tags=list(s.metadata.get("tags", [])),
                scores=scores, data=data, metadata=dict(s.metadata or {}),
-               input=s.input if isinstance(s.input, str) else str(s.input), error=error)
+               input=s.input if isinstance(s.input, str) else str(s.input), error=error,
+               numbers=numbers)
 
 
 # ================================================================ metrics
@@ -127,10 +132,24 @@ def pass_k_table(rows: list[Row], epochs: int) -> dict[str, tuple[float, float, 
     return table
 
 
+def numeric_metrics(rows: list[Row]) -> dict[str, tuple[float, float, float]]:
+    """Mean of each numeric per-sample metric with a cluster-bootstrap 95% interval."""
+    names = sorted({k for r in rows for k in r.numbers})
+    out: dict[str, tuple[float, float, float]] = {}
+    for name in names:
+        per: dict[str, list[float]] = defaultdict(list)
+        for r in rows:
+            if name in r.numbers:
+                per[r.sample_id].append(r.numbers[name])
+        out[f"{name} (mean)"] = stats.cluster_bootstrap([sum(v) / len(v) for v in per.values()])
+    return out
+
+
 def compute_metrics(rows: list[Row], scorer_names: list[str], epochs: int
                     ) -> dict[str, tuple[float, float, float]]:
     metrics = {f"{name}": rate_ci(_per_sample(rows, name)) for name in scorer_names}
     metrics["pass_rate (all scorers)"] = rate_ci(_per_sample(rows, None))
+    metrics.update(numeric_metrics(rows))
     if epochs > 1:
         metrics.update(pass_k_table(rows, epochs))
     return metrics
@@ -250,6 +269,7 @@ def _write_summary(out: Path, ctx: dict[str, Any], rows: list[Row],
         f"| Dataset | `{ctx['dataset_file']}` (sha256 {ctx['dataset_hash']}, version "
         f"{ctx['dataset_version']}) |",
         f"| Samples × epochs | {ctx['samples']} × {ctx['epochs']} ({len(rows)} runs) |",
+        f"| Task args | `{json.dumps(ctx['task_args'], default=str)}` |",
         f"| Date | {ctx['created']} |",
         f"| Status | {ctx['status']} |",
         f"| Inspect log | [{Path(ctx['log']).name}]({ctx['log_rel']}) (`uv run inspect view`) |",
@@ -293,6 +313,8 @@ def _write_results(out: Path, rows: list[Row], scorer_names: list[str]) -> None:
     header = ["sample_id", "epoch", "tags"]
     for n in scorer_names:
         header += [f"{n}", f"{n}_explanation"]
+    numeric = sorted({k for r in rows for k in r.numbers})
+    header += numeric
     header += ["pass", "turns", "tool_calls", "input_tokens", "output_tokens", "cost_usd",
                "latency_s", "error", "transcript"]
     with (out / "results.csv").open("w", encoding="utf-8-sig", newline="") as f:
@@ -304,6 +326,7 @@ def _write_results(out: Path, rows: list[Row], scorer_names: list[str]) -> None:
                 ok, why, _ = r.scores.get(n, (False, "not scored", ""))
                 line += [int(ok), why]
             d = r.data
+            line += [r.numbers.get(k, "") for k in numeric]
             line += [int(r.passed), len(d.get("turns", [])),
                      " ; ".join(c["name"] for c in d.get("tool_calls", [])),
                      d.get("input_tokens", 0), d.get("output_tokens", 0), d.get("cost_usd"),
@@ -327,6 +350,8 @@ def _actual_text(r: Row) -> str:
             status = f" {row['status']}" if "status" in row else ""
             reason = f" {row['reason']}" if table == "handoffs" else ""
             changes.append(f"+{table[:-1]} {row['id']} {row.get('order_id') or ''}{status}{reason}")
+    if "retrieved" in d and not d.get("turns"):
+        return "Retrieved: " + ", ".join(h["chunk_id"] for h in d["retrieved"])
     last = d["turns"][-1]["reply"] if d.get("turns") else ""
     return (f"DB changes: {', '.join(changes) or 'none'}. Trajectory: "
             f"{trajectory_str(d.get('tool_calls', []))}. Last reply: {last[:300]!r}")
@@ -382,6 +407,14 @@ def _write_transcript(path: Path, r: Row) -> None:
         lines += [f"Setup before the measured turn: `{_json(setup)}`", ""]
     if d.get("stop_reason"):
         lines += [f"Conversation ended by: {d['stop_reason']}", ""]
+    if d.get("retrieved"):
+        lines += [f"**Question:** {r.input}", "",
+                  f"Relevant (labelled): {', '.join(r.metadata.get('relevant', []))}", "",
+                  "| Rank | Chunk | Score | Text |", "| --- | --- | --- | --- |"]
+        for i, h in enumerate(d["retrieved"], 1):
+            text = h["text"].replace("\n", " ").replace("|", "/")[:160]
+            lines.append(f"| {i} | {h['chunk_id']} | {h['score']} | {text} |")
+        lines.append("")
     if r.error:
         lines += [f"**Error:** {r.error}", ""]
     for t in d.get("turns", []):
@@ -454,6 +487,7 @@ def export_run(log: EvalLog) -> Path:
         "log": str(log_path or "-"),
         "log_rel": Path(os.path.relpath(log_path, out)).as_posix() if log_path else "-",
         "usage": _usage(log, rows),
+        "task_args": log.eval.task_args,
     }
     prev = previous_run(suite, model, run_id, ctx["samples"], epochs)
     _write_summary(out, ctx, rows, metrics, scorer_names, compare(metrics, prev))
