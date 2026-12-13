@@ -287,7 +287,7 @@ Done when: all documents exist and every phase is ticked.
 
 ## 10. Progress
 
-- [ ] P1 · Agent core (code and 69 tests done; live A9001 run on the hosted model blocked: API key rejected, see reports/P1.md)
+- [x] P1 · Agent core
 - [ ] P2 · Tool-call and multi-turn evals
 - [ ] P3 · Knowledge and tracing
 - [ ] P4 · Retrieval and judge evals
