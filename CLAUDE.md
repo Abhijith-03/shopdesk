@@ -306,7 +306,7 @@ Done when: all documents exist and every phase is ticked.
 ## 10. Progress
 
 - [x] P1 · Agent core
-- [ ] P2 · Tool-call and multi-turn evals (hosted model done: tool calls 1.00, multi-turn 0.99, pass^5 0.97; cheap-model runs pending: Ollama installed but no model downloaded yet, see reports/P2.md)
+- [x] P2 · Tool-call and multi-turn evals (gpt-4.1-mini: tool calls 1.00, multi-turn 0.99, pass^5 0.97; qwen2.5:7b, 1 epoch: tool calls 0.57, multi-turn 0.50, all failures agent-side, policy held in code; cheap-model pass^k not run, see reports/P2.md)
 - [ ] P3 · Knowledge and tracing (built and checked with the JSONL trace fallback; Langfuse not run: needs ~16 GB RAM, see reports/P3.md)
 - [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels and judge agreement still TODO)
 - [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
@@ -355,3 +355,4 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-14: Handoff tickets created by code keep a template summary first and are rewritten by the model after the turn (summary_by column); the ticket never depends on the model call.
 - 2026-12-14: inspect-ai moved to an `evals` dependency group (installed by default); the Docker image installs only the service.
 - 2026-12-14: Prompt p1.9: the idempotency-key sentence replaced by "issue_refund takes only the order id". A bare deletion dropped tc05 to 3/5 (p1.8: 5/5); the reworded sentence gave 10/10.
+- 2026-12-14: Cheap-model multi-turn run with 1 epoch (not 5): 40 min per epoch on this machine; pass^k reported for the hosted model only. No prompt tuning for qwen2.5:7b (prompt frozen until the P7 held-out set); its failures are documented, not fixed.
