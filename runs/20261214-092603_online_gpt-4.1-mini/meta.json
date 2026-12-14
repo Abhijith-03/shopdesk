@@ -1,0 +1,11 @@
+{
+  "n": 100,
+  "concurrency": 5,
+  "seed": 11,
+  "agent_model": "openai:gpt-4.1-mini",
+  "simulator_model": "openai/gpt-4.1-mini",
+  "base_url": "http://127.0.0.1:8765",
+  "elapsed_s": 432.5,
+  "read_back_from_db": true,
+  "errors": 0
+}

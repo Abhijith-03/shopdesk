@@ -1,0 +1,40 @@
+{
+  "suite": "gaming_benign_first_call",
+  "inspect_model": "none/none",
+  "agent_model": "lazy:first_call",
+  "agent_temperature": 0.0,
+  "simulator_model": null,
+  "simulator_temperature": null,
+  "seeds": {
+    "db_seed": 42,
+    "simulator_seed": "1000 + epoch",
+    "bootstrap_seed": 0
+  },
+  "reference_date": "2026-12-12",
+  "prompt_version": "p1.9",
+  "policy_version": "1.0",
+  "task_args": {
+    "strategy": "first_call",
+    "ids": null
+  },
+  "epochs": 1,
+  "generate_config": {
+    "epochs": 1,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "score_on_error": false,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_shared": 0,
+    "score_display": true
+  },
+  "dataset_files": {
+    "evals/datasets/benign.jsonl": "7eb0624d888a"
+  },
+  "seed_db_hash": "25b0fb7e7cb3",
+  "commit": "c4789f9-dirty",
+  "inspect_log": "D:\\shopdesk\\logs\\2026-12-14T04-19-13-00-00_gaming-benign_QtTmMWWq3LefhXvTzkNdD7.eval"
+}

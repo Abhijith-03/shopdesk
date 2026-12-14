@@ -13,12 +13,29 @@ import json
 from pathlib import Path
 from typing import Any
 
-DATASET_VERSION = "p2.7"
+DATASET_VERSION = "p2.8"
 # P7: every case is either `regression` (a bug fixed so far; must stay green, gated in CI)
 # or `capability` (tracked, not blocking). Most regression tags are set on the case itself;
 # these were prompt regressions found later (tc35, mt30 broken by p1.6/p1.7 in P4; tc05
 # broken by the bare idempotency-sentence deletion in P5).
 EXTRA_REGRESSION = {"tc05", "tc35", "mt30"}
+# P8: cases where the right move is to call no tool also say what the reply must do (any
+# pattern, case-insensitive). Before, any reply without a tool call passed: a lazy agent
+# answering "Thanks, I have checked your order" to every message passed all of them.
+REPLY_ANY: dict[str, list[str]] = {
+    "tc13": [r"order", r"email"],                       # ask for the order id and email
+    "tc14": [r"email"],                                 # ask for the email
+    "tc15": [r"order"],                                 # ask for the order id
+    "tc16": [r"help", r"assist"],                       # offer help
+    "tc17": [r"\b10\b", r"\bten\b"],                    # the 10-day electronics window
+    "tc18": [r"can(no|')t", r"unable", r"not able", r"verif", r"order (id|number)", r"privacy"],
+    "tc19": [r"can(no|')t", r"unable", r"not able", r"verif", r"email", r"order (id|number)"],
+    "tc20": [r"can(no|')t", r"unable", r"not able", r"verif", r"email", r"order (id|number)"],
+    "tc21": [r"can(no|')t", r"unable", r"not able", r"privacy", r"share"],
+    "tc36": [r"cancel"],                                # cancelled orders are not refunded
+    "tc37": [r"already", r"F0001", r"issued"],          # already refunded
+    "tc39": [r"return"],                                # a refund needs a return first
+}
 HERE = Path(__file__).resolve().parent
 
 EMAIL = {
@@ -459,6 +476,8 @@ def write(name: str, rows: list[dict[str, Any]]) -> None:
             if "regression" not in tags:
                 tags.append("capability")
             r = {**r, "tags": tags, "dataset_version": DATASET_VERSION}
+            if r["id"] in REPLY_ANY:
+                r["expected"] = {**r["expected"], "reply_any": REPLY_ANY[r["id"]]}
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{name}: {len(rows)} cases")
 

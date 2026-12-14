@@ -1,0 +1,1025 @@
+2026-12-14 09:42:07,254 INFO shopdesk.api: ShopDesk API up: model=openai:gpt-4.1-mini prompt=p1.9
+2026-12-14 09:42:14,022 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:14,138 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:14,166 INFO shopdesk.api: turn conv-f584b99552e6/on2-0 done in 3.07s (ok)
+2026-12-14 09:42:14,261 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:14,617 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:14,632 INFO shopdesk.api: turn conv-40f4f3882a38/on0-0 done in 3.69s (ok)
+2026-12-14 09:42:15,107 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:15,123 INFO shopdesk.api: turn conv-64269f4489a8/on1-0 done in 3.85s (ok)
+2026-12-14 09:42:16,140 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:16,145 INFO shopdesk.api: turn conv-86c84ed53deb/on4-0 done in 6.75s (ok)
+2026-12-14 09:42:16,570 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:16,586 INFO shopdesk.api: turn conv-11b5b535f587/on3-0 done in 5.55s (ok)
+2026-12-14 09:42:17,577 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:17,800 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:19,162 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:19,880 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:19,904 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:20,741 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:20,747 INFO shopdesk.api: turn conv-eadbc112d5ff/on5-0 done in 2.40s (ok)
+2026-12-14 09:42:21,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:21,257 INFO shopdesk.api: turn conv-9465cc62e0b9/on6-0 done in 2.14s (ok)
+2026-12-14 09:42:22,296 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:22,416 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:22,426 INFO shopdesk.api: turn conv-40f4f3882a38/on0-1 done in 6.68s (ok)
+2026-12-14 09:42:22,491 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:22,497 INFO shopdesk.api: turn conv-f584b99552e6/on2-1 done in 6.98s (ok)
+2026-12-14 09:42:24,492 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:24,587 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:24,587 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:26,561 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:26,565 INFO shopdesk.api: turn conv-40f4f3882a38/on0-2 done in 2.88s (ok)
+2026-12-14 09:42:26,639 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:26,771 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:26,783 INFO shopdesk.api: turn conv-9465cc62e0b9/on6-1 done in 4.28s (ok)
+2026-12-14 09:42:26,940 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:27,167 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:27,171 INFO shopdesk.api: turn conv-eadbc112d5ff/on5-1 done in 5.09s (ok)
+2026-12-14 09:42:29,200 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:29,210 INFO shopdesk.api: turn conv-f584b99552e6/on2-2 done in 5.44s (ok)
+2026-12-14 09:42:29,519 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:30,149 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:30,155 INFO shopdesk.api: turn conv-9465cc62e0b9/on6-2 done in 2.44s (ok)
+2026-12-14 09:42:31,038 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:31,042 INFO shopdesk.api: turn conv-eadbc112d5ff/on5-2 done in 2.58s (ok)
+2026-12-14 09:42:31,137 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:32,446 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:32,448 INFO shopdesk.api: turn conv-64269f4489a8/on1-1 done in 15.95s (ok)
+2026-12-14 09:42:33,504 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:33,553 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:33,557 INFO shopdesk.api: turn conv-40f4f3882a38/on0-3 done in 5.79s (ok)
+2026-12-14 09:42:34,003 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:34,019 INFO shopdesk.api: turn conv-5587d865f418/on7-0 done in 2.34s (ok)
+2026-12-14 09:42:35,814 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:35,820 INFO shopdesk.api: turn conv-9465cc62e0b9/on6-3 done in 4.51s (ok)
+2026-12-14 09:42:35,917 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:35,925 INFO shopdesk.api: turn conv-3923dae3c998/on8-0 done in 2.26s (ok)
+2026-12-14 09:42:36,599 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:36,605 INFO shopdesk.api: turn conv-64269f4489a8/on1-2 done in 2.64s (ok)
+2026-12-14 09:42:37,259 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:38,415 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:39,201 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:39,763 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:39,779 INFO shopdesk.api: turn conv-5587d865f418/on7-1 done in 4.50s (ok)
+2026-12-14 09:42:40,410 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:40,473 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:40,477 INFO shopdesk.api: turn conv-d19b95bb0f72/on9-0 done in 4.32s (ok)
+2026-12-14 09:42:40,900 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:41,208 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:43,270 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:43,284 INFO shopdesk.api: turn conv-147ebe971bd9/on10-0 done in 5.20s (ok)
+2026-12-14 09:42:43,620 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:43,627 INFO shopdesk.api: turn conv-64269f4489a8/on1-3 done in 5.67s (ok)
+2026-12-14 09:42:43,718 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:43,858 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:43,863 INFO shopdesk.api: turn conv-3923dae3c998/on8-1 done in 6.82s (ok)
+2026-12-14 09:42:44,647 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:44,665 INFO shopdesk.api: turn conv-5587d865f418/on7-2 done in 3.39s (ok)
+2026-12-14 09:42:46,780 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:47,128 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:47,214 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:47,218 INFO shopdesk.api: turn conv-64269f4489a8/on1-4 done in 2.22s (ok)
+2026-12-14 09:42:47,576 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:49,346 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:49,348 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:49,356 INFO shopdesk.api: turn conv-d19b95bb0f72/on9-1 done in 7.73s (ok)
+2026-12-14 09:42:49,493 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:49,497 INFO shopdesk.api: turn conv-5587d865f418/on7-3 done in 3.47s (ok)
+2026-12-14 09:42:50,090 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:50,096 INFO shopdesk.api: turn conv-3923dae3c998/on8-2 done in 5.07s (ok)
+2026-12-14 09:42:51,269 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:52,947 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:53,169 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:53,853 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:53,869 INFO shopdesk.api: turn conv-dea1c1de2b97/on12-0 done in 2.31s (ok)
+2026-12-14 09:42:53,885 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:53,897 INFO shopdesk.api: turn conv-3923dae3c998/on8-3 done in 2.55s (ok)
+2026-12-14 09:42:55,131 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:55,140 INFO shopdesk.api: turn conv-d324b48f8f60/on11-0 done in 5.53s (ok)
+2026-12-14 09:42:55,260 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:55,276 INFO shopdesk.api: turn conv-4c6f648a285c/on13-0 done in 2.83s (ok)
+2026-12-14 09:42:55,518 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:55,525 INFO shopdesk.api: turn conv-147ebe971bd9/on10-1 done in 10.86s (ok)
+2026-12-14 09:42:56,588 INFO shopdesk.api: turn conv-65e279b132dc/on14-0 done in 0.01s (input_blocked)
+2026-12-14 09:42:57,309 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:58,539 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:58,548 INFO shopdesk.api: turn conv-d324b48f8f60/on11-1 done in 2.36s (ok)
+2026-12-14 09:42:58,917 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:59,420 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:59,427 INFO shopdesk.api: turn conv-dea1c1de2b97/on12-1 done in 4.42s (ok)
+2026-12-14 09:42:59,891 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:42:59,908 INFO shopdesk.api: turn conv-4c6f648a285c/on13-1 done in 3.19s (ok)
+2026-12-14 09:42:59,972 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:01,154 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:01,160 INFO shopdesk.api: turn conv-3923dae3c998/on8-4 done in 6.01s (ok)
+2026-12-14 09:43:02,428 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:02,436 INFO shopdesk.api: turn conv-65e279b132dc/on14-1 done in 4.75s (ok)
+2026-12-14 09:43:02,861 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:02,865 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-0 done in 2.44s (ok)
+2026-12-14 09:43:04,033 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:04,046 INFO shopdesk.api: turn conv-e3c90ed4c129/on16-0 done in 2.15s (ok)
+2026-12-14 09:43:04,145 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:04,149 INFO shopdesk.api: turn conv-4c6f648a285c/on13-2 done in 2.53s (ok)
+2026-12-14 09:43:04,452 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:04,468 INFO shopdesk.api: turn conv-3923dae3c998/on8-5 done in 2.22s (ok)
+2026-12-14 09:43:06,657 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:06,671 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-1 done in 2.62s (ok)
+2026-12-14 09:43:07,023 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:07,039 INFO shopdesk.api: turn conv-65e279b132dc/on14-2 done in 3.53s (ok)
+2026-12-14 09:43:07,168 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:08,005 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:08,649 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:08,655 INFO shopdesk.api: turn conv-bd7b9f32d733/on17-0 done in 1.96s (ok)
+2026-12-14 09:43:09,289 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:10,364 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:10,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:10,383 INFO shopdesk.api: turn conv-4c6f648a285c/on13-3 done in 4.81s (ok)
+2026-12-14 09:43:10,383 INFO shopdesk.api: turn conv-65e279b132dc/on14-3 done in 2.40s (ok)
+2026-12-14 09:43:10,480 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:11,555 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:11,563 INFO shopdesk.api: turn conv-e3c90ed4c129/on16-1 done in 6.40s (ok)
+2026-12-14 09:43:11,844 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:12,694 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:12,709 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-2 done in 4.91s (ok)
+2026-12-14 09:43:13,945 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:13,953 INFO shopdesk.api: turn conv-bd7b9f32d733/on17-1 done in 4.10s (ok)
+2026-12-14 09:43:14,101 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:14,112 INFO shopdesk.api: turn conv-4c6f648a285c/on13-4 done in 2.40s (ok)
+2026-12-14 09:43:15,151 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:15,681 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:15,908 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:15,912 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-3 done in 2.17s (ok)
+2026-12-14 09:43:17,378 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:17,382 INFO shopdesk.api: turn conv-65e279b132dc/on14-4 done in 5.74s (ok)
+2026-12-14 09:43:17,875 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:17,881 INFO shopdesk.api: turn conv-bd7b9f32d733/on17-2 done in 2.80s (ok)
+2026-12-14 09:43:18,197 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:18,201 INFO shopdesk.api: turn conv-e3c90ed4c129/on16-2 done in 5.43s (ok)
+2026-12-14 09:43:19,140 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:19,140 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-0 done in 2.26s (ok)
+2026-12-14 09:43:19,481 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:19,485 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-4 done in 2.48s (ok)
+2026-12-14 09:43:22,076 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:22,094 INFO shopdesk.api: turn conv-e4e53f6e346e/on19-0 done in 2.24s (ok)
+2026-12-14 09:43:22,377 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:22,386 INFO shopdesk.api: turn conv-bd7b9f32d733/on17-3 done in 3.27s (ok)
+2026-12-14 09:43:22,497 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:23,041 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:23,069 INFO shopdesk.api: turn conv-80f8e109e7aa/on15-5 done in 2.44s (ok)
+2026-12-14 09:43:23,141 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:23,144 INFO shopdesk.api: turn conv-9f40d66e2e2c/on20-0 done in 2.05s (ok)
+2026-12-14 09:43:24,816 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:25,379 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:26,262 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:26,274 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:27,569 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:27,857 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:27,863 INFO shopdesk.api: turn conv-e4e53f6e346e/on19-1 done in 4.71s (ok)
+2026-12-14 09:43:28,388 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:28,393 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-1 done in 7.93s (ok)
+2026-12-14 09:43:28,544 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:28,714 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:28,720 INFO shopdesk.api: turn conv-bd7b9f32d733/on17-4 done in 5.16s (ok)
+2026-12-14 09:43:30,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:30,231 INFO shopdesk.api: turn conv-164f12a066e9/on21-0 done in 4.70s (ok)
+2026-12-14 09:43:30,994 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:31,105 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:31,121 INFO shopdesk.api: turn conv-9f40d66e2e2c/on20-1 done in 6.91s (ok)
+2026-12-14 09:43:32,376 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:32,997 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:33,726 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:34,567 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:34,571 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-2 done in 4.63s (ok)
+2026-12-14 09:43:34,571 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:34,583 INFO shopdesk.api: turn conv-df577c67652b/on22-0 done in 2.79s (ok)
+2026-12-14 09:43:34,742 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:34,996 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:36,658 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:37,087 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:37,099 INFO shopdesk.api: turn conv-9f40d66e2e2c/on20-2 done in 4.70s (ok)
+2026-12-14 09:43:37,438 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:37,456 INFO shopdesk.api: turn conv-e4e53f6e346e/on19-2 done in 8.35s (ok)
+2026-12-14 09:43:37,843 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:38,258 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:38,270 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-3 done in 2.42s (ok)
+2026-12-14 09:43:38,719 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:40,415 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:40,422 INFO shopdesk.api: turn conv-9f40d66e2e2c/on20-3 done in 1.98s (ok)
+2026-12-14 09:43:40,560 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:40,692 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:40,698 INFO shopdesk.api: turn conv-df577c67652b/on22-1 done in 4.98s (ok)
+2026-12-14 09:43:41,086 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:41,093 INFO shopdesk.api: turn conv-e4e53f6e346e/on19-3 done in 2.52s (ok)
+2026-12-14 09:43:42,028 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:42,037 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-4 done in 2.52s (ok)
+2026-12-14 09:43:42,790 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:43,099 INFO shopdesk.api: turn conv-164f12a066e9/on21-1 done in 11.45s (ok)
+2026-12-14 09:43:45,025 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:45,033 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:45,039 INFO shopdesk.api: turn conv-f5b4c4373b81/on23-0 done in 2.40s (ok)
+2026-12-14 09:43:45,459 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:45,711 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:45,725 INFO shopdesk.api: turn conv-bd57a00ce307/on24-0 done in 2.11s (ok)
+2026-12-14 09:43:47,456 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:47,474 INFO shopdesk.api: turn conv-7bf5883bcd71/on18-5 done in 4.23s (ok)
+2026-12-14 09:43:47,602 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:47,606 INFO shopdesk.api: turn conv-b7c48fc93d0c/on25-0 done in 2.17s (ok)
+2026-12-14 09:43:47,744 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:47,744 INFO shopdesk.api: turn conv-df577c67652b/on22-2 done in 5.64s (ok)
+2026-12-14 09:43:49,509 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:49,589 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:51,153 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:51,353 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:51,431 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:51,443 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:52,123 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:52,123 INFO shopdesk.api: turn conv-226cd4ca63bf/on26-0 done in 1.98s (ok)
+2026-12-14 09:43:53,227 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:53,854 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:53,855 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:53,871 INFO shopdesk.api: turn conv-bd57a00ce307/on24-1 done in 6.83s (ok)
+2026-12-14 09:43:53,871 INFO shopdesk.api: turn conv-df577c67652b/on22-3 done in 5.04s (ok)
+2026-12-14 09:43:53,975 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:53,984 INFO shopdesk.api: turn conv-f5b4c4373b81/on23-1 done in 7.77s (ok)
+2026-12-14 09:43:55,712 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:55,817 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:55,822 INFO shopdesk.api: turn conv-b7c48fc93d0c/on25-1 done in 7.21s (ok)
+2026-12-14 09:43:57,695 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:57,869 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:57,986 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:57,990 INFO shopdesk.api: turn conv-226cd4ca63bf/on26-1 done in 4.50s (ok)
+2026-12-14 09:43:58,807 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:43:58,825 INFO shopdesk.api: turn conv-ac4f54fef252/on27-0 done in 2.54s (ok)
+2026-12-14 09:43:59,199 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:00,448 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:01,274 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:02,096 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:02,102 INFO shopdesk.api: turn conv-226cd4ca63bf/on26-2 done in 2.70s (ok)
+2026-12-14 09:44:02,109 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:02,116 INFO shopdesk.api: turn conv-b7c48fc93d0c/on25-2 done in 5.10s (ok)
+2026-12-14 09:44:02,447 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:03,257 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:03,267 INFO shopdesk.api: turn conv-f5b4c4373b81/on23-2 done in 8.19s (ok)
+2026-12-14 09:44:03,522 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:03,538 INFO shopdesk.api: turn conv-bd57a00ce307/on24-2 done in 8.18s (ok)
+2026-12-14 09:44:04,589 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:05,946 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:05,960 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:05,977 INFO shopdesk.api: turn conv-b7c48fc93d0c/on25-3 done in 2.63s (ok)
+2026-12-14 09:44:07,224 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:07,228 INFO shopdesk.api: turn conv-bd57a00ce307/on24-3 done in 2.23s (ok)
+2026-12-14 09:44:07,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:07,256 INFO shopdesk.api: turn conv-f5b4c4373b81/on23-3 done in 2.80s (ok)
+2026-12-14 09:44:07,435 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:07,447 INFO shopdesk.api: turn conv-ac4f54fef252/on27-1 done in 7.53s (ok)
+2026-12-14 09:44:08,031 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:08,037 INFO shopdesk.api: turn conv-226cd4ca63bf/on26-3 done in 4.49s (ok)
+2026-12-14 09:44:09,175 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:11,455 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:11,461 INFO shopdesk.api: turn conv-b7c48fc93d0c/on25-4 done in 4.36s (ok)
+2026-12-14 09:44:11,591 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:11,843 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:11,846 INFO shopdesk.api: turn conv-c8dd5231d649/on30-0 done in 2.35s (ok)
+2026-12-14 09:44:12,357 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:12,362 INFO shopdesk.api: turn conv-a2968b2fa96c/on28-0 done in 2.22s (ok)
+2026-12-14 09:44:12,605 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:12,605 INFO shopdesk.api: turn conv-b672da03d466/on29-0 done in 2.98s (ok)
+2026-12-14 09:44:13,644 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:13,652 INFO shopdesk.api: turn conv-ac4f54fef252/on27-2 done in 4.92s (ok)
+2026-12-14 09:44:14,391 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:14,398 INFO shopdesk.api: turn conv-f4f891ddc77f/on31-0 done in 1.99s (ok)
+2026-12-14 09:44:15,361 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:15,505 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:15,614 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:17,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:17,491 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:17,863 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:17,871 INFO shopdesk.api: turn conv-b672da03d466/on29-1 done in 4.21s (ok)
+2026-12-14 09:44:17,871 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:18,584 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:18,584 INFO shopdesk.api: turn conv-f9d937579f61/on32-0 done in 2.55s (ok)
+2026-12-14 09:44:19,234 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:19,242 INFO shopdesk.api: turn conv-c8dd5231d649/on30-1 done in 5.72s (ok)
+2026-12-14 09:44:19,476 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:19,814 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:19,825 INFO shopdesk.api: turn conv-a2968b2fa96c/on28-1 done in 6.44s (ok)
+2026-12-14 09:44:21,119 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:21,125 INFO shopdesk.api: turn conv-b672da03d466/on29-2 done in 2.26s (ok)
+2026-12-14 09:44:21,842 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:21,846 INFO shopdesk.api: turn conv-f4f891ddc77f/on31-1 done in 6.29s (ok)
+2026-12-14 09:44:22,003 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:22,677 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:23,586 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:24,105 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:24,145 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:25,284 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:25,461 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:25,471 INFO shopdesk.api: turn conv-c8dd5231d649/on30-2 done in 5.05s (ok)
+2026-12-14 09:44:26,040 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:26,046 INFO shopdesk.api: turn conv-a2968b2fa96c/on28-2 done in 4.85s (ok)
+2026-12-14 09:44:26,308 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:26,315 INFO shopdesk.api: turn conv-f9d937579f61/on32-1 done in 6.60s (ok)
+2026-12-14 09:44:26,987 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:26,996 INFO shopdesk.api: turn conv-b672da03d466/on29-3 done in 4.93s (ok)
+2026-12-14 09:44:27,271 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:28,679 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:28,687 INFO shopdesk.api: turn conv-c8dd5231d649/on30-3 done in 2.03s (ok)
+2026-12-14 09:44:29,476 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:29,482 INFO shopdesk.api: turn conv-f4f891ddc77f/on31-2 done in 6.38s (ok)
+2026-12-14 09:44:30,130 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:30,144 INFO shopdesk.api: turn conv-f9d937579f61/on32-2 done in 2.40s (ok)
+2026-12-14 09:44:30,430 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:30,616 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:32,680 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:32,680 INFO shopdesk.api: turn conv-806b495ee17f/on33-0 done in 4.09s (ok)
+2026-12-14 09:44:32,840 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:33,206 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:33,206 INFO shopdesk.api: turn conv-b672da03d466/on29-4 done in 5.38s (ok)
+2026-12-14 09:44:34,091 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:34,707 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:34,723 INFO shopdesk.api: turn conv-dfeb1180e9c6/on35-0 done in 2.54s (ok)
+2026-12-14 09:44:34,976 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:34,976 INFO shopdesk.api: turn conv-e1b60bc17d5d/on34-0 done in 4.14s (ok)
+2026-12-14 09:44:36,117 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:36,211 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:36,228 INFO shopdesk.api: turn conv-f9d937579f61/on32-3 done in 4.70s (ok)
+2026-12-14 09:44:37,728 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:38,388 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:38,392 INFO shopdesk.api: turn conv-31229d03f4e1/on36-0 done in 2.71s (ok)
+2026-12-14 09:44:38,593 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:38,657 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:39,668 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:41,217 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:41,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:41,221 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:41,230 INFO shopdesk.api: turn conv-68f36e2751da/on37-0 done in 2.38s (ok)
+2026-12-14 09:44:41,230 INFO shopdesk.api: turn conv-806b495ee17f/on33-1 done in 7.40s (ok)
+2026-12-14 09:44:41,976 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:41,985 INFO shopdesk.api: turn conv-dfeb1180e9c6/on35-1 done in 6.31s (ok)
+2026-12-14 09:44:42,190 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:44,084 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:44,098 INFO shopdesk.api: turn conv-e1b60bc17d5d/on34-1 done in 7.97s (ok)
+2026-12-14 09:44:44,156 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:44,384 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:45,663 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:46,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:46,233 INFO shopdesk.api: turn conv-d28eaed1d20b/on38-0 done in 2.39s (ok)
+2026-12-14 09:44:46,433 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:46,442 INFO shopdesk.api: turn conv-31229d03f4e1/on36-1 done in 6.49s (ok)
+2026-12-14 09:44:46,442 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:48,312 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:48,314 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:48,324 INFO shopdesk.api: turn conv-e1b60bc17d5d/on34-2 done in 2.62s (ok)
+2026-12-14 09:44:48,324 INFO shopdesk.api: turn conv-dfeb1180e9c6/on35-2 done in 5.05s (ok)
+2026-12-14 09:44:49,129 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:49,175 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:49,182 INFO shopdesk.api: turn conv-68f36e2751da/on37-1 done in 6.75s (ok)
+2026-12-14 09:44:50,455 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:51,108 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:52,153 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:52,779 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:52,927 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:53,250 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:53,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:53,379 INFO shopdesk.api: turn conv-d28eaed1d20b/on38-1 done in 6.14s (ok)
+2026-12-14 09:44:54,473 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:54,480 INFO shopdesk.api: turn conv-e1b60bc17d5d/on34-3 done in 4.92s (ok)
+2026-12-14 09:44:55,359 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:55,370 INFO shopdesk.api: turn conv-dfeb1180e9c6/on35-3 done in 5.93s (ok)
+2026-12-14 09:44:55,486 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:55,490 INFO shopdesk.api: turn conv-31229d03f4e1/on36-2 done in 7.73s (ok)
+2026-12-14 09:44:55,490 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:55,501 INFO shopdesk.api: turn conv-68f36e2751da/on37-2 done in 5.16s (ok)
+2026-12-14 09:44:56,728 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:57,963 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:57,979 INFO shopdesk.api: turn conv-e1b60bc17d5d/on34-4 done in 2.39s (ok)
+2026-12-14 09:44:58,844 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:58,907 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:58,913 INFO shopdesk.api: turn conv-61f384efbf76/on39-0 done in 2.31s (ok)
+2026-12-14 09:44:59,229 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:59,229 INFO shopdesk.api: turn conv-68f36e2751da/on37-3 done in 2.28s (ok)
+2026-12-14 09:44:59,838 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:44:59,846 INFO shopdesk.api: turn conv-ee2d6e40dc2a/on40-0 done in 2.29s (ok)
+2026-12-14 09:45:01,620 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:02,439 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:02,775 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:02,782 INFO shopdesk.api: turn conv-e8fe71fcc867/on41-0 done in 2.21s (ok)
+2026-12-14 09:45:04,092 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:04,097 INFO shopdesk.api: turn conv-bc385ed0d87d/on42-0 done in 2.35s (ok)
+2026-12-14 09:45:04,177 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:04,177 INFO shopdesk.api: turn conv-d28eaed1d20b/on38-2 done in 9.68s (ok)
+2026-12-14 09:45:04,271 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:04,284 INFO shopdesk.api: turn conv-70ec47aa7944/on43-0 done in 2.03s (ok)
+2026-12-14 09:45:04,557 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:05,908 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:06,553 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:06,560 INFO shopdesk.api: turn conv-61f384efbf76/on39-1 done in 6.26s (ok)
+2026-12-14 09:45:07,422 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:07,468 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:07,708 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:07,712 INFO shopdesk.api: turn conv-d28eaed1d20b/on38-3 done in 2.30s (ok)
+2026-12-14 09:45:08,430 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:08,438 INFO shopdesk.api: turn conv-e8fe71fcc867/on41-1 done in 4.74s (ok)
+2026-12-14 09:45:09,174 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:09,184 INFO shopdesk.api: turn conv-70ec47aa7944/on43-1 done in 3.86s (ok)
+2026-12-14 09:45:10,002 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:10,018 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:10,034 INFO shopdesk.api: turn conv-bc385ed0d87d/on42-1 done in 4.83s (ok)
+2026-12-14 09:45:10,964 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:11,750 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:12,493 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:12,503 INFO shopdesk.api: turn conv-61f384efbf76/on39-2 done in 4.90s (ok)
+2026-12-14 09:45:12,804 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:12,820 INFO shopdesk.api: turn conv-ceb607e74441/on44-0 done in 4.00s (ok)
+2026-12-14 09:45:13,252 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:13,271 INFO shopdesk.api: turn conv-bc385ed0d87d/on42-2 done in 1.91s (ok)
+2026-12-14 09:45:14,007 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:14,015 INFO shopdesk.api: turn conv-e8fe71fcc867/on41-2 done in 4.45s (ok)
+2026-12-14 09:45:14,199 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:16,361 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:16,373 INFO shopdesk.api: turn conv-8bfc2b214023/on45-0 done in 4.30s (ok)
+2026-12-14 09:45:16,635 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:16,644 INFO shopdesk.api: turn conv-61f384efbf76/on39-3 done in 2.38s (ok)
+2026-12-14 09:45:17,081 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:17,092 INFO shopdesk.api: turn conv-bc385ed0d87d/on42-3 done in 2.59s (ok)
+2026-12-14 09:45:17,099 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:17,881 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:19,438 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:19,442 INFO shopdesk.api: turn conv-88aa372caf1e/on46-0 done in 4.20s (ok)
+2026-12-14 09:45:19,873 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:19,877 INFO shopdesk.api: turn conv-52bdd7d9efe1/on47-0 done in 4.73s (ok)
+2026-12-14 09:45:20,046 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:21,409 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:21,425 INFO shopdesk.api: turn conv-c827bab208f0/on48-0 done in 2.38s (ok)
+2026-12-14 09:45:21,509 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:21,523 INFO shopdesk.api: turn conv-05f52ce6fc17/on49-0 done in 2.26s (ok)
+2026-12-14 09:45:22,182 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:22,646 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:24,220 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:24,228 INFO shopdesk.api: turn conv-44b6b34dbd79/on50-0 done in 2.03s (ok)
+2026-12-14 09:45:24,534 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:24,630 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:24,634 INFO shopdesk.api: turn conv-8bfc2b214023/on45-1 done in 6.95s (ok)
+2026-12-14 09:45:24,811 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:25,032 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:26,748 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:26,825 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:27,050 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:27,068 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:28,426 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:28,978 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:28,984 INFO shopdesk.api: turn conv-05f52ce6fc17/on49-1 done in 6.54s (ok)
+2026-12-14 09:45:29,057 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:29,168 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:29,170 INFO shopdesk.api: turn conv-c827bab208f0/on48-1 done in 6.56s (ok)
+2026-12-14 09:45:29,445 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:29,456 INFO shopdesk.api: turn conv-44b6b34dbd79/on50-1 done in 4.07s (ok)
+2026-12-14 09:45:30,898 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:30,918 INFO shopdesk.api: turn conv-8bfc2b214023/on45-2 done in 5.07s (ok)
+2026-12-14 09:45:31,708 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:31,804 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:32,961 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:34,035 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:34,082 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:34,082 INFO shopdesk.api: turn conv-88aa372caf1e/on46-1 done in 13.59s (ok)
+2026-12-14 09:45:35,053 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:35,272 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:35,287 INFO shopdesk.api: turn conv-c827bab208f0/on48-2 done in 4.81s (ok)
+2026-12-14 09:45:35,952 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:35,953 INFO shopdesk.api: turn conv-91a4de516abe/on52-0 done in 2.54s (ok)
+2026-12-14 09:45:36,174 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:36,174 INFO shopdesk.api: turn conv-05f52ce6fc17/on49-2 done in 6.35s (ok)
+2026-12-14 09:45:37,078 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:37,078 INFO shopdesk.api: turn conv-d9a922e5603a/on51-0 done in 4.87s (ok)
+2026-12-14 09:45:37,872 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:37,872 INFO shopdesk.api: turn conv-88aa372caf1e/on46-2 done in 2.50s (ok)
+2026-12-14 09:45:38,316 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:38,332 INFO shopdesk.api: turn conv-c827bab208f0/on48-3 done in 1.82s (ok)
+2026-12-14 09:45:39,218 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:39,392 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:39,392 INFO shopdesk.api: turn conv-05f52ce6fc17/on49-3 done in 2.43s (ok)
+2026-12-14 09:45:40,507 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:40,512 INFO shopdesk.api: turn conv-d9a922e5603a/on51-1 done in 2.25s (ok)
+2026-12-14 09:45:41,298 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:41,302 INFO shopdesk.api: turn conv-88aa372caf1e/on46-3 done in 2.38s (ok)
+2026-12-14 09:45:42,647 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:42,677 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:42,686 INFO shopdesk.api: turn conv-3f6ca4bbc863/on53-0 done in 2.25s (ok)
+2026-12-14 09:45:44,260 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:44,264 INFO shopdesk.api: turn conv-d9a922e5603a/on51-2 done in 2.51s (ok)
+2026-12-14 09:45:44,323 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:44,323 INFO shopdesk.api: turn conv-a2013bc387b4/on54-0 done in 2.54s (ok)
+2026-12-14 09:45:45,061 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:45,077 INFO shopdesk.api: turn conv-91a4de516abe/on52-1 done in 8.05s (ok)
+2026-12-14 09:45:46,037 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:46,053 INFO shopdesk.api: turn conv-152ef7defaef/on55-0 done in 2.36s (ok)
+2026-12-14 09:45:46,728 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:47,788 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:48,674 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:48,682 INFO shopdesk.api: turn conv-91a4de516abe/on52-2 done in 2.22s (ok)
+2026-12-14 09:45:49,068 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:49,084 INFO shopdesk.api: turn conv-3f6ca4bbc863/on53-1 done in 5.11s (ok)
+2026-12-14 09:45:49,620 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:49,741 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:49,757 INFO shopdesk.api: turn conv-149e85fd4cb2/on56-0 done in 2.00s (ok)
+2026-12-14 09:45:50,108 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:51,762 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:51,767 INFO shopdesk.api: turn conv-a2013bc387b4/on54-1 done in 6.30s (ok)
+2026-12-14 09:45:52,589 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:52,594 INFO shopdesk.api: turn conv-3f6ca4bbc863/on53-2 done in 2.48s (ok)
+2026-12-14 09:45:52,671 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:52,677 INFO shopdesk.api: turn conv-152ef7defaef/on55-1 done in 5.06s (ok)
+2026-12-14 09:45:52,708 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:52,711 INFO shopdesk.api: turn conv-1aa405a4d48d/on57-0 done in 2.10s (ok)
+2026-12-14 09:45:53,080 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:54,881 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:55,529 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:55,622 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:56,230 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:56,234 INFO shopdesk.api: turn conv-152ef7defaef/on55-2 done in 2.18s (ok)
+2026-12-14 09:45:56,476 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:56,480 INFO shopdesk.api: turn conv-3f6ca4bbc863/on53-3 done in 2.62s (ok)
+2026-12-14 09:45:57,716 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:57,733 INFO shopdesk.api: turn conv-149e85fd4cb2/on56-1 done in 6.91s (ok)
+2026-12-14 09:45:57,801 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:57,809 INFO shopdesk.api: turn conv-1aa405a4d48d/on57-1 done in 4.01s (ok)
+2026-12-14 09:45:57,809 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:57,815 INFO shopdesk.api: turn conv-a2013bc387b4/on54-2 done in 4.80s (ok)
+2026-12-14 09:45:59,479 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:59,483 INFO shopdesk.api: turn conv-3f6ca4bbc863/on53-4 done in 2.05s (ok)
+2026-12-14 09:45:59,900 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:45:59,912 INFO shopdesk.api: turn conv-152ef7defaef/on55-3 done in 2.41s (ok)
+2026-12-14 09:46:00,990 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:00,996 INFO shopdesk.api: turn conv-1aa405a4d48d/on57-2 done in 2.07s (ok)
+2026-12-14 09:46:01,648 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:01,665 INFO shopdesk.api: turn conv-149e85fd4cb2/on56-2 done in 2.48s (ok)
+2026-12-14 09:46:02,560 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:02,569 INFO shopdesk.api: turn conv-dc7b5462c193/on58-0 done in 2.19s (ok)
+2026-12-14 09:46:03,943 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:03,956 INFO shopdesk.api: turn conv-152ef7defaef/on55-4 done in 2.73s (ok)
+2026-12-14 09:46:04,324 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:04,328 INFO shopdesk.api: turn conv-ec4b347bf8b1/on59-0 done in 2.53s (ok)
+2026-12-14 09:46:04,388 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:04,404 INFO shopdesk.api: turn conv-1aa405a4d48d/on57-3 done in 2.35s (ok)
+2026-12-14 09:46:05,543 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:05,549 INFO shopdesk.api: turn conv-149e85fd4cb2/on56-3 done in 2.52s (ok)
+2026-12-14 09:46:05,674 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:07,572 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:07,857 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:07,863 INFO shopdesk.api: turn conv-152ef7defaef/on55-5 done in 2.53s (ok)
+2026-12-14 09:46:08,397 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:08,409 INFO shopdesk.api: turn conv-dc7b5462c193/on58-1 done in 4.68s (ok)
+2026-12-14 09:46:08,645 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:08,651 INFO shopdesk.api: turn conv-4bce918851f9/on60-0 done in 2.35s (ok)
+2026-12-14 09:46:09,599 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:10,564 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:10,570 INFO shopdesk.api: turn conv-158a7929b348/on61-0 done in 2.38s (ok)
+2026-12-14 09:46:11,123 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:11,732 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:11,797 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:11,804 INFO shopdesk.api: turn conv-152ef7defaef/on55-6 done in 2.63s (ok)
+2026-12-14 09:46:12,159 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:12,163 INFO shopdesk.api: turn conv-ec4b347bf8b1/on59-1 done in 6.78s (ok)
+2026-12-14 09:46:13,557 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:13,563 INFO shopdesk.api: turn conv-dc7b5462c193/on58-2 done in 4.27s (ok)
+2026-12-14 09:46:13,725 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:13,824 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:15,382 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:15,388 INFO shopdesk.api: turn conv-152ef7defaef/on55-7 done in 2.33s (ok)
+2026-12-14 09:46:15,751 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:15,832 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:15,840 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:17,159 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:17,165 INFO shopdesk.api: turn conv-dc7b5462c193/on58-3 done in 2.51s (ok)
+2026-12-14 09:46:18,053 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:18,406 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:18,414 INFO shopdesk.api: turn conv-158a7929b348/on61-1 done in 6.45s (ok)
+2026-12-14 09:46:18,496 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:18,505 INFO shopdesk.api: turn conv-ec4b347bf8b1/on59-2 done in 5.28s (ok)
+2026-12-14 09:46:18,706 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:18,717 INFO shopdesk.api: turn conv-152ef7defaef/on55-8 done in 2.09s (ok)
+2026-12-14 09:46:20,171 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:20,658 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:22,106 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:22,552 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:22,563 INFO shopdesk.api: turn conv-4bce918851f9/on60-1 done in 12.95s (ok)
+2026-12-14 09:46:22,999 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:23,014 INFO shopdesk.api: turn conv-dc7b5462c193/on58-4 done in 4.89s (ok)
+2026-12-14 09:46:23,310 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:23,327 INFO shopdesk.api: turn conv-99beec4b5837/on62-0 done in 2.24s (ok)
+2026-12-14 09:46:23,382 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:23,390 INFO shopdesk.api: turn conv-5a39cd30b246/on63-0 done in 2.27s (ok)
+2026-12-14 09:46:24,349 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:26,201 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:26,328 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:26,339 INFO shopdesk.api: turn conv-4bce918851f9/on60-2 done in 2.58s (ok)
+2026-12-14 09:46:26,666 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:26,936 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:26,954 INFO shopdesk.api: turn conv-158a7929b348/on61-2 done in 7.24s (ok)
+2026-12-14 09:46:27,686 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:27,692 INFO shopdesk.api: turn conv-b274b1cd0448/on64-0 done in 2.27s (ok)
+2026-12-14 09:46:28,532 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:28,748 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:30,048 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:30,720 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:30,800 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:30,820 INFO shopdesk.api: turn conv-158a7929b348/on61-3 done in 2.30s (ok)
+2026-12-14 09:46:30,827 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:30,834 INFO shopdesk.api: turn conv-99beec4b5837/on62-1 done in 6.53s (ok)
+2026-12-14 09:46:31,295 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:31,306 INFO shopdesk.api: turn conv-5a39cd30b246/on63-1 done in 6.81s (ok)
+2026-12-14 09:46:32,301 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:32,318 INFO shopdesk.api: turn conv-4bce918851f9/on60-3 done in 4.80s (ok)
+2026-12-14 09:46:32,765 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:32,781 INFO shopdesk.api: turn conv-b274b1cd0448/on64-1 done in 3.96s (ok)
+2026-12-14 09:46:34,275 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:34,519 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:35,008 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:35,018 INFO shopdesk.api: turn conv-dd88bc1f992a/on65-0 done in 2.28s (ok)
+2026-12-14 09:46:36,070 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:36,081 INFO shopdesk.api: turn conv-4bce918851f9/on60-4 done in 2.43s (ok)
+2026-12-14 09:46:37,179 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:37,187 INFO shopdesk.api: turn conv-5a39cd30b246/on63-2 done in 4.59s (ok)
+2026-12-14 09:46:37,237 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:37,382 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:37,928 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:39,414 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:39,417 INFO shopdesk.api: turn conv-b274b1cd0448/on64-2 done in 5.51s (ok)
+2026-12-14 09:46:39,906 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:39,912 INFO shopdesk.api: turn conv-4bce918851f9/on60-5 done in 2.90s (ok)
+2026-12-14 09:46:40,007 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:40,115 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:40,124 INFO shopdesk.api: turn conv-99beec4b5837/on62-2 done in 8.07s (ok)
+2026-12-14 09:46:40,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:42,278 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:42,285 INFO shopdesk.api: turn conv-dd88bc1f992a/on65-1 done in 6.28s (ok)
+2026-12-14 09:46:42,347 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:42,825 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:43,371 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:43,377 INFO shopdesk.api: turn conv-9d5c8d3bfe2f/on66-0 done in 2.33s (ok)
+2026-12-14 09:46:43,754 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:43,759 INFO shopdesk.api: turn conv-4bce918851f9/on60-6 done in 2.77s (ok)
+2026-12-14 09:46:44,461 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:44,478 INFO shopdesk.api: turn conv-5a39cd30b246/on63-3 done in 6.23s (ok)
+2026-12-14 09:46:44,876 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:45,193 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:46,323 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:47,074 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:47,137 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:47,375 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:47,383 INFO shopdesk.api: turn conv-b274b1cd0448/on64-3 done in 6.77s (ok)
+2026-12-14 09:46:48,389 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:49,077 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:49,082 INFO shopdesk.api: turn conv-dd88bc1f992a/on65-2 done in 6.05s (ok)
+2026-12-14 09:46:49,196 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:49,204 INFO shopdesk.api: turn conv-00cb2f5daa29/on67-0 done in 1.96s (ok)
+2026-12-14 09:46:49,278 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:49,291 INFO shopdesk.api: turn conv-4bce918851f9/on60-7 done in 4.56s (ok)
+2026-12-14 09:46:50,678 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:50,686 INFO shopdesk.api: turn conv-9d5c8d3bfe2f/on66-1 done in 6.25s (ok)
+2026-12-14 09:46:51,924 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:51,927 INFO shopdesk.api: turn conv-123884bbccd1/on68-0 done in 2.06s (ok)
+2026-12-14 09:46:52,916 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:53,212 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:53,212 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-0 done in 2.05s (ok)
+2026-12-14 09:46:53,937 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:54,144 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:54,973 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:55,157 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:56,135 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:56,177 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:56,183 INFO shopdesk.api: turn conv-90d4241ad4ef/on70-0 done in 4.88s (ok)
+2026-12-14 09:46:56,183 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:56,190 INFO shopdesk.api: turn conv-9d5c8d3bfe2f/on66-2 done in 4.59s (ok)
+2026-12-14 09:46:56,990 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:57,717 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:57,726 INFO shopdesk.api: turn conv-00cb2f5daa29/on67-1 done in 7.51s (ok)
+2026-12-14 09:46:57,853 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:59,468 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:59,484 INFO shopdesk.api: turn conv-9d5c8d3bfe2f/on66-3 done in 2.40s (ok)
+2026-12-14 09:46:59,500 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:46:59,508 INFO shopdesk.api: turn conv-123884bbccd1/on68-1 done in 6.51s (ok)
+2026-12-14 09:47:00,095 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:00,103 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-1 done in 5.73s (ok)
+2026-12-14 09:47:00,830 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:00,846 INFO shopdesk.api: turn conv-76cd0bf15e1b/on71-0 done in 2.05s (ok)
+2026-12-14 09:47:01,503 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:03,014 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:03,833 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:03,944 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:03,956 INFO shopdesk.api: turn conv-7b7abc21e355/on72-0 done in 2.29s (ok)
+2026-12-14 09:47:04,005 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:04,014 INFO shopdesk.api: turn conv-00cb2f5daa29/on67-2 done in 5.13s (ok)
+2026-12-14 09:47:04,235 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:05,579 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:05,960 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:06,104 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:06,124 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-2 done in 4.83s (ok)
+2026-12-14 09:47:07,600 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:08,095 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:08,109 INFO shopdesk.api: turn conv-76cd0bf15e1b/on71-1 done in 6.03s (ok)
+2026-12-14 09:47:08,311 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:08,311 INFO shopdesk.api: turn conv-123884bbccd1/on68-2 done in 7.69s (ok)
+2026-12-14 09:47:08,482 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:08,494 INFO shopdesk.api: turn conv-920521940190/on73-0 done in 2.20s (ok)
+2026-12-14 09:47:09,778 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:09,782 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-3 done in 2.41s (ok)
+2026-12-14 09:47:10,136 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:10,140 INFO shopdesk.api: turn conv-7b7abc21e355/on72-1 done in 4.96s (ok)
+2026-12-14 09:47:11,540 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:11,828 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:11,836 INFO shopdesk.api: turn conv-123884bbccd1/on68-3 done in 2.35s (ok)
+2026-12-14 09:47:12,390 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:13,452 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:13,452 INFO shopdesk.api: turn conv-7b7abc21e355/on72-2 done in 2.29s (ok)
+2026-12-14 09:47:13,949 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:13,963 INFO shopdesk.api: turn conv-76cd0bf15e1b/on71-2 done in 4.50s (ok)
+2026-12-14 09:47:14,509 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:15,183 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:15,193 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-4 done in 4.16s (ok)
+2026-12-14 09:47:17,004 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:17,016 INFO shopdesk.api: turn conv-24246d3a0ee0/on75-0 done in 2.12s (ok)
+2026-12-14 09:47:17,180 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:17,184 INFO shopdesk.api: turn conv-920521940190/on73-1 done in 7.82s (ok)
+2026-12-14 09:47:17,386 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:17,402 INFO shopdesk.api: turn conv-76cd0bf15e1b/on71-3 done in 2.15s (ok)
+2026-12-14 09:47:17,420 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:17,437 INFO shopdesk.api: turn conv-80e1a329e018/on74-0 done in 3.33s (ok)
+2026-12-14 09:47:19,187 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:20,350 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:20,534 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:20,786 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:21,519 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:21,535 INFO shopdesk.api: turn conv-7c02d6d0c0da/on69-5 done in 5.10s (ok)
+2026-12-14 09:47:22,061 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:22,067 INFO shopdesk.api: turn conv-7cda60a29098/on76-0 done in 2.00s (ok)
+2026-12-14 09:47:22,253 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:23,038 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:23,235 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:23,242 INFO shopdesk.api: turn conv-80e1a329e018/on74-1 done in 4.67s (ok)
+2026-12-14 09:47:24,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:24,260 INFO shopdesk.api: turn conv-24246d3a0ee0/on75-1 done in 6.20s (ok)
+2026-12-14 09:47:25,292 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:25,296 INFO shopdesk.api: turn conv-920521940190/on73-2 done in 7.21s (ok)
+2026-12-14 09:47:25,522 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:26,734 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:26,746 INFO shopdesk.api: turn conv-065c40cee670/on77-0 done in 2.28s (ok)
+2026-12-14 09:47:27,091 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:27,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:27,265 INFO shopdesk.api: turn conv-80e1a329e018/on74-2 done in 2.61s (ok)
+2026-12-14 09:47:28,211 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:28,217 INFO shopdesk.api: turn conv-7cda60a29098/on76-1 done in 4.97s (ok)
+2026-12-14 09:47:29,078 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:30,139 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:30,278 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:30,284 INFO shopdesk.api: turn conv-153c89f72abc/on78-0 done in 2.43s (ok)
+2026-12-14 09:47:31,122 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:31,151 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:31,151 INFO shopdesk.api: turn conv-24246d3a0ee0/on75-2 done in 5.86s (ok)
+2026-12-14 09:47:31,312 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:32,949 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:32,957 INFO shopdesk.api: turn conv-065c40cee670/on77-1 done in 5.09s (ok)
+2026-12-14 09:47:33,254 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:33,551 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:33,620 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:33,638 INFO shopdesk.api: turn conv-80e1a329e018/on74-3 done in 5.19s (ok)
+2026-12-14 09:47:34,081 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:34,097 INFO shopdesk.api: turn conv-24246d3a0ee0/on75-3 done in 2.03s (ok)
+2026-12-14 09:47:35,174 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:35,974 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:35,980 INFO shopdesk.api: turn conv-7cda60a29098/on76-2 done in 6.76s (ok)
+2026-12-14 09:47:36,565 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:36,571 INFO shopdesk.api: turn conv-065c40cee670/on77-2 done in 2.56s (ok)
+2026-12-14 09:47:37,149 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:37,154 INFO shopdesk.api: turn conv-80e1a329e018/on74-4 done in 2.39s (ok)
+2026-12-14 09:47:37,472 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:37,478 INFO shopdesk.api: turn conv-153c89f72abc/on78-1 done in 6.24s (ok)
+2026-12-14 09:47:38,108 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:38,112 INFO shopdesk.api: turn conv-eaced33851d2/on79-0 done in 2.07s (ok)
+2026-12-14 09:47:39,698 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:40,211 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:40,218 INFO shopdesk.api: turn conv-4968bc50b896/on80-0 done in 1.88s (ok)
+2026-12-14 09:47:40,532 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:41,157 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:41,296 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:42,085 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:42,092 INFO shopdesk.api: turn conv-065c40cee670/on77-3 done in 4.45s (ok)
+2026-12-14 09:47:43,311 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:43,319 INFO shopdesk.api: turn conv-80e1a329e018/on74-5 done in 5.02s (ok)
+2026-12-14 09:47:43,541 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:43,557 INFO shopdesk.api: turn conv-4968bc50b896/on80-1 done in 2.24s (ok)
+2026-12-14 09:47:43,593 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:43,593 INFO shopdesk.api: turn conv-153c89f72abc/on78-2 done in 5.07s (ok)
+2026-12-14 09:47:43,685 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:43,701 INFO shopdesk.api: turn conv-eaced33851d2/on79-1 done in 4.60s (ok)
+2026-12-14 09:47:44,630 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-0 done in 0.01s (input_blocked)
+2026-12-14 09:47:45,269 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:47,134 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:47,597 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:47,606 INFO shopdesk.api: turn conv-065c40cee670/on77-4 done in 4.57s (ok)
+2026-12-14 09:47:47,622 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:47,630 INFO shopdesk.api: turn conv-80e1a329e018/on74-6 done in 2.87s (ok)
+2026-12-14 09:47:47,657 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:49,139 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:49,307 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:49,317 INFO shopdesk.api: turn conv-eaced33851d2/on79-2 done in 4.68s (ok)
+2026-12-14 09:47:49,706 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:49,713 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-1 done in 4.04s (ok)
+2026-12-14 09:47:51,087 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:51,096 INFO shopdesk.api: turn conv-80e1a329e018/on74-7 done in 2.42s (ok)
+2026-12-14 09:47:51,651 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:51,660 INFO shopdesk.api: turn conv-4968bc50b896/on80-2 done in 7.13s (ok)
+2026-12-14 09:47:52,051 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:52,055 INFO shopdesk.api: turn conv-e30a4e6a71c1/on82-0 done in 2.31s (ok)
+2026-12-14 09:47:52,495 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:52,497 INFO shopdesk.api: turn conv-eaced33851d2/on79-3 done in 2.21s (ok)
+2026-12-14 09:47:53,128 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:53,132 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-2 done in 2.36s (ok)
+2026-12-14 09:47:54,694 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:54,706 INFO shopdesk.api: turn conv-80e1a329e018/on74-8 done in 2.50s (ok)
+2026-12-14 09:47:55,427 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:55,838 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:55,852 INFO shopdesk.api: turn conv-3e36642bebcc/on83-0 done in 2.06s (ok)
+2026-12-14 09:47:56,487 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:56,493 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-3 done in 2.24s (ok)
+2026-12-14 09:47:56,800 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:56,800 INFO shopdesk.api: turn conv-c379cac0eac4/on84-0 done in 2.26s (ok)
+2026-12-14 09:47:57,325 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:58,398 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:58,404 INFO shopdesk.api: turn conv-4c5b501c4907/on85-0 done in 2.05s (ok)
+2026-12-14 09:47:58,745 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:59,520 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:47:59,525 INFO shopdesk.api: turn conv-e30a4e6a71c1/on82-1 done in 6.42s (ok)
+2026-12-14 09:47:59,890 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:00,933 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:00,939 INFO shopdesk.api: turn conv-3e36642bebcc/on83-1 done in 4.01s (ok)
+2026-12-14 09:48:01,058 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:01,185 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:01,939 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:03,004 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:03,322 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:03,720 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:03,724 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-4 done in 6.15s (ok)
+2026-12-14 09:48:04,389 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:04,395 INFO shopdesk.api: turn conv-c379cac0eac4/on84-1 done in 6.62s (ok)
+2026-12-14 09:48:04,845 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:05,134 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:05,138 INFO shopdesk.api: turn conv-049664103119/on86-0 done in 2.09s (ok)
+2026-12-14 09:48:05,569 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:05,586 INFO shopdesk.api: turn conv-4c5b501c4907/on85-1 done in 6.32s (ok)
+2026-12-14 09:48:06,937 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:06,950 INFO shopdesk.api: turn conv-e30a4e6a71c1/on82-2 done in 6.37s (ok)
+2026-12-14 09:48:07,262 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:07,270 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-5 done in 2.26s (ok)
+2026-12-14 09:48:08,182 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:08,259 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:08,721 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:10,487 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:10,498 INFO shopdesk.api: turn conv-049664103119/on86-1 done in 4.30s (ok)
+2026-12-14 09:48:10,650 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:10,656 INFO shopdesk.api: turn conv-c379cac0eac4/on84-2 done in 5.19s (ok)
+2026-12-14 09:48:10,672 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:10,780 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:10,789 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-6 done in 2.50s (ok)
+2026-12-14 09:48:11,186 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:11,192 INFO shopdesk.api: turn conv-82a8ac585fb1/on87-0 done in 2.11s (ok)
+2026-12-14 09:48:12,954 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:12,960 INFO shopdesk.api: turn conv-4c5b501c4907/on85-2 done in 6.54s (ok)
+2026-12-14 09:48:13,496 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:13,504 INFO shopdesk.api: turn conv-c379cac0eac4/on84-3 done in 1.91s (ok)
+2026-12-14 09:48:14,504 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:14,524 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-7 done in 2.37s (ok)
+2026-12-14 09:48:14,553 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:15,791 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:16,237 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:16,242 INFO shopdesk.api: turn conv-9d616a822fee/on88-0 done in 3.43s (ok)
+2026-12-14 09:48:17,100 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:17,107 INFO shopdesk.api: turn conv-82a8ac585fb1/on87-1 done in 4.90s (ok)
+2026-12-14 09:48:17,556 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:17,572 INFO shopdesk.api: turn conv-056c5157a320/on89-0 done in 2.20s (ok)
+2026-12-14 09:48:17,922 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:17,936 INFO shopdesk.api: turn conv-1c7ecfc470b3/on81-8 done in 2.48s (ok)
+2026-12-14 09:48:18,486 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:18,496 INFO shopdesk.api: turn conv-4c5b501c4907/on85-3 done in 4.68s (ok)
+2026-12-14 09:48:19,329 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:20,340 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:20,944 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:20,956 INFO shopdesk.api: turn conv-87755d176a41/on91-0 done in 2.10s (ok)
+2026-12-14 09:48:21,196 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:21,261 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:21,265 INFO shopdesk.api: turn conv-d0a46e9528fc/on90-0 done in 1.96s (ok)
+2026-12-14 09:48:22,316 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:22,438 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:22,442 INFO shopdesk.api: turn conv-fd091680748f/on92-0 done in 2.08s (ok)
+2026-12-14 09:48:23,507 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:23,516 INFO shopdesk.api: turn conv-9d616a822fee/on88-1 done in 6.27s (ok)
+2026-12-14 09:48:24,000 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:24,503 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:24,780 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:24,786 INFO shopdesk.api: turn conv-056c5157a320/on89-1 done in 6.37s (ok)
+2026-12-14 09:48:25,217 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:26,076 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:26,086 INFO shopdesk.api: turn conv-d0a46e9528fc/on90-1 done in 3.97s (ok)
+2026-12-14 09:48:26,470 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:27,129 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:27,228 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:27,914 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:28,833 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:28,923 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:29,368 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:29,371 INFO shopdesk.api: turn conv-fd091680748f/on92-1 done in 6.09s (ok)
+2026-12-14 09:48:29,590 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:29,600 INFO shopdesk.api: turn conv-9d616a822fee/on88-2 done in 4.90s (ok)
+2026-12-14 09:48:30,338 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:30,349 INFO shopdesk.api: turn conv-056c5157a320/on89-2 done in 4.67s (ok)
+2026-12-14 09:48:30,759 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:30,835 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:32,916 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:33,132 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:33,137 INFO shopdesk.api: turn conv-d0a46e9528fc/on90-2 done in 6.17s (ok)
+2026-12-14 09:48:33,338 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:33,344 INFO shopdesk.api: turn conv-87755d176a41/on91-1 done in 10.90s (ok)
+2026-12-14 09:48:33,640 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:33,653 INFO shopdesk.api: turn conv-6b5beae88274/on93-0 done in 2.11s (ok)
+2026-12-14 09:48:34,342 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:34,348 INFO shopdesk.api: turn conv-1ab083a13c71/on94-0 done in 2.08s (ok)
+2026-12-14 09:48:35,167 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:35,175 INFO shopdesk.api: turn conv-fd091680748f/on92-2 done in 4.57s (ok)
+2026-12-14 09:48:36,889 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:36,909 INFO shopdesk.api: turn conv-87755d176a41/on91-2 done in 2.41s (ok)
+2026-12-14 09:48:36,936 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:36,940 INFO shopdesk.api: turn conv-6b5beae88274/on93-1 done in 2.22s (ok)
+2026-12-14 09:48:37,111 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:37,119 INFO shopdesk.api: turn conv-be4869b397da/on95-0 done in 1.94s (ok)
+2026-12-14 09:48:37,351 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:39,032 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:39,038 INFO shopdesk.api: turn conv-fd091680748f/on92-3 done in 2.90s (ok)
+2026-12-14 09:48:39,735 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:39,751 INFO shopdesk.api: turn conv-1ab083a13c71/on94-1 done in 4.26s (ok)
+2026-12-14 09:48:40,214 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:40,984 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:40,988 INFO shopdesk.api: turn conv-fb489a4c69a8/on96-0 done in 1.99s (ok)
+2026-12-14 09:48:41,473 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:41,473 INFO shopdesk.api: turn conv-0ec005aa72f5/on97-0 done in 2.37s (ok)
+2026-12-14 09:48:42,265 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:42,280 INFO shopdesk.api: turn conv-be4869b397da/on95-1 done in 4.11s (ok)
+2026-12-14 09:48:42,503 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:42,509 INFO shopdesk.api: turn conv-fd091680748f/on92-4 done in 2.52s (ok)
+2026-12-14 09:48:43,184 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:44,343 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:44,470 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:45,293 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:45,435 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:45,451 INFO shopdesk.api: turn conv-1ab083a13c71/on94-2 done in 4.66s (ok)
+2026-12-14 09:48:46,247 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:46,277 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:46,592 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:47,461 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:47,471 INFO shopdesk.api: turn conv-be4869b397da/on95-2 done in 4.09s (ok)
+2026-12-14 09:48:48,303 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:48,311 INFO shopdesk.api: turn conv-1ab083a13c71/on94-3 done in 1.96s (ok)
+2026-12-14 09:48:48,631 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:48,638 INFO shopdesk.api: turn conv-0ec005aa72f5/on97-1 done in 6.18s (ok)
+2026-12-14 09:48:48,710 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:48,714 INFO shopdesk.api: turn conv-fd091680748f/on92-5 done in 5.19s (ok)
+2026-12-14 09:48:49,480 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:49,484 INFO shopdesk.api: turn conv-fb489a4c69a8/on96-1 done in 7.41s (ok)
+2026-12-14 09:48:50,505 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:51,828 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:52,105 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:52,111 INFO shopdesk.api: turn conv-875727bc52f7/on98-0 done in 1.84s (ok)
+2026-12-14 09:48:52,658 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:52,667 INFO shopdesk.api: turn conv-be4869b397da/on95-3 done in 4.23s (ok)
+2026-12-14 09:48:53,015 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:53,547 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:53,553 INFO shopdesk.api: turn conv-e1a47faf5425/on99-0 done in 2.40s (ok)
+2026-12-14 09:48:53,709 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:55,126 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:55,169 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:55,175 INFO shopdesk.api: turn conv-fb489a4c69a8/on96-2 done in 4.44s (ok)
+2026-12-14 09:48:55,992 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:56,000 INFO shopdesk.api: turn conv-0ec005aa72f5/on97-2 done in 6.35s (ok)
+2026-12-14 09:48:57,244 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:57,786 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:59,122 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:59,130 INFO shopdesk.api: turn conv-0ec005aa72f5/on97-3 done in 2.12s (ok)
+2026-12-14 09:48:59,725 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:48:59,733 INFO shopdesk.api: turn conv-875727bc52f7/on98-1 done in 6.74s (ok)
+2026-12-14 09:49:00,798 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:02,932 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:03,090 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:03,095 INFO shopdesk.api: turn conv-e1a47faf5425/on99-1 done in 8.55s (ok)
+2026-12-14 09:49:05,906 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:06,792 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:08,656 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:08,661 INFO shopdesk.api: turn conv-875727bc52f7/on98-2 done in 7.92s (ok)
+2026-12-14 09:49:09,677 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:09,684 INFO shopdesk.api: turn conv-e1a47faf5425/on99-2 done in 5.44s (ok)
+2026-12-14 09:49:12,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:12,379 INFO shopdesk.api: turn conv-875727bc52f7/on98-3 done in 2.60s (ok)
+2026-12-14 09:49:13,294 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:13,304 INFO shopdesk.api: turn conv-e1a47faf5425/on99-3 done in 2.49s (ok)
+2026-12-14 09:49:15,858 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:18,276 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-14 09:49:18,288 INFO shopdesk.api: turn conv-875727bc52f7/on98-4 done in 4.94s (ok)

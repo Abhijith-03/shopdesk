@@ -26,17 +26,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import random
 import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from evals.common.stats import bootstrap_mean_ci  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 BASELINES = ROOT / "evals" / "baselines"
-BOOTSTRAP_REPS = 10_000
-SEED = 7
 
 
 def per_case_rates(run_id: str) -> tuple[dict[str, float], dict[str, int], int]:
@@ -50,17 +50,6 @@ def per_case_rates(run_id: str) -> tuple[dict[str, float], dict[str, int], int]:
             errors += 1 if row.get("error") else 0
     rates = {k: sum(v) / len(v) for k, v in passes.items()}
     return rates, {k: len(v) for k, v in passes.items()}, errors
-
-
-def bootstrap_mean_ci(values: list[float], reps: int = BOOTSTRAP_REPS,
-                      seed: int = SEED) -> tuple[float, float, float]:
-    """(mean, low, high): percentile bootstrap over the values (cases)."""
-    if not values:
-        return 0.0, 0.0, 0.0
-    rng = random.Random(seed)
-    n = len(values)
-    means = sorted(sum(rng.choice(values) for _ in range(n)) / n for _ in range(reps))
-    return (sum(values) / n, means[int(0.025 * reps)], means[int(0.975 * reps) - 1])
 
 
 def decide(current: dict[str, float], baseline: dict[str, float]) -> dict[str, object]:

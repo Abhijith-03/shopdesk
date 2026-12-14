@@ -1,0 +1,44 @@
+# Knowledge-base drift check (P8): when a pull request changes docs/policy_kb/, rerun the
+# retrieval eval and compare it, question by question, with the stored snapshot
+# (evals/baselines/kb_snapshot.json). See evals/online/drift.py.
+#
+# Fails if retrieval is significantly worse, a question lost its answer, or a labelled
+# chunk's text changed (stale labels). No model calls (--model none): no secret, no cost.
+# After reviewing an intended change, update the labels if needed and store a new snapshot:
+#   uv run python -m evals.online.drift --update
+
+name: kb-drift
+
+on:
+  pull_request:
+    paths:
+      - "docs/policy_kb/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.15"
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+      - name: Drift check
+        run: uv run python -m evals.online.drift
+      - name: Upload retrieval run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kb-drift-run
+          path: runs/*_retrieval-hybrid_none/
+          if-no-files-found: ignore

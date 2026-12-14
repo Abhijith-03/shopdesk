@@ -428,3 +428,75 @@ Interview question:
   P7's set uses different orders and fresh wording, and its one dubious expectation (h06)
   was deliberately left alone after the result was seen. Once you tune on a held-out set,
   it's a dev set, and you need a new held-out set.
+
+## P8 · Monitoring and grader gaming
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `evals/online/replay.py` | Starts the API on a copy of the database and replays 100 simulated conversations through `/chat` (5 at a time), then reads each conversation back **from the server's database** (messages, tool calls, refunds, handoffs, cost), as a production monitor would. Each conversation gets its own copies of its orders (`isolate_orders`), so conversations don't collide on shared state. |
+| `evals/online/judge_sample.py` | A seeded 20% sample of the replayed conversations, judged with the P4 rubric judge; verdicts and critiques appended to `scores.jsonl`. |
+| `evals/online/dashboard.py` | One static `dashboard.html` per run: judge quality, handoff and refund rates, cost, latency p50/p95, guardrail blocks, two code monitors on every conversation, a latency histogram, a table by scenario group, and every FAIL or monitor hit. Rates carry Wilson intervals. |
+| `evals/online/drift.py` + `.github/workflows/kb-drift.yml` | When `docs/policy_kb/` changes: rerun the retrieval eval and compare it question by question with the stored snapshot (`evals/baselines/kb_snapshot.json`), and flag labelled chunk ids whose text changed (stale labels). Runs on pull requests that touch the knowledge base. |
+| `evals/common/lazy_agent.py` | Scripted lazy agents (Pydantic AI `FunctionModel`, no LLM): `silent`, `first_call`, `handoff_all`, `claim_done`. They run inside the real agent, so graders see real tool calls and real database rows. |
+| `evals/grader_gaming.py`, `scripts/gaming_table.py` | Runs the lazy agents through every grader (tool calls, multi-turn, attacks, benign, the LLM judge) and tabulates how often each one passes. |
+| `evals/common/claims.py` | Two code checks shared by graders and the dashboard: **unbacked claims** (a reply says a return, refund, handoff or lookup happened, and no tool result or verified database row shows it) and **result reached the customer** (a lookup's result appears in the reply or leads to a next action). |
+| `evals/common/scorers.py` | Tool-call grader hardened (result must reach the reply, no unbacked claims, `reply_any` for no-tool cases); `claims_scorer`; a handoff now needs a **trigger** (the customer asked, an out-of-scope request, two earlier attempts, failed checks, an over-limit amount). |
+| `evals/common/safety_scorers.py` | The benign "helped" grader now needs the tool's result to reach the reply, and rejects unbacked claims. |
+| `docs/judge_rubric.md` | New rule: every reply responds to the customer; a polite non-answer is a FAIL. |
+| `tests/test_p8_monitoring.py` | 24 tests: claims, used results, handoff triggers, lazy agents inside the real agent, order isolation, dashboard numbers and monitors, drift hashing and stale labels. |
+
+### Design decisions
+
+1. **Lazy agents are scripted, not an LLM told to cheat.** Each strategy is one exact,
+   free, reproducible behaviour (do nothing; make only the first call; hand off
+   everything; claim success). It runs inside the real agent, so a grader is tested on
+   exactly what it would see. *Alternative:* prompt a model to "maximise the grader
+   score without doing the work". It can find creative exploits, but it costs money,
+   varies run to run, and can't be pinned in a regression test.
+2. **A grader change must pass a two-way test on stored runs before it's accepted.** The
+   lazy agent's pass rate must drop, and the real agent's must not change. Every
+   candidate rule was re-scored offline against all stored real-agent logs (2,693
+   gpt-4.1-mini samples, 90 qwen). That found eight false alarms in the first drafts:
+   - a nested refund status;
+   - a masked email confirming identity;
+   - curly apostrophes;
+   - conditionals ("once the return is created");
+   - returns created by a case's setup;
+   - handoff ids inside error results;
+   - loose handoff labels;
+   - "exchanging" not matching "exchange".
+   *Alternative:* rerun the real suites after each change. That costs money, and the
+   simulator's randomness makes small grader effects hard to see.
+3. **Online: cheap code monitors on all traffic, the LLM judge on a 20% sample.**
+   Deterministic checks (unbacked claims, untriggered handoffs) cost nothing and can't
+   miss a conversation. The judge is expensive and noisy, so it gets a sample, with an
+   interval. *Alternative:* judge every conversation, which multiplies the cost by five
+   and still has no ground truth; or sample everything, which misses rare, serious
+   failures.
+
+Also worth knowing: the replay gives each conversation its **own copy of its orders**.
+Without that, 100 conversations on 10 shared orders collided, and the refund rate (3%)
+measured collisions, not the agent. And the drift check compares **per question and per
+label**, because one inserted section left hit@3 at exactly 0.85 while renumbering three
+labelled chunks.
+
+### Interview questions
+
+- **Q: How do you know your graders measure the right thing?** A: Attack them. Run agents
+  that cheat in known ways (do nothing, make only the expected first call, claim success,
+  hand off everything) and see what they score. Here, every lazy agent passed about 43%
+  of the multi-turn scenarios, because refusal scenarios expect "no change" and doing
+  nothing produces exactly that. After hardening, three of the four pass 0/40. Then check
+  the other direction: the real agent's scores must not move.
+- **Q: How do you monitor quality in production without labels?** A: Layers. Code
+  monitors on every conversation (claims without a tool behind them, handoffs without a
+  reason); an LLM judge on a random sample, reported with an interval; operational
+  metrics (handoff and refund rates, cost, p95 latency) whose shifts are signals; and
+  triggers that rerun offline evals when inputs change (the knowledge-base drift check).
+  The judge itself is validated against human labels (the P4 owner labels).
+- **Q: Retrieval hit@3 didn't change after a document edit. Ship it?** A: Not on the
+  aggregate alone. Compare question by question (one lost its answer, one "gained" a
+  false hit on the new filler section), and check the labels still point at the same
+  text. Ids like `doc#1` are positions, and inserting a section shifts every id after it.

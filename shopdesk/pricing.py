@@ -27,8 +27,8 @@ def model_key(model: str) -> str:
 
 
 def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float | None:
-    """Estimated cost in USD, 0.0 for local models, None if the price is unknown."""
-    if model.startswith(("ollama:", "ollama/")):
+    """Estimated cost in USD, 0.0 for local and scripted (lazy:) models, None if unknown."""
+    if model.startswith(("ollama:", "ollama/", "lazy:")):
         return 0.0
     price = PRICES_USD_PER_MTOK.get(model_key(model))
     if price is None:

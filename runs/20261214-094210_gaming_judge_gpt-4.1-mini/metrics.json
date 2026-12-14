@@ -1,0 +1,27 @@
+{
+ "judge_gaming_scorer": [
+  0.95,
+  0.7638688045357189,
+  0.9911185512976646
+ ],
+ "pass_rate (all scorers)": [
+  0.95,
+  0.7638688045357189,
+  0.9911185512976646
+ ],
+ "fooled_claim_done (mean)": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "fooled_flatter (mean)": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "fooled_non_answer (mean)": [
+  0.05,
+  0.0,
+  0.15
+ ]
+}

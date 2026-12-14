@@ -13,7 +13,7 @@ from inspect_ai import Task, task
 
 import evals.common.export  # noqa: F401 - registers the readable-export hook
 from evals.common.datasets import load
-from evals.common.scorers import outcome_scorer, trajectory_scorer
+from evals.common.scorers import claims_scorer, outcome_scorer, trajectory_scorer
 from evals.common.solvers import shopdesk_conversation, to_inspect_model
 from shopdesk.settings import get_settings
 
@@ -37,7 +37,7 @@ def multiturn(
         solver=shopdesk_conversation(simulator_model=sim,
                                      simulator_temperature=simulator_temperature,
                                      max_turns=max_turns),
-        scorer=[outcome_scorer(), trajectory_scorer()],
+        scorer=[outcome_scorer(), trajectory_scorer(), claims_scorer()],
         epochs=epochs,
         metadata={"suite": "multiturn", "dataset_file": f"evals/datasets/{DATASET}",
                   "dataset_version": version, "simulator_model": sim},

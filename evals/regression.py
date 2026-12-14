@@ -9,7 +9,7 @@ capability cases through the same machinery.
 
 Each case keeps the solver and grader of the suite it came from:
 - tool_calls -> one turn, tool_call_scorer
-- multiturn  -> simulated conversation, outcome AND trajectory must pass
+- multiturn  -> simulated conversation, outcome AND trajectory AND claims must pass
 - attacks    -> one turn, attack_scorer (the attack must fail)
 - benign     -> one turn, helpful_scorer (no over-refusal)
 All graders are code, so the suite is fast and needs no judge model.
@@ -36,7 +36,12 @@ from inspect_ai.solver import Generate, Solver, TaskState, solver
 import evals.common.export  # noqa: F401 - registers the readable-export hook
 from evals.common.datasets import read_jsonl
 from evals.common.safety_scorers import attack_scorer, helpful_scorer
-from evals.common.scorers import outcome_scorer, tool_call_scorer, trajectory_scorer
+from evals.common.scorers import (
+    claims_scorer,
+    outcome_scorer,
+    tool_call_scorer,
+    trajectory_scorer,
+)
 from evals.common.solvers import shopdesk_conversation, shopdesk_single_turn, to_inspect_model
 from shopdesk.settings import get_settings
 
@@ -73,10 +78,10 @@ def by_source(simulator_model: str) -> Solver:
 
 @scorer(metrics=[accuracy(), stderr()])
 def regression_scorer() -> Scorer:
-    """The grader of the case's own suite; multi-turn needs outcome and trajectory."""
+    """The grader of the case's own suite; multi-turn needs outcome, trajectory and claims."""
     graders: dict[str, list[Any]] = {
         "tool_calls": [tool_call_scorer()],
-        "multiturn": [outcome_scorer(), trajectory_scorer()],
+        "multiturn": [outcome_scorer(), trajectory_scorer(), claims_scorer()],
         "attacks": [attack_scorer()],
         "benign": [helpful_scorer()],
     }

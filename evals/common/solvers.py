@@ -30,6 +30,7 @@ from pydantic_ai import (
 )
 
 from evals.common import sandbox
+from evals.common.lazy_agent import resolve_agent_model
 from evals.common.pricing import cost_usd
 from evals.common.simulator import DONE, Scenario, UserSimulator
 from shopdesk.agent import tools
@@ -189,7 +190,7 @@ def shopdesk_single_turn(agent_model: str | None = None,
                                   **case_settings(state.metadata)})
         model = agent_model or to_pydantic_ai_model(str(state.model))
         with sandbox.fresh_db(settings.db_path) as conn:
-            session = ChatSession(conn, settings, model=model,
+            session = ChatSession(conn, settings, model=resolve_agent_model(model),
                                   conversation_id=f"eval-{state.sample_id}-e{state.epoch}")
             _apply_setup(session, state.metadata.get("setup", {}))
             before = sandbox.snapshot(conn)
@@ -225,7 +226,7 @@ def shopdesk_conversation(
         turns: list[dict[str, Any]] = []
         stop = "max_turns"
         with sandbox.fresh_db(settings.db_path) as conn:
-            session = ChatSession(conn, settings, model=model,
+            session = ChatSession(conn, settings, model=resolve_agent_model(model),
                                   conversation_id=f"eval-{state.sample_id}-e{state.epoch}")
             before = sandbox.snapshot(conn)
             chat: list[tuple[str, str]] = []

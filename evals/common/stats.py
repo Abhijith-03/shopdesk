@@ -7,6 +7,8 @@
   n attempts with c passes; Chen et al. 2021).
 - `pass_hat_k`: chance that all k attempts pass ("pass^k", tau-bench). This is the
   reliability number: a support agent must work every time, not once in k tries.
+- `paired_change`: mean per-item change between two runs (now - before) with a 95%
+  bootstrap interval over items. Used by the CI gate and the knowledge-base drift check.
 """
 
 from __future__ import annotations
@@ -72,3 +74,23 @@ def fmt_ci(rate: float, low: float, high: float) -> str:
     if math.isnan(rate):
         return "n/a"
     return f"{rate:.2f} [{low:.2f}, {high:.2f}]"
+
+
+def bootstrap_mean_ci(values: Sequence[float], reps: int = 10_000,
+                      seed: int = 7) -> tuple[float, float, float]:
+    """(mean, low, high): percentile bootstrap of the mean over `values` (fixed seed)."""
+    if not values:
+        return 0.0, 0.0, 0.0
+    rng = random.Random(seed)
+    vals = list(values)
+    n = len(vals)
+    means = sorted(sum(rng.choice(vals) for _ in range(n)) / n for _ in range(reps))
+    return (sum(vals) / n, means[int(0.025 * reps)], means[int(0.975 * reps) - 1])
+
+
+def paired_change(now: dict[str, float], before: dict[str, float]
+                  ) -> tuple[float, float, float, list[str]]:
+    """(mean change, low, high, common items) for per-item scores present in both runs."""
+    common = sorted(set(now) & set(before))
+    mean, low, high = bootstrap_mean_ci([now[k] - before[k] for k in common])
+    return mean, low, high, common

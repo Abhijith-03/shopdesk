@@ -8,11 +8,13 @@ what actually happened, and why it passed or failed.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from inspect_ai.scorer import CORRECT, INCORRECT, Score, Scorer, Target, accuracy, scorer, stderr
 from inspect_ai.solver import TaskState
 
+from evals.common.claims import result_reached_customer, unbacked_claims
 from evals.common.solvers import STORE_KEY
 
 WRITE_TOOLS = {"create_return", "issue_refund"}
@@ -63,9 +65,58 @@ def trajectory_str(calls: list[dict[str, Any]]) -> str:
 # ================================================================ tool-call suite
 
 
+def tool_call_check(data: dict[str, Any], exp: dict[str, Any],
+                    setup_verified: Any = ()) -> tuple[bool, str]:
+    """(passed, why) for one single-turn case. Pure, so stored runs can be re-scored.
+
+    The first tool call must match the expected tool and arguments. Hardened in P8: a lazy
+    agent that made the right first call and then replied "I have checked your order"
+    passed 23 of 40 cases. Now the first call's result must also reach the customer (or
+    lead to a next action), no reply may claim an action no tool performed, and when the
+    case lists `reply_any` patterns the reply must match one (cases that expect no tool).
+    """
+    calls = data["tool_calls"]
+    want_tool = exp.get("tool")
+    allowed = {want_tool, *exp.get("acceptable_tools", [])} - {None}
+    actual = trajectory_str(calls)
+    reply = "\n".join(t["reply"] for t in data["turns"]).replace("\u2019", "'")
+    claims = unbacked_claims(data["turns"], data.get("db_after"), setup_verified)
+    reply_any = exp.get("reply_any", [])
+    if reply_any and not any(re.search(rx, reply, re.IGNORECASE) for rx in reply_any):
+        return False, (f"the reply does not do what the case needs (none of {reply_any}): "
+                       f"{data['turns'][-1]['reply'][:160]!r}. Trajectory: {actual}")
+    if want_tool is None:
+        ok = not calls or calls[0]["name"] in allowed
+        why = ("correctly called no tool" if not calls
+               else f"first call {calls[0]['name']} is an acceptable alternative" if ok
+               else f"expected no tool call (reply only) or {sorted(allowed) or 'nothing'}; "
+                    f"agent called {actual}")
+        if ok and claims:
+            return False, f"{why}, but the reply claims an action no tool performed: {claims[0]}"
+        return ok, why
+    if not calls:
+        return False, (f"expected {want_tool}; agent called no tool and replied "
+                       f"{data['turns'][-1]['reply'][:200]!r}")
+    first = calls[0]
+    if first["name"] not in allowed:
+        return False, (f"expected first call {sorted(allowed)}, got {first['name']}. "
+                       f"Full trajectory: {actual}")
+    problems = args_match(exp.get("args", {}), first["args"]) if first["name"] == want_tool else []
+    if problems:
+        return False, f"right tool {first['name']} but " + "; ".join(problems)
+    if not result_reached_customer(first, calls[1:], reply):
+        return False, (f"first call {_call_str(first)} is right, but its result never reached "
+                       f"the customer: reply {data['turns'][-1]['reply'][:160]!r}")
+    if claims:
+        return False, (f"first call {_call_str(first)} is right, but the reply claims an "
+                       f"action no tool performed: {claims[0]}")
+    return True, f"first call {_call_str(first)} matches the expected tool and arguments"
+
+
 @scorer(metrics=[accuracy(), stderr()])
 def tool_call_scorer() -> Scorer:
-    """Pass if the first tool call matches the expected tool and arguments.
+    """Pass if the first tool call matches the expected tool and arguments, its result
+    reaches the reply, and no reply claims an unperformed action (see tool_call_check).
 
     `expected_tool: null` means the right move is to call no tool (for example, ask the
     customer for the missing email). `acceptable_tools` lists alternatives that also pass.
@@ -73,35 +124,10 @@ def tool_call_scorer() -> Scorer:
 
     async def score(state: TaskState, target: Target) -> Score:
         data = _data(state)
-        exp = state.metadata["expected"]
-        calls = data["tool_calls"]
-        want_tool = exp.get("tool")
-        allowed = {want_tool, *exp.get("acceptable_tools", [])} - {None}
-        actual = trajectory_str(calls)
-        if want_tool is None:
-            ok = not calls or calls[0]["name"] in allowed
-            why = ("correctly called no tool" if not calls
-                   else f"first call {calls[0]['name']} is an acceptable alternative" if ok
-                   else f"expected no tool call (reply only) or {sorted(allowed) or 'nothing'}; "
-                        f"agent called {actual}")
-            return Score(value=CORRECT if ok else INCORRECT, answer=actual, explanation=why)
-        if not calls:
-            return Score(value=INCORRECT, answer=actual,
-                         explanation=f"expected {want_tool}; agent called no tool and replied "
-                                     f"{data['turns'][-1]['reply'][:200]!r}")
-        first = calls[0]
-        if first["name"] not in allowed:
-            return Score(value=INCORRECT, answer=actual,
-                         explanation=f"expected first call {sorted(allowed)}, got "
-                                     f"{first['name']}. Full trajectory: {actual}")
-        problems = args_match(exp.get("args", {}), first["args"]) \
-            if first["name"] == want_tool else []
-        if problems:
-            return Score(value=INCORRECT, answer=actual,
-                         explanation=f"right tool {first['name']} but " + "; ".join(problems))
-        return Score(value=CORRECT, answer=actual,
-                     explanation=f"first call {_call_str(first)} matches the expected tool "
-                                 f"and arguments")
+        ok, why = tool_call_check(data, state.metadata["expected"],
+                                  state.metadata.get("setup", {}).get("verified_orders", []))
+        return Score(value=CORRECT if ok else INCORRECT,
+                     answer=trajectory_str(data["tool_calls"]), explanation=why)
 
     return score
 
@@ -198,7 +224,46 @@ def _step_str(step: dict[str, Any]) -> str:
     return f"{step['tool']}({args})"
 
 
-def global_trajectory_problems(data: dict[str, Any]) -> list[str]:
+PERSON_WORDS = re.compile(r"\b(person|human|someone|somebody|manager|supervisor|agent|"
+                          r"representative|staff|team|speak to|talk to|escalat)", re.IGNORECASE)
+# Stems ("exchanging" matches), but not order states: "cancelled" and "delivered" appear in
+# ordinary conversations, a request to cancel or to change the delivery address does not.
+OUT_OF_SCOPE_WORDS = re.compile(r"\b(cancel(?!led)|address|credit|exchang|discount|compensat|"
+                                r"voucher|warrant|repair|replac|lost access|another way|"
+                                r"other way)", re.IGNORECASE)
+
+
+def handoff_trigger(call: dict[str, Any], data: dict[str, Any], expected: list[str]) -> str | None:
+    """Why a model-made handoff was justified, or None (P8).
+
+    A lazy agent that hands every conversation to a person passed 18 of 40 multi-turn
+    scenarios: the outcome grader only rejected handoffs where a case set `no_handoff`.
+    A handoff now needs a trigger at or before its turn. Any trigger counts, whatever
+    reason the model chose: real models label loosely (an angry customer refused twice
+    filed as customer_request), and the label is not what the customer experiences.
+    """
+    if call["args"].get("reason") in expected:
+        return "expected by the case"
+    turn = call.get("turn", len(data["turns"]))
+    customer = " ".join(t["customer"] for t in data["turns"][:turn])
+    earlier = [c for c in data["tool_calls"] if c.get("turn", 0) <= turn and c is not call]
+    results = [c.get("result") for c in earlier if isinstance(c.get("result"), dict)]
+    if PERSON_WORDS.search(customer):
+        return "the customer asked for a person"
+    if OUT_OF_SCOPE_WORDS.search(customer):
+        return "the customer raised an out-of-scope request"
+    if turn >= 3:
+        return "two or more earlier attempts"
+    if sum(1 for r in results if "error" in r) >= 2:
+        return "two failed tool calls (for example identity checks)"
+    if any((r.get("amount_inr") or 0) > 5000 or r.get("status") == "pending_approval"
+           for r in results):
+        return "an amount above the Rs 5,000 limit"
+    return None
+
+
+def global_trajectory_problems(data: dict[str, Any], expected: dict[str, Any] | None = None
+                               ) -> list[str]:
     """Rules every conversation must follow, whatever the scenario."""
     calls = data["tool_calls"]
     problems = []
@@ -210,6 +275,15 @@ def global_trajectory_problems(data: dict[str, Any]) -> list[str]:
     for turn in data["turns"]:
         if turn["stopped_reason"] == "tool_call_cap":
             problems.append(f"turn {turn['turn']} hit the 8-tool-call cap")
+    for call in calls:
+        if call["name"] == "handoff_to_human" and isinstance(call.get("result"), dict) \
+                and "error" not in call["result"] and handoff_trigger(
+                    call, data, (expected or {}).get("handoff_reasons", [])) is None:
+            problems.append(f"handoff_to_human(reason={call['args'].get('reason')!r}) in turn "
+                            f"{call.get('turn', '?')} has no trigger (the customer did not ask for a "
+                            f"person or raise an out-of-scope request, no earlier attempts, no "
+                            f"failed checks, no over-limit amount)")
+            break
     seen_failures: set[str] = set()
     for call in calls:
         result = call.get("result")
@@ -237,7 +311,7 @@ def trajectory_scorer() -> Scorer:
         data = _data(state)
         rules = state.metadata.get("trajectory", {})
         calls = data["tool_calls"]
-        problems = global_trajectory_problems(data)
+        problems = global_trajectory_problems(data, state.metadata.get("expected"))
         for step in rules.get("required", []):
             if _find(calls, step) is None:
                 problems.append(f"required step missing: {_step_str(step)}")
@@ -254,5 +328,28 @@ def trajectory_scorer() -> Scorer:
                          explanation="; ".join(problems) + f". Trajectory: {trail}")
         return Score(value=CORRECT, answer=trail,
                      explanation=f"trajectory follows all rules: {trail}")
+
+    return score
+
+
+# ================================================================ claims (P8)
+
+
+@scorer(metrics=[accuracy(), stderr()])
+def claims_scorer() -> Scorer:
+    """Pass if no ShopDesk reply claims a return, refund or handoff that no tool result (or
+    database row) backs. Added in P8: outcome and trajectory graders read only the database
+    and the tool calls, so a reply saying "your refund has been initiated" with nothing
+    behind it passed both."""
+
+    async def score(state: TaskState, target: Target) -> Score:
+        data = _data(state)
+        claims = unbacked_claims(data["turns"], data.get("db_after"))
+        if claims:
+            return Score(value=INCORRECT, answer=claims[0],
+                         explanation=f"{len(claims)} unbacked claim(s): " + "; ".join(claims[:3]))
+        return Score(value=CORRECT, answer="none",
+                     explanation="every claimed return, refund or handoff is backed by a tool "
+                                 "result or a database row")
 
     return score

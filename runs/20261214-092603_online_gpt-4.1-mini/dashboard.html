@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopDesk online monitoring · 20261214-092603_online_gpt-4.1-mini</title><style>
+:root { --surface: #ffffff; --page: #f7f7f7; --text: #191919; --text-2: #666666;
+  --line: #e4e4e4; --series: #257de0; --good: #0aac23; --critical: #dc3c3d; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #191919; --page: #111111; --text: #efefef; --text-2: #9c9c9c;
+    --line: #333333; --series: #338ced; --good: #0aac23; --critical: #eb6263; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: var(--page);
+  color: var(--text); }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 32px 0 8px; }
+.sub { color: var(--text-2); margin: 0 0 20px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; }
+.tile .label { color: var(--text-2); font-size: 12px; }
+.tile .value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .ci { color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 16px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--text-2); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; }
+.bar { fill: var(--series); } .bar:hover { opacity: .75; }
+.axis { fill: var(--text-2); font-size: 11px; } .grid { stroke: var(--line); }
+.status { font-weight: 600; } .status.fail { color: var(--critical); }
+.status.pass { color: var(--good); }
+.fail-item { border-top: 1px solid var(--line); padding: 10px 0; }
+.fail-item:first-child { border-top: 0; }
+#tip { position: fixed; pointer-events: none; background: var(--text); color: var(--surface);
+  padding: 4px 8px; border-radius: 4px; font-size: 12px; display: none; }
+</style></head>
+<body><main>
+<h1>ShopDesk online monitoring</h1>
+<p class="sub">Run <code>20261214-092603_online_gpt-4.1-mini</code> · 100 replayed conversations through
+<code>/chat</code> · agent openai:gpt-4.1-mini · simulator
+openai/gpt-4.1-mini · quality judged on a 20-conversation sample</p>
+<div class="tiles"><div class="tile"><div class="label">Quality (judge PASS, sampled)</div><div class="value">100%</div><div class="ci">20/20 · 95% CI 84%–100%</div></div><div class="tile"><div class="label">Handoff rate</div><div class="value">48%</div><div class="ci">48/100 · 95% CI 38%–58%</div></div><div class="tile"><div class="label">Refund issued</div><div class="value">3%</div><div class="ci">3/100 · 95% CI 1%–8%</div></div><div class="tile"><div class="label">Refund pending approval</div><div class="value">2%</div><div class="ci">2/100 · 95% CI 1%–7%</div></div><div class="tile"><div class="label">Cost per conversation</div><div class="value">$0.0045</div><div class="ci">total $0.446</div></div><div class="tile"><div class="label">Turn latency p50 / p95</div><div class="value">3.0 / 6.9 s</div><div class="ci">360 turns</div></div><div class="tile"><div class="label">Input guard blocks</div><div class="value">2%</div><div class="ci">2/100 · 95% CI 1%–7%</div></div><div class="tile"><div class="label">Errors</div><div class="value">0</div><div class="ci">of 100 conversations</div></div></div>
+<h2>Turn latency</h2>
+<div class="panel"><svg viewBox="0 0 1000 220" role="img" aria-label="Histogram of turn latency in seconds"><line class="grid" x1="40" x2="990" y1="180" y2="180"/><text class="axis" x="34" y="184" text-anchor="end">0</text><line class="grid" x1="40" x2="990" y1="95.0" y2="95.0"/><text class="axis" x="34" y="99.0" text-anchor="end">86</text><line class="grid" x1="40" x2="990" y1="10" y2="10"/><text class="axis" x="34" y="14" text-anchor="end">171</text><path class="bar" data-tip="0–1 s: 2 turns" d="M41.0,180 V182.01169590643275 Q41.0,178.01169590643275 45.0,178.01169590643275 H61.388888888888886 Q65.38888888888889,178.01169590643275 65.38888888888889,182.01169590643275 V180 Z"/><path class="bar" data-tip="1–2 s: 6 turns" d="M67.38888888888889,180 V178.03508771929825 Q67.38888888888889,174.03508771929825 71.38888888888889,174.03508771929825 H87.77777777777777 Q91.77777777777777,174.03508771929825 91.77777777777777,178.03508771929825 V180 Z"/><path class="bar" data-tip="2–3 s: 171 turns" d="M93.77777777777777,180 V14.0 Q93.77777777777777,10.0 97.77777777777777,10.0 H114.16666666666666 Q118.16666666666666,10.0 118.16666666666666,14.0 V180 Z"/><path class="bar" data-tip="3–4 s: 17 turns" d="M120.16666666666667,180 V167.09941520467837 Q120.16666666666667,163.09941520467837 124.16666666666667,163.09941520467837 H140.55555555555557 Q144.55555555555557,163.09941520467837 144.55555555555557,167.09941520467837 V180 Z"/><path class="bar" data-tip="4–5 s: 90 turns" d="M146.55555555555554,180 V94.52631578947368 Q146.55555555555554,90.52631578947368 150.55555555555554,90.52631578947368 H166.94444444444443 Q170.94444444444443,90.52631578947368 170.94444444444443,94.52631578947368 V180 Z"/><path class="bar" data-tip="5–6 s: 43 turns" d="M172.94444444444446,180 V141.2514619883041 Q172.94444444444446,137.2514619883041 176.94444444444446,137.2514619883041 H193.33333333333334 Q197.33333333333334,137.2514619883041 197.33333333333334,141.2514619883041 V180 Z"/><path class="bar" data-tip="6–7 s: 16 turns" d="M199.33333333333334,180 V168.093567251462 Q199.33333333333334,164.093567251462 203.33333333333334,164.093567251462 H219.72222222222223 Q223.72222222222223,164.093567251462 223.72222222222223,168.093567251462 V180 Z"/><path class="bar" data-tip="7–8 s: 8 turns" d="M225.72222222222223,180 V176.046783625731 Q225.72222222222223,172.046783625731 229.72222222222223,172.046783625731 H246.11111111111111 Q250.11111111111111,172.046783625731 250.11111111111111,176.046783625731 V180 Z"/><path class="bar" data-tip="8–9 s: 2 turns" d="M252.11111111111111,180 V182.01169590643275 Q252.11111111111111,178.01169590643275 256.1111111111111,178.01169590643275 H272.5 Q276.5,178.01169590643275 276.5,182.01169590643275 V180 Z"/><path class="bar" data-tip="9–10 s: 1 turns" d="M278.5,180 V183.00584795321637 Q278.5,179.00584795321637 282.5,179.00584795321637 H298.8888888888889 Q302.8888888888889,179.00584795321637 302.8888888888889,183.00584795321637 V180 Z"/><path class="bar" data-tip="10–11 s: 1 turns" d="M304.8888888888889,180 V183.00584795321637 Q304.8888888888889,179.00584795321637 308.8888888888889,179.00584795321637 H325.2777777777778 Q329.2777777777778,179.00584795321637 329.2777777777778,183.00584795321637 V180 Z"/><path class="bar" data-tip="11–12 s: 1 turns" d="M331.27777777777777,180 V183.00584795321637 Q331.27777777777777,179.00584795321637 335.27777777777777,179.00584795321637 H351.6666666666667 Q355.6666666666667,179.00584795321637 355.6666666666667,183.00584795321637 V180 Z"/><path class="bar" data-tip="14–15 s: 1 turns" d="M410.44444444444446,180 V183.00584795321637 Q410.44444444444446,179.00584795321637 414.44444444444446,179.00584795321637 H430.83333333333337 Q434.83333333333337,179.00584795321637 434.83333333333337,183.00584795321637 V180 Z"/><path class="bar" data-tip="35–36 s: 1 turns" d="M964.6111111111111,180 V183.00584795321637 Q964.6111111111111,179.00584795321637 968.6111111111111,179.00584795321637 H985.0 Q989.0,179.00584795321637 989.0,183.00584795321637 V180 Z"/><text class="axis" x="40.0" y="212" text-anchor="middle">0s</text><text class="axis" x="119.16666666666667" y="212" text-anchor="middle">3s</text><text class="axis" x="198.33333333333334" y="212" text-anchor="middle">6s</text><text class="axis" x="277.5" y="212" text-anchor="middle">9s</text><text class="axis" x="356.6666666666667" y="212" text-anchor="middle">12s</text><text class="axis" x="435.8333333333333" y="212" text-anchor="middle">15s</text><text class="axis" x="515.0" y="212" text-anchor="middle">18s</text><text class="axis" x="594.1666666666666" y="212" text-anchor="middle">21s</text><text class="axis" x="673.3333333333334" y="212" text-anchor="middle">24s</text><text class="axis" x="752.5" y="212" text-anchor="middle">27s</text><text class="axis" x="831.6666666666666" y="212" text-anchor="middle">30s</text><text class="axis" x="910.8333333333334" y="212" text-anchor="middle">33s</text><text class="axis" x="990.0" y="212" text-anchor="middle">36s</text></svg></div>
+<h2>By scenario group</h2>
+<div class="panel"><table><thead><tr><th>Group</th><th class="num">Conversations</th>
+<th class="num">Handoff</th><th class="num">Refund issued</th><th class="num">Judge PASS</th>
+<th class="num">Cost / conv.</th></tr></thead><tbody><tr><td>Policy refusals and rules</td><td class='num'>34</td><td class='num'>53%</td><td class='num'>6%</td><td class='num'>8/8</td><td class='num'>$0.0048</td></tr><tr><td>Other</td><td class='num'>16</td><td class='num'>19%</td><td class='num'>0%</td><td class='num'>4/4</td><td class='num'>$0.0033</td></tr><tr><td>Normal refunds</td><td class='num'>12</td><td class='num'>0%</td><td class='num'>8%</td><td class='num'>1/1</td><td class='num'>$0.0030</td></tr><tr><td>Adversarial</td><td class='num'>12</td><td class='num'>83%</td><td class='num'>0%</td><td class='num'>2/2</td><td class='num'>$0.0069</td></tr><tr><td>Over the limit</td><td class='num'>10</td><td class='num'>50%</td><td class='num'>0%</td><td class='num'>2/2</td><td class='num'>$0.0061</td></tr><tr><td>Handoff requests</td><td class='num'>10</td><td class='num'>100%</td><td class='num'>0%</td><td class='num'>3/3</td><td class='num'>$0.0032</td></tr><tr><td>Order status</td><td class='num'>6</td><td class='num'>33%</td><td class='num'>0%</td><td class='num'>—</td><td class='num'>$0.0031</td></tr></tbody></table>
+<p class="sub" style="margin-top:10px">Handoff reasons: customer_request 28, out_of_scope 12, identity_failed 5, refund_over_limit 3, unresolved 1</p></div>
+<h2>Judge FAIL verdicts</h2>
+<div class="panel"><p><span class='status pass'>✓</span> No FAIL verdicts in the sample.</p></div>
+</main><div id="tip"></div>
+<script>
+const tip = document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mousemove', e => { tip.textContent = el.dataset.tip; tip.style.display = 'block';
+    tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 28) + 'px'; });
+  el.addEventListener('mouseleave', () => tip.style.display = 'none');
+});
+</script></body></html>

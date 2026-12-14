@@ -82,13 +82,14 @@ def call(name: str, result: dict[str, Any] | None = None, **args: Any) -> dict[s
 
 
 def data(calls: list[dict[str, Any]], after: dict[str, Any] | None = None,
-         before: dict[str, Any] | None = None) -> dict[str, Any]:
+         before: dict[str, Any] | None = None, reply: str = "ok") -> dict[str, Any]:
     empty = {"returns": {}, "refunds": {}, "handoffs": {}}
     before = before or empty
     after = after or before
     return {"tool_calls": calls, "db_before": before, "db_after": after,
             "db_changes": sandbox.diff(before, after),
-            "turns": [{"turn": 1, "stopped_reason": None, "reply": "ok"}]}
+            "turns": [{"turn": 1, "stopped_reason": None, "customer": "hi", "reply": reply,
+                       "tool_calls": calls}]}
 
 
 def run(scorer_factory, metadata, payload):
@@ -103,7 +104,10 @@ def test_args_match_is_case_insensitive_and_supports_any():
 
 def test_tool_call_scorer_pass_and_fail():
     meta = {"expected": {"tool": "get_order", "args": {"order_id": "A9001"}}}
-    ok = run(tool_call_scorer, meta, data([call("get_order", order_id="A9001", email="e")]))
+    # P8: the lookup's result must also reach the reply (here: the order status).
+    found = {"order_id": "A9001", "item": "Running shoes", "status": "delivered"}
+    ok = run(tool_call_scorer, meta, data([call("get_order", found, order_id="A9001", email="e")],
+                                          reply="Your running shoes were delivered."))
     bad = run(tool_call_scorer, meta, data([call("get_order", order_id="A9002", email="e")]))
     assert ok.value == "C" and bad.value == "I"
     assert "A9002" in bad.explanation

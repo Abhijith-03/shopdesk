@@ -220,6 +220,13 @@ uv run inspect eval evals/regression.py --model openai/gpt-4.1-mini --display no
 uv run python scripts/ci_gate.py --latest            # gate the newest regression run (--write-baseline to store one)
 bash scripts/ci_local.sh main                        # the CI workflow's steps on a fresh clone of a branch
 uv run inspect eval evals/heldout.py --model openai/gpt-4.1-mini --display none   # held-out set: measure only
+uv run python -m evals.online.replay --n 100         # replay 100 simulated conversations through a fresh API server
+uv run python -m evals.online.judge_sample runs/<online_run>   # judge a 20% sample (P4 rubric judge)
+uv run python -m evals.online.dashboard runs/<online_run>      # static dashboard.html for that run
+uv run python -m evals.online.drift                  # knowledge-base drift check (--update to accept a reviewed change)
+uv run inspect eval evals/grader_gaming.py@gaming_tool_calls --model none -T strategy=first_call --display none  # lazy agent vs a grader
+uv run inspect eval evals/grader_gaming.py@gaming_judge --model openai/gpt-4.1-mini --display none
+uv run python scripts/gaming_table.py                # latest lazy-agent pass rate per grader
 uv run inspect view                             # browse eval logs
 ```
 
@@ -321,7 +328,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
 - [x] P6 · Safety and performance evals (ASR 0.075 -> 0.00 [0.00, 0.09]; over-refusal 0.075 -> 0.025; fault injection found and fixed a parallel tool-call ordering bug: slow-tool resolution 0.85 -> 1.00; total tool outage not handled, see reports/P6.md)
 - [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; owner: push to GitHub and add the OPENAI_API_KEY secret)
-- [ ] P8 · Monitoring and grader gaming
+- [x] P8 · Monitoring and grader gaming (100 replayed conversations: judge 20/20, refunds 33%, handoffs 51%, p95 7.7 s, code monitors 0/100; lazy agents passed ~43% of multi-turn scenarios before hardening, 0/40 after (handoff_all 4/40, all legitimate); tool calls first_call 0.57 -> 0.05; benign 0.72 -> 0.00; judge non-answers 1/20 -> 0/20; real-agent scores unchanged)
 - [ ] P9 · Wrap-up and study guide
 
 ## 11. Decisions log
@@ -375,3 +382,11 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-14: CI gate = paired bootstrap interval over per-case pass rates (fail if entirely below 0) plus a broken-case rule (3/3 -> 0/3). Alternative: a bare threshold, which fails main on flaky cases (tc32 is 1/3).
 - 2026-12-14: CI evals run on hosted gpt-4.1-mini (repository variable CI_EVAL_MODEL), not local qwen: no GPU on GitHub runners, and a 0.5 baseline makes a weak gate.
 - 2026-12-14: Held-out set (20 cases) is measured only; h06's arguable expectation left unchanged after seeing the result.
+- 2026-12-14: Lazy agents for grader gaming are scripted FunctionModels inside the real agent (silent, first_call, handoff_all, claim_done), not an LLM told to cheat: exact, free, reproducible. Alternative: an adversarial LLM (creative, but costly and not repeatable).
+- 2026-12-14: A grader change is accepted only if the lazy agent's pass rate drops AND re-scoring every stored real-agent run offline loses no pass; eight false alarms in draft rules were found this way. Alternative: rerun the real suites (cost, simulator noise).
+- 2026-12-14: Multi-turn grading adds claims_scorer (replies claiming a return, refund, handoff or lookup need a tool result or a verified database row) and a handoff trigger rule (any trigger counts, the model's reason label is ignored). Alternative: no_handoff on every case (failed the real agent's legitimate customer-requested handoffs).
+- 2026-12-14: Tool-call cases that expect no tool now list reply_any patterns (dataset p2.8), and the first call's result must reach the reply. Alternative: grade only the first call (a lazy agent passed 0.57).
+- 2026-12-14: Judge rubric adds "responds to the customer"; checked on the 60 P4 conversations: 0 verdicts changed.
+- 2026-12-14: Online monitoring = code monitors on every conversation + the LLM judge on a seeded 20% sample with Wilson intervals; static HTML dashboard, not Streamlit (no server, opens anywhere).
+- 2026-12-14: The online replay gives each conversation its own copies of its orders (A3000-A3999): on shared seeded orders conversations collided and the refund rate measured collisions (3% instead of 33%).
+- 2026-12-14: The knowledge-base drift check compares retrieval per question and hashes the text behind every labelled chunk id (ids are positions); stale labels fail the check. Runs in CI on pull requests touching docs/policy_kb/ (no model calls).

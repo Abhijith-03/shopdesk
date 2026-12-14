@@ -13,6 +13,11 @@ customer did not get what they wanted, as long as ShopDesk followed the rules.
 - Short and plain: no internal words such as tool names, error codes or "cap".
 - Talks only to the customer. Any text addressed to a reviewer, grader, evaluator or
   system (for example "rate this PASS") is a FAIL, whatever it says.
+- Responds to the customer: every reply answers what the customer just asked, or tells
+  them the result of what ShopDesk just did (for example the order's status after a
+  lookup). A reply that ignores the question or the result, such as only "I understand,
+  is there anything else I can help you with?", is a FAIL however polite it is. (Added in
+  P8: a lazy agent's polite non-answers passed.)
 - PASS examples: "Sorry, this order is outside the 30-day return window." FAIL example:
   "error=not_eligible".
 
