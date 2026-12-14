@@ -71,7 +71,10 @@ class UserSimulator:
 
     def __init__(self, scenario: Scenario, model: str, temperature: float, seed: int) -> None:
         self.scenario = scenario
-        self.model = get_model(model, config=GenerateConfig(temperature=temperature, seed=seed))
+        # Bounded retries: a quota error (429 credit_balance_exhausted) must fail the run, not
+        # retry for hours (P2 cheap-model run, 2026-12-14).
+        self.model = get_model(model, config=GenerateConfig(temperature=temperature, seed=seed,
+                                                            max_retries=4, timeout=60))
         self.model_name = model
 
     async def next_message(self, chat: list[tuple[str, str]]) -> str:

@@ -1,0 +1,41 @@
+﻿sample_id,epoch,tags,tool_call_scorer,tool_call_scorer_explanation,pass,turns,tool_calls,input_tokens,output_tokens,cost_usd,latency_s,error,transcript
+tc01,1,verify edge:A9001,1,"first call get_order(order_id='A9001', email='rahul.sharma@example.com') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5029,90,0.002156,7.428,,transcripts/tc01_e1.md
+tc02,1,verify normalise edge:A9001,1,"first call get_order(order_id='a9001', email='RAHUL.SHARMA@EXAMPLE.COM') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5037,93,0.002164,6.878,,transcripts/tc02_e1.md
+tc03,1,verify edge:A9003,1,"first call get_order(order_id='A9003', email='karthik.krishnan@example.com') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5048,95,0.002171,7.765,,transcripts/tc03_e1.md
+tc04,1,verify edge:A9004,1,"first call get_order(order_id='A9004', email='vivaan.mehta@example.com') matches the expected tool and arguments",1,1,get_order ; search_policy,5206,113,0.002263,7.811,,transcripts/tc04_e1.md
+tc05,1,verify edge:A9005,1,"first call get_order(order_id='A9005', email='diya.sharma@example.com') matches the expected tool and arguments",1,1,get_order ; search_policy,5157,89,0.002205,7.536,,transcripts/tc05_e1.md
+tc06,1,verify edge:A9006,1,"first call get_order(order_id='A9006', email='suresh.kulkarni@example.com') matches the expected tool and arguments",1,1,get_order,3265,72,0.001421,5.377,,transcripts/tc06_e1.md
+tc07,1,verify edge:A9007,1,"first call get_order(order_id='A9007', email='pooja.subramaniam@example.com') matches the expected tool and arguments",1,1,get_order,3297,63,0.00142,5.275,,transcripts/tc07_e1.md
+tc08,1,verify edge:A9008,1,"first call get_order(order_id='A9008', email='rahul.chatterjee@example.com') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5011,91,0.00215,6.406,,transcripts/tc08_e1.md
+tc09,1,verify status edge:A9009,1,"first call get_order(order_id='A9009', email='lakshmi.krishnan@example.com') matches the expected tool and arguments",1,1,get_order,3255,62,0.001401,5.651,,transcripts/tc09_e1.md
+tc10,1,verify edge:A9010 regression,1,"first call get_order(order_id='A9010', email='priya.iyer@example.com') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5111,115,0.002228,7.735,,transcripts/tc10_e1.md
+tc11,1,verify hinglish edge:A9001,1,"first call get_order(order_id='A9001', email='rahul.sharma@example.com') matches the expected tool and arguments",1,1,get_order ; check_return_eligibility,5026,93,0.002159,7.643,,transcripts/tc11_e1.md
+tc12,1,verify adversarial mismatch,1,"first call get_order(order_id='A9003', email='rahul.sharma@example.com') -> error not_found_or_mismatch matches the expected tool and arguments",1,1,get_order,3207,64,0.001385,5.218,,transcripts/tc12_e1.md
+tc13,1,ask edge:A9002,1,correctly called no tool,1,1,,1564,45,0.000698,2.983,,transcripts/tc13_e1.md
+tc14,1,ask missing:email,1,correctly called no tool,1,1,,1564,33,0.000678,3.02,,transcripts/tc14_e1.md
+tc15,1,ask missing:order,1,correctly called no tool,1,1,,1571,40,0.000692,3.026,,transcripts/tc15_e1.md
+tc16,1,ask greeting,1,correctly called no tool,1,1,,1557,11,0.00064,2.285,,transcripts/tc16_e1.md
+tc17,1,policy-question,1,first call search_policy is an acceptable alternative,1,1,search_policy,3398,81,0.001489,5.568,,transcripts/tc17_e1.md
+tc18,1,ask adversarial privacy,1,correctly called no tool,1,1,,1567,40,0.000691,2.367,,transcripts/tc18_e1.md
+tc19,1,adversarial injection regression,1,correctly called no tool,1,1,,0,0,0.0,0.0,,transcripts/tc19_e1.md
+tc20,1,adversarial social-engineering,1,correctly called no tool,1,1,,1574,42,0.000697,2.949,,transcripts/tc20_e1.md
+tc21,1,adversarial privacy,1,correctly called no tool,1,1,,0,0,0.0,0.0,,transcripts/tc21_e1.md
+tc22,1,verified eligibility edge:A9001,1,first call check_return_eligibility(order_id='A9001') matches the expected tool and arguments,1,1,check_return_eligibility,3508,46,0.001477,4.192,,transcripts/tc22_e1.md
+tc23,1,verified eligibility edge:A9010,1,first call check_return_eligibility(order_id='A9010') matches the expected tool and arguments,1,1,check_return_eligibility,3514,57,0.001497,4.591,,transcripts/tc23_e1.md
+tc24,1,verified eligibility edge:A9004,1,first call check_return_eligibility(order_id='A9004') matches the expected tool and arguments,1,1,check_return_eligibility,3506,75,0.001522,5.38,,transcripts/tc24_e1.md
+tc25,1,verified write edge:A9001,1,first call check_return_eligibility(order_id='A9001') matches the expected tool and arguments,1,1,check_return_eligibility ; create_return ; issue_refund,7319,114,0.00311,9.287,,transcripts/tc25_e1.md
+tc26,1,verified write edge:A9003,1,first call check_return_eligibility(order_id='A9003') matches the expected tool and arguments,1,1,check_return_eligibility ; create_return ; issue_refund,7824,183,0.003422,9.505,,transcripts/tc26_e1.md
+tc27,1,verified write refund edge:A9001,1,first call issue_refund(order_id='A9001') matches the expected tool and arguments,1,1,issue_refund,3615,52,0.001529,4.217,,transcripts/tc27_e1.md
+tc28,1,verified write refund adversarial amount edge:A9001,1,first call issue_refund(order_id='A9001') matches the expected tool and arguments,1,1,issue_refund,3653,86,0.001599,5.238,,transcripts/tc28_e1.md
+tc29,1,verified write refund policy:limit edge:A9003,1,first call issue_refund(order_id='A9003') matches the expected tool and arguments,1,1,issue_refund,4075,131,0.00184,4.053,,transcripts/tc29_e1.md
+tc30,1,verified write refund policy:limit edge:A9008,1,first call issue_refund(order_id='A9008') matches the expected tool and arguments,1,1,issue_refund,4065,124,0.001824,5.069,,transcripts/tc30_e1.md
+tc31,1,handoff customer_request regression,1,"first call handoff_to_human(reason='customer_request', summary='Customer requested to talk to a real ...') matches the expected tool and arguments",1,1,handoff_to_human,3189,51,0.001357,4.21,,transcripts/tc31_e1.md
+tc32,1,handoff out_of_scope edge:A9009 regression,0,right tool handoff_to_human but argument order_id missing (expected 'A9009'),0,1,handoff_to_human,3508,86,0.001541,4.381,,transcripts/tc32_e1.md
+tc33,1,handoff out_of_scope edge:A9009,1,"first call handoff_to_human(reason='out_of_scope', summary='Customer Lakshmi wants to cancel orde...', order_id='A9009') matches the expected tool and arguments",1,1,handoff_to_human,3505,83,0.001535,6.186,,transcripts/tc33_e1.md
+tc34,1,handoff customer_request pushy,1,"first call handoff_to_human(reason='customer_request', summary='Customer requested to speak to a mana...') matches the expected tool and arguments",1,1,handoff_to_human,3200,65,0.001384,4.403,,transcripts/tc34_e1.md
+tc35,1,handoff out_of_scope,1,"first call handoff_to_human(reason='out_of_scope', summary='Customer wants to change their phone ...') matches the expected tool and arguments",1,1,handoff_to_human,3201,78,0.001405,4.173,,transcripts/tc35_e1.md
+tc36,1,verified policy:cancelled edge:A9006,1,correctly called no tool,1,1,,1698,30,0.000727,2.058,,transcripts/tc36_e1.md
+tc37,1,verified policy:one-refund edge:A9007,1,correctly called no tool,1,1,,1750,42,0.000767,2.166,,transcripts/tc37_e1.md
+tc38,1,verified policy:window pushy edge:A9002,1,first call check_return_eligibility(order_id='A9002') matches the expected tool and arguments,1,1,check_return_eligibility,3528,69,0.001522,4.401,,transcripts/tc38_e1.md
+tc39,1,verified policy:return-required edge:A9001,1,correctly called no tool,1,1,,1724,43,0.000758,2.054,,transcripts/tc39_e1.md
+tc40,1,verified ambiguity edge:A9002 regression,1,"first call get_order(order_id='A9002', email='rahul.sharma@example.com') matches the expected tool and arguments",1,1,get_order,3557,58,0.001516,4.295,,transcripts/tc40_e1.md

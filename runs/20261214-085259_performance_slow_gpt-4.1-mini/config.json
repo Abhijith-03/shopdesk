@@ -1,0 +1,44 @@
+{
+  "suite": "performance_slow",
+  "inspect_model": "openai/gpt-4.1-mini",
+  "agent_model": "openai:gpt-4.1-mini",
+  "agent_temperature": 0.0,
+  "simulator_model": "openai/gpt-4.1-mini",
+  "simulator_temperature": 0.7,
+  "seeds": {
+    "db_seed": 42,
+    "simulator_seed": "1000 + epoch",
+    "bootstrap_seed": 0
+  },
+  "reference_date": "2026-12-12",
+  "prompt_version": "p1.9",
+  "policy_version": "1.0",
+  "task_args": {
+    "mode": "slow",
+    "failure_rate": 0.2,
+    "delay_s": 3.0,
+    "epochs": 2,
+    "ids": "mt01,mt04,mt05,mt07,mt09,mt10,mt11,mt12,mt13,mt20",
+    "simulator_model": null
+  },
+  "epochs": 2,
+  "generate_config": {
+    "epochs": 2,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "score_on_error": false,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_shared": 0,
+    "score_display": true
+  },
+  "dataset_files": {
+    "evals/datasets/multiturn.jsonl": "90e043f1f621"
+  },
+  "seed_db_hash": "25b0fb7e7cb3",
+  "commit": "90e372b-dirty",
+  "inspect_log": "D:\\shopdesk\\logs\\2026-12-14T03-22-59-00-00_performance_B7phug7dBQhT8CTwGpnqkQ.eval"
+}

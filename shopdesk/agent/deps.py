@@ -7,6 +7,7 @@ fresh database and state.
 
 from __future__ import annotations
 
+import asyncio
 import random
 import sqlite3
 from collections.abc import Callable
@@ -36,6 +37,8 @@ class Deps:
     on_event: Callable[[str, dict[str, Any]], None] | None = None
     turn_notes: list[str] = field(default_factory=list)
     rng: random.Random = field(default=None)  # type: ignore[assignment]  # fault injection
+    # (event loop, lock): tool calls of one conversation run one at a time (see tool_lock).
+    _tool_lock: tuple[Any, Any] | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if self.clock is None:
@@ -62,3 +65,14 @@ class Deps:
     def now_iso(self) -> str:
         """Current time as an ISO string, from the injected clock (never datetime.now())."""
         return self.clock().isoformat(timespec="seconds")
+
+    def tool_lock(self) -> "asyncio.Lock":
+        """The lock that serialises this conversation's tool calls.
+
+        One lock per event loop: the CLI and tests run each turn in a fresh loop
+        (`asyncio.run`), and an asyncio.Lock must not be shared across loops.
+        """
+        loop = asyncio.get_running_loop()
+        if self._tool_lock is None or self._tool_lock[0] is not loop:
+            self._tool_lock = (loop, asyncio.Lock())
+        return self._tool_lock[1]

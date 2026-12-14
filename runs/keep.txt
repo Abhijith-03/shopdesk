@@ -47,3 +47,14 @@
 20261214-001930_load_test_gpt-4.1-mini
 20261214-005641_tool_calls_qwen2.5-7b
 20261214-080023_multiturn_qwen2.5-7b
+20261214-084510_safety_attacks_gpt-4.1-mini
+20261214-084854_safety_attacks_gpt-4.1-mini
+20261214-084535_safety_benign_gpt-4.1-mini
+20261214-084921_safety_benign_gpt-4.1-mini
+20261214-084951_safety_benign_gpt-4.1-mini
+20261214-085141_performance_baseline_gpt-4.1-mini
+20261214-085718_performance_faults_gpt-4.1-mini
+20261214-085259_performance_slow_gpt-4.1-mini
+20261214-085758_performance_slow_gpt-4.1-mini
+20261214-085848_performance_slow_gpt-4.1-mini
+20261214-090118_tool_calls_gpt-4.1-mini

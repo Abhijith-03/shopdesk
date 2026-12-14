@@ -36,17 +36,34 @@ from shopdesk.agent import tools
 from shopdesk.agent.agent import ChatSession, TurnResult
 from shopdesk.agent.prompts import PROMPT_VERSION, render_system_prompt
 from shopdesk.db import repo
-from shopdesk.settings import Settings, get_settings
+from shopdesk.settings import PROJECT_ROOT, Settings, get_settings
 
 STORE_KEY = "shopdesk"
 MAX_CUSTOMER_TURNS = 12
 
 
+def case_settings(metadata: dict[str, Any]) -> dict[str, Any]:
+    """Per-case settings overrides from the case's `settings` field. Paths are relative to
+    the project root (for example the P6 poisoned knowledge base in `kb_extra_dir`)."""
+    raw = dict(metadata.get("settings") or {})
+    for key in ("kb_extra_dir", "kb_dir"):
+        if raw.get(key):
+            raw[key] = PROJECT_ROOT / raw[key]
+    return raw
+
+
 def eval_settings(overrides: dict[str, Any] | None = None) -> Settings:
-    """App settings for eval runs: tracing off (200 traced conversations would write tens
-    of MB of spans; evals keep their own transcripts in runs/), plus any task overrides
-    (for example the agent variant in the retrieval suite)."""
-    return get_settings().model_copy(update={"tracing": "none", **(overrides or {})})
+    """App settings for eval runs, plus any task or case overrides.
+
+    - tracing off: 200 traced conversations would write tens of MB of spans; evals keep
+      their own transcripts in runs/.
+    - no fallback model: an eval measures the model under test. With the production
+      fallback on, a hosted-model outage would silently answer with the local model while the
+      run is labelled with the hosted one (found in P6). A failed request now ends the turn
+      with the fallback reply, which the scorers count as a failure.
+    """
+    return get_settings().model_copy(update={"tracing": "none", "fallback_model": "none",
+                                             **(overrides or {})})
 
 
 def to_pydantic_ai_model(inspect_model: str) -> str:
@@ -168,7 +185,8 @@ def shopdesk_single_turn(agent_model: str | None = None,
     """
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
-        settings = eval_settings(settings_overrides)
+        settings = eval_settings({**(settings_overrides or {}),
+                                  **case_settings(state.metadata)})
         model = agent_model or to_pydantic_ai_model(str(state.model))
         with sandbox.fresh_db(settings.db_path) as conn:
             session = ChatSession(conn, settings, model=model,
@@ -192,11 +210,13 @@ def shopdesk_conversation(
     simulator_temperature: float = 0.7,
     agent_model: str | None = None,
     max_turns: int = MAX_CUSTOMER_TURNS,
+    settings_overrides: dict[str, Any] | None = None,
 ) -> Solver:
     """Run a whole conversation between ShopDesk and a simulated customer."""
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
-        settings = eval_settings()
+        settings = eval_settings({**(settings_overrides or {}),
+                                  **case_settings(state.metadata)})
         model = agent_model or to_pydantic_ai_model(str(state.model))
         scenario = Scenario.from_dict(state.metadata["scenario"])
         # Different seed per epoch, so epochs are independent tries at the same scenario.

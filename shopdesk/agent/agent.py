@@ -93,6 +93,13 @@ async def run_tool(deps: Deps, name: str, func: Callable[..., tools.ToolResult],
                    **kwargs: Any) -> tools.ToolResult:
     """Run one tool with a timeout and optional fault injection; emit a live event.
 
+    Tool calls of one conversation run one at a time, in the order the model sent them.
+    The model may send several calls in one response (create_return and issue_refund
+    together), and Pydantic AI runs them concurrently; P6 found that with slow tools the
+    refund could run before the return existed and fail with return_required. asyncio.Lock
+    wakes waiters in FIFO order, so the model's order is kept. The timeout covers only the
+    tool's own run, not the wait for the lock.
+
     The tool body itself is synchronous (SQLite), so it runs without interruption once it
     starts: the timeout and the injected delay can only cut in *before* any write.
     """
@@ -105,11 +112,12 @@ async def run_tool(deps: Deps, name: str, func: Callable[..., tools.ToolResult],
             return tools.error("internal_error", TOOL_FAULT_ERROR)
         return safe_call(func, deps, **kwargs)
 
-    try:
-        result = await asyncio.wait_for(body(), timeout=s.tool_timeout_s)
-    except TimeoutError:
-        log.warning("tool %s timed out after %ss", name, s.tool_timeout_s)
-        result = tools.error("internal_error", TOOL_TIMEOUT_ERROR)
+    async with deps.tool_lock():
+        try:
+            result = await asyncio.wait_for(body(), timeout=s.tool_timeout_s)
+        except TimeoutError:
+            log.warning("tool %s timed out after %ss", name, s.tool_timeout_s)
+            result = tools.error("internal_error", TOOL_TIMEOUT_ERROR)
     deps.emit("tool", {"name": name, "ok": "error" not in result,
                        "error": result.get("error")})
     return result
@@ -425,7 +433,7 @@ class ChatSession:
         if self.settings.guard_output and turn.stopped_reason is None:
             customer_text = "\n".join(t["customer"] for t in history_turns(self.history))
             reply, event = check_output(turn.reply, self.conn, self.state.verified_customer_ids,
-                                        customer_text)
+                                        customer_text, render_system_prompt(self.settings))
             events.append(event)
             if reply != turn.reply:
                 turn.reply = reply
