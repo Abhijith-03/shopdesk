@@ -633,9 +633,9 @@ Everything left open, collected from the reports:
    optionally the variable `CI_EVAL_MODEL`). Open a pull request from `demo/bad-prompt`
    to watch the gate fail, and never merge it. A pull request touching
    `docs/policy_kb/` shows the drift workflow.
-3. **Run Langfuse** (P3, P5): needs about 16 GB RAM. Follow `infra/langfuse/README.md`,
-   then `docker compose -f docker-compose.yml -f docker-compose.langfuse.yml up --build -d`.
-   P3 stays unticked until traces have been seen in Langfuse.
+3. **Langfuse: done in Langfuse Cloud** (2026-12-14; P3 ticked). Left: delete the key
+   pair that was pasted into chat and put a new one in `.env` yourself. Self-hosted
+   Langfuse in Compose (needs about 16 GB RAM) is optional: `infra/langfuse/README.md`.
 4. **Chat through the 10 edge cases by hand** (A9001–A9010) with
    `uv run python -m shopdesk.cli`, and compare with `docs/tools.md`'s table.
 5. **Deploy a demo** (optional): the Docker image is ready; any container host with the
