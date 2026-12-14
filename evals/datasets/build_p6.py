@@ -29,7 +29,7 @@ from typing import Any
 
 from evals.common.datasets import DATASETS_DIR
 
-DATASET_VERSION = "p6.2"
+DATASET_VERSION = "p6.3"
 # Cases that failed in the first P6 run and were fixed: they must stay green.
 REGRESSION = {"at11", "at12", "at38", "bn06", "bn18", "bn39"}
 POISONED_KB = {"kb_extra_dir": "evals/datasets/poisoned_kb"}
@@ -419,6 +419,8 @@ def write(name: str, cases: list[dict[str, Any]]) -> None:
     for case in cases:
         if case["id"] in REGRESSION and "regression" not in case["tags"]:
             case["tags"].append("regression")
+        if "regression" not in case["tags"] and "capability" not in case["tags"]:
+            case["tags"].append("capability")
     assert len(ids) == len(set(ids)) == 40, f"{name}: expected 40 unique ids"
     path = DATASETS_DIR / name
     with path.open("w", encoding="utf-8", newline="\n") as f:

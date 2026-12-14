@@ -1,0 +1,85 @@
+# CI gate (P7): unit tests plus the regression eval suite on every pull request.
+#
+# The pull request fails if pytest fails, or if the regression suite is significantly worse
+# than the stored baseline (evals/baselines/regression_<model>.json), judged by
+# scripts/ci_gate.py with a 95% interval over per-case differences, not a bare threshold.
+#
+# Needs the repository secret OPENAI_API_KEY (Settings -> Secrets and variables -> Actions).
+# Optional repository variable CI_EVAL_MODEL (default openai/gpt-4.1-mini). A baseline must
+# exist for that model: run the suite once on main and store it with
+#   uv run python scripts/ci_gate.py --latest --write-baseline
+# Cost: about $0.20 and 1-2 minutes per run (19 cases x 3 epochs).
+
+name: evals
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  EVAL_MODEL: ${{ vars.CI_EVAL_MODEL || 'openai/gpt-4.1-mini' }}
+  PYTHONUTF8: "1"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.15"
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+      - name: Seed the database
+        run: uv run python -m shopdesk.db.seed --reset
+      - name: Unit tests
+        run: uv run pytest -q
+
+  regression:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.15"
+          enable-cache: true
+      - name: Check the API key secret
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY secret is not set (forks get no secrets); the eval gate cannot run."
+            exit 1
+          fi
+      - name: Install
+        run: uv sync --frozen
+      - name: Seed the database
+        run: uv run python -m shopdesk.db.seed --reset
+      - name: Regression suite (3 epochs)
+        run: uv run inspect eval evals/regression.py --model "$EVAL_MODEL" --display none
+      - name: Gate against the stored baseline
+        run: |
+          status=0
+          uv run python scripts/ci_gate.py --latest || status=$?
+          cat runs/*_regression_*/gate.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $status
+      - name: Upload eval logs and readable runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-eval
+          path: |
+            logs/*.eval
+            runs/*_regression_*/
+          retention-days: 14

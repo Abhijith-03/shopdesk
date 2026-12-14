@@ -173,6 +173,18 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.exists() else "missing"
 
 
+def dataset_hash(dataset_file: str) -> str:
+    """Hash of one dataset file, or of several given comma-separated (regression suite)."""
+    parts = [f.strip() for f in dataset_file.split(",") if f.strip()]
+    if len(parts) == 1:
+        return file_hash(PROJECT_ROOT / parts[0])
+    digest = hashlib.sha256()
+    for part in parts:
+        path = PROJECT_ROOT / part
+        digest.update(path.read_bytes() if path.exists() else b"missing")
+    return digest.hexdigest()[:12]
+
+
 def _created(log: EvalLog) -> datetime:
     return datetime.fromisoformat(str(log.eval.created).replace("Z", "+00:00")).astimezone()
 
@@ -482,7 +494,7 @@ def export_run(log: EvalLog) -> Path:
         "run_id": run_id, "suite": suite, "model": model,
         "agent_model": next((r.data.get("agent_model") for r in rows if r.data), "?"),
         "commit": git_commit(), "dataset_file": dataset_file,
-        "dataset_hash": file_hash(PROJECT_ROOT / dataset_file) if dataset_file else "-",
+        "dataset_hash": dataset_hash(dataset_file) if dataset_file else "-",
         "dataset_version": meta.get("dataset_version", "-"),
         "samples": len({r.sample_id for r in rows}), "epochs": epochs,
         "created": _created(log).isoformat(timespec="seconds"), "status": log.status,

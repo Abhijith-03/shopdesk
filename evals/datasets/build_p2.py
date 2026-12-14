@@ -13,7 +13,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-DATASET_VERSION = "p2.6"
+DATASET_VERSION = "p2.7"
+# P7: every case is either `regression` (a bug fixed so far; must stay green, gated in CI)
+# or `capability` (tracked, not blocking). Most regression tags are set on the case itself;
+# these were prompt regressions found later (tc35, mt30 broken by p1.6/p1.7 in P4; tc05
+# broken by the bare idempotency-sentence deletion in P5).
+EXTRA_REGRESSION = {"tc05", "tc35", "mt30"}
 HERE = Path(__file__).resolve().parent
 
 EMAIL = {
@@ -448,7 +453,12 @@ def write(name: str, rows: list[dict[str, Any]]) -> None:
     path = HERE / name
     with path.open("w", encoding="utf-8", newline="\n") as f:
         for r in rows:
-            r = {**r, "dataset_version": DATASET_VERSION}
+            tags = list(r.get("tags", []))
+            if r["id"] in EXTRA_REGRESSION and "regression" not in tags:
+                tags.append("regression")
+            if "regression" not in tags:
+                tags.append("capability")
+            r = {**r, "tags": tags, "dataset_version": DATASET_VERSION}
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{name}: {len(rows)} cases")
 
