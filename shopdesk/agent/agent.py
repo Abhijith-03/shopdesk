@@ -355,8 +355,22 @@ class ChatSession:
         self.tracer = provider.get_tracer("shopdesk") if provider is not None else None
 
     def send(self, text: str, message_id: str | None = None) -> TurnResult:
-        """Run one customer message through the agent (sync wrapper for the CLI and scripts)."""
-        return asyncio.run(self.send_async(text, message_id))
+        """Run one customer message through the agent (sync wrapper for the CLI and scripts).
+
+        Every turn runs on the same event loop, kept for the session's lifetime. The model's
+        HTTP client is created on the first turn and bound to that loop; a fresh loop per
+        turn (asyncio.run) made the second turn fail with "Event loop is closed".
+        """
+        if getattr(self, "_loop", None) is None or self._loop.is_closed():
+            self._loop = asyncio.new_event_loop()
+        return self._loop.run_until_complete(self.send_async(text, message_id))
+
+    def close(self) -> None:
+        """Close the sync wrapper's event loop (async callers never open one)."""
+        loop = getattr(self, "_loop", None)
+        if loop is not None and not loop.is_closed():
+            loop.run_until_complete(loop.shutdown_asyncgens())
+            loop.close()
 
     async def send_async(self, text: str, message_id: str | None = None) -> TurnResult:
         """Run one customer message through the agent and return its reply.

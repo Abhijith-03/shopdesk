@@ -127,3 +127,21 @@ def test_parallel_tool_calls_in_one_response(conn, settings):
     ])
     turn = ChatSession(conn, settings, model=model).send(f"A9001 and A9002, {email}")
     assert [c.result.get("order_id") for c in turn.tool_calls] == ["A9001", "A9002"]
+
+
+def test_sync_send_keeps_one_event_loop_across_turns(conn, settings):
+    """A real model's HTTP client is bound to the loop of the first turn; the CLI broke on
+    turn 2 when every send() started a new loop ("Event loop is closed")."""
+    import asyncio
+
+    loops: list[asyncio.AbstractEventLoop] = []
+
+    async def respond(messages, info: AgentInfo) -> ModelResponse:
+        loops.append(asyncio.get_running_loop())
+        return say("Hello")
+
+    session = ChatSession(conn, settings, model=FunctionModel(respond))
+    session.send("hi")
+    session.send("hi again")
+    session.close()
+    assert len(loops) == 2 and loops[0] is loops[1]
