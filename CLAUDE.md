@@ -329,7 +329,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P6 · Safety and performance evals (ASR 0.075 -> 0.00 [0.00, 0.09]; over-refusal 0.075 -> 0.025; fault injection found and fixed a parallel tool-call ordering bug: slow-tool resolution 0.85 -> 1.00; total tool outage not handled, see reports/P6.md)
 - [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; owner: push to GitHub and add the OPENAI_API_KEY secret)
 - [x] P8 · Monitoring and grader gaming (100 replayed conversations: judge 20/20, refunds 33%, handoffs 51%, p95 7.7 s, code monitors 0/100; lazy agents passed ~43% of multi-turn scenarios before hardening, 0/40 after (handoff_all 4/40, all legitimate); tool calls first_call 0.57 -> 0.05; benign 0.72 -> 0.00; judge non-answers 1/20 -> 0/20; real-agent scores unchanged)
-- [ ] P9 · Wrap-up and study guide
+- [x] P9 · Wrap-up and study guide (postmortem, eval-system design page, README, study guide reading order, question index and owner to-do; P3 stays unticked until Langfuse traces are seen)
 
 ## 11. Decisions log
 
@@ -390,3 +390,4 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-14: Online monitoring = code monitors on every conversation + the LLM judge on a seeded 20% sample with Wilson intervals; static HTML dashboard, not Streamlit (no server, opens anywhere).
 - 2026-12-14: The online replay gives each conversation its own copies of its orders (A3000-A3999): on shared seeded orders conversations collided and the refund rate measured collisions (3% instead of 33%).
 - 2026-12-14: The knowledge-base drift check compares retrieval per question and hashes the text behind every labelled chunk id (ids are positions); stale labels fail the check. Runs in CI on pull requests touching docs/policy_kb/ (no model calls).
+- 2026-12-14: P3 left unticked at the end of P9: its definition of done includes visible Langfuse traces, which were never run (RAM). Listed as owner to-do 3 instead of ticking it on the JSONL fallback.

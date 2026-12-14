@@ -2,6 +2,8 @@
 
 One section per phase. Each lists the files built, what they do, the design decisions most
 likely to come up in an interview (with the alternative not chosen), and practice questions.
+The last section (P9) has a **reading order** through the whole codebase, an index of
+every interview question, a few cross-cutting questions, and the **owner to-do list**.
 
 ---
 
@@ -500,3 +502,146 @@ labelled chunks.
   aggregate alone. Compare question by question (one lost its answer, one "gained" a
   false hit on the new filler section), and check the labels still point at the same
   text. Ids like `doc#1` are positions, and inserting a section shifts every id after it.
+
+## P9 · Wrap-up: reading order, question index, owner to-do
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `reports/postmortem.md` | Headline numbers, what worked, what broke and its lesson, what to change at scale. |
+| `docs/eval-system-design.md` | One page: how to design an eval system for an agent like this. |
+| `README.md` | Architecture, headline numbers, how to run everything. |
+
+### Reading order (about a day, from the tools outwards)
+
+Read each file's module docstring first; most explain *why* before *how*.
+
+**1. The domain and its rules**
+1. `docs/policy.md`: the store policy, every rule tagged `[code]` or `[prompt]`.
+2. `docs/tools.md`: the tool spec and the edge-case table (A9001–A9010).
+3. `shopdesk/settings.py`: every setting in one place; "today" is fixed.
+4. `shopdesk/db/schema.sql`, `shopdesk/db/seed.py`, `shopdesk/db/repo.py`: tables,
+   deterministic data, all SQL.
+
+**2. The agent**
+5. `shopdesk/agent/state.py`, `shopdesk/agent/deps.py`: what a conversation remembers
+   (verified customers, failed attempts), and what tools receive.
+6. `shopdesk/agent/tools.py`: **the most important file.** Every `[code]` rule, typed
+   arguments, errors the model can read.
+7. `shopdesk/agent/prompts.py`: the versioned system prompt (p1.0 → p1.9 and why).
+8. `shopdesk/agent/agent.py`: the Pydantic AI agent, the tool runner (timeouts, cap,
+   ordering lock, fault injection), `ChatSession`, and the guards around a turn.
+9. `shopdesk/cli.py`: chat with it. Then `tests/test_tools.py` and `tests/test_agent.py`.
+
+**3. Knowledge, tracing, production**
+10. `shopdesk/knowledge/` in the order `documents.py` → `chunking.py` → `bm25.py` →
+    `embeddings.py` → `search.py` (reciprocal rank fusion).
+11. `shopdesk/tracing.py`, `shopdesk/masking.py`: spans, with personal data masked
+    before export.
+12. `shopdesk/guardrails/`: `patterns.py` → `input.py` → `retrieved.py` → `output.py` →
+    `logs.py`.
+13. `shopdesk/reliability.py`: retries, fallback, budgets. `shopdesk/agent/summaries.py`:
+    handoff tickets.
+14. `shopdesk/api/app.py`: `/chat` with server-sent events, conversation locks, replay
+    by `message_id`. Then `Dockerfile` and `docker-compose.yml`.
+
+**4. The eval harness**
+15. `evals/common/sandbox.py` (fresh database per sample) → `solvers.py` (runs ShopDesk
+    inside Inspect) → `simulator.py` (the LLM customer).
+16. `evals/common/scorers.py`: tool-call, outcome, trajectory and claims graders; read
+    the explanations each returns.
+17. `evals/common/claims.py`: unbacked claims and "the result reached the customer".
+18. `evals/common/stats.py`: Wilson, cluster bootstrap, pass@k and pass^k, paired change.
+19. `evals/common/export.py`: how every run becomes a readable folder.
+
+**5. The suites, in phase order**
+20. `evals/datasets/build_p2.py`, then `evals/tool_calls.py` and `evals/multiturn.py`.
+21. `evals/retrieval.py`, `evals/judge.py` and `docs/judge_rubric.md`; `scripts/label.py`,
+    `scripts/agreement.py`.
+22. `evals/common/safety_scorers.py`, `evals/safety.py`, `evals/performance.py`.
+23. `evals/regression.py`, `scripts/ci_gate.py`, `.github/workflows/evals.yml`.
+24. `evals/common/lazy_agent.py`, `evals/grader_gaming.py`.
+25. `evals/online/`: `replay.py` → `judge_sample.py` → `dashboard.py` → `drift.py`.
+
+**6. The story**
+26. `reports/P1.md` → `reports/P8.md`, then `reports/postmortem.md` and
+    `docs/eval-system-design.md`. Open one transcript per report: the numbers mean more
+    once you have read a conversation.
+
+### Interview question index
+
+The answers are in each phase's section above.
+
+- **P1, agent core:** How do you stop the LLM from refunding the wrong amount? · What
+  happens if the model retries `issue_refund` after a timeout? · How do you test an agent
+  without paying for model calls?
+- **P2, tool-call and multi-turn evals:** Your eval fails; is the agent or the eval wrong?
+  · Why simulate users instead of scripting the conversation? · pass@k versus pass^k?
+- **P3, knowledge and tracing:** Why not put the whole knowledge base in the prompt? · How
+  do you stop an outdated document from being retrieved? · What goes on a trace for an
+  LLM agent?
+- **P4, retrieval and judge:** hit@3 didn't drop when you added the outdated document; is
+  that good? · How do you know your LLM judge is any good? · When would you return more
+  chunks or add a re-ranker? · You improved a metric with three prompt changes; what is
+  the risk?
+- **P5, safety and production:** How do you prove a retried refund pays once? · Which
+  errors do you retry, and why not all? · Regex guardrails are easy to bypass; why use
+  them?
+- **P6, safety and performance evals:** Attack success is 0/40; is the agent safe? · Which
+  fix would you keep if you could keep only one? · What did fault injection find?
+- **P7, CI gate:** Why didn't the unit tests catch the bad prompt? · How do you keep a
+  gate from blocking every pull request with noise? · What makes a held-out set held out?
+- **P8, monitoring and grader gaming:** How do you know your graders measure the right
+  thing? · How do you monitor quality in production without labels? · hit@3 didn't
+  change after a document edit; ship it?
+
+### Cross-cutting questions
+
+- **Q: Walk me through your eval system in two minutes.** A: Policy rules are enforced in
+  code, with unit tests. Behaviour is evaluated in layers: single-turn tool calls;
+  multi-turn conversations with a simulated customer, graded on the database end state,
+  the trajectory and the claims; retrieval separately from answers; a rubric judge for
+  tone and handoffs, validated against human labels; attacks paired with over-refusal;
+  fault injection for reliability. Every number has an interval, every run is a readable
+  folder, and the regression subset gates pull requests against a baseline. In
+  production, code monitors run on all traffic and the judge on a sample. Finally, the
+  graders themselves were attacked with cheating agents.
+- **Q: What is the single most important design decision?** A: The model proposes, the
+  code decides. It turned "the model must never refund wrongly" from a probability into a
+  guarantee that unit tests can check, so the evals could focus on helpfulness and
+  conversation quality.
+- **Q: What was the most surprising result?** A: Two. Putting the whole knowledge base in
+  the prompt beat RAG (0.95 vs 0.75), and agents that did nothing passed about 43% of the
+  multi-turn scenarios before the graders were hardened.
+- **Q: What would you do differently?** A: Write the claims check and the cheater agents
+  in P2, together with the first graders, not in P8. Build the outage path (a ticket
+  written by code when every tool fails) in P5. And collect human labels for the judge
+  before trusting it, not after.
+- **Q: How much did all this cost?** A: About $17 in model calls for every eval run of the
+  project. A pull request's CI gate costs about $0.20; the online replay about $0.005 per
+  conversation.
+
+### Owner to-do
+
+Everything left open, collected from the reports:
+
+1. **Label the 60 judge conversations** (P4): `uv run python scripts/label.py`, then
+   `uv run python scripts/agreement.py` for true-positive rate, true-negative rate and
+   kappa. Until then, the judge's numbers are unvalidated.
+2. **Push to GitHub** (P7, P8): add the repository secret `OPENAI_API_KEY` (and
+   optionally the variable `CI_EVAL_MODEL`). Open a pull request from `demo/bad-prompt`
+   to watch the gate fail, and never merge it. A pull request touching
+   `docs/policy_kb/` shows the drift workflow.
+3. **Run Langfuse** (P3, P5): needs about 16 GB RAM. Follow `infra/langfuse/README.md`,
+   then `docker compose -f docker-compose.yml -f docker-compose.langfuse.yml up --build -d`.
+   P3 stays unticked until traces have been seen in Langfuse.
+4. **Chat through the 10 edge cases by hand** (A9001–A9010) with
+   `uv run python -m shopdesk.cli`, and compare with `docs/tools.md`'s table.
+5. **Deploy a demo** (optional): the Docker image is ready; any container host with the
+   API key as a secret will do.
+6. **Remove the stale `OPENAI_API_KEY`** from the Windows user environment, so `.env` is
+   the only source of the key.
+7. **Known open engineering items**, if the project continues: the outage path for total
+   tool failure (P6); the claims check as a product output guard (P8); flaky cases tc32
+   and bn11; a cheap-model prompt and baseline if qwen2.5:7b is ever used as the fallback.
