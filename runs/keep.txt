@@ -60,3 +60,5 @@
 20261214-090118_tool_calls_gpt-4.1-mini
 20261214-090845_regression_gpt-4.1-mini
 20261214-091109_heldout_gpt-4.1-mini
+20261214-091421_regression_gpt-4.1-mini
+20261214-091556_regression_gpt-4.1-mini

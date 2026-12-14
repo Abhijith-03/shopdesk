@@ -377,3 +377,54 @@ Interview question:
   failed. The fix is a per-conversation lock that runs tool calls one at a time, in the
   model's order. A test reproduces the race (the first tool slower than the second) and
   fails without the lock.
+
+## P7 · CI gate
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `evals/regression.py` | The 19 cases tagged `regression` from tool calls, multi-turn, attacks and benign, each run by its own suite's solver and code grader, 3 epochs. |
+| `scripts/ci_gate.py` | The gate: per-case pass rates against `evals/baselines/regression_<model>.json`. Fails on a significant drop (paired bootstrap interval of the mean per-case change entirely below 0), a broken case (3/3 → 0/3), errors, or missing cases. `--write-baseline` stores a new baseline. |
+| `.github/workflows/evals.yml` | Pull request → `tests` job (pytest, no key) → `regression` job (suite, gate, summary, artifacts). |
+| `scripts/ci_local.sh` | The workflow's steps on a fresh clone of a branch, for checking without GitHub. |
+| `evals/heldout.py`, `evals/datasets/build_heldout.py` | 20 held-out tool-call cases on ordinary orders; measured only, never tuned on. |
+| `evals/datasets/build_p2.py`, `build_p6.py` | Every case now tagged `regression` or `capability`. |
+| `tests/test_p7_gate.py` | The gate's decision logic: identical run passes, one flaky drop passes, a broad drop fails, a broken case is caught, a flaky case going to 0 is not. |
+
+### Design decisions
+
+1. **Gate on a confidence interval, paired by case, not on a threshold.** Each regression
+   case is compared with its own baseline rate, and the mean change gets a bootstrap
+   interval over cases. The gate fails only if the whole interval is below zero. On main,
+   one case dipped (mt29 3/3 → 2/3) and the gate passed; on the bad prompt it failed
+   (−0.23 [−0.42, −0.05]). *Alternative:* "all regression cases must pass" or "pass rate ≥
+   0.95". That's simple, but with a flaky case like tc32 (1/3) it fails main often, and a
+   gate that cries wolf gets switched off.
+2. **A second rule for a single broken case.** The aggregate interval can't see one case
+   going from 3/3 to 0/3 among 19. Requiring "passed every baseline epoch, fails every
+   epoch now" is a per-case test with a known false-alarm rate (0.1% for a case that's
+   really 90% reliable). *Alternative:* a per-case binomial or Fisher test. With 3 epochs
+   per side they have almost no power, and the result is the same rule with more steps.
+3. **The CI eval runs on the hosted mini model, with a per-model baseline.** It's fast, cheap
+   ($0.20 a pull request) and strong enough that the regression cases mostly pass, so a
+   drop means something. *Alternative:* the local 7B model, as the brief suggests. It's
+   free, but on CPU-only runners it takes hours, and at a 0.5 baseline the gate can barely
+   detect anything.
+
+### Interview questions
+
+- **Q: Why didn't the unit tests catch the bad prompt?** A: They test the code, and the
+  code didn't change. The bad prompt keeps every rule that is enforced in the tools. It
+  only stopped the agent from doing its job (issuing the refund after the return). That's
+  behaviour, so only a behavioural eval (here mt12, mt20, mt29 and mt30 went from 3/3 to
+  0/3) can see it. This is the argument for eval gates in CI next to unit tests.
+- **Q: How do you keep an eval gate from blocking every pull request with noise?** A:
+  Several epochs per case; compare each case with its own baseline (paired); decide on an
+  interval, not a point estimate; keep flaky cases' real rates in the baseline (tc32 =
+  1/3); and separate `regression` (gated) from `capability` (tracked). Then check it the
+  other way round as well: the same commit must pass, a known-bad change must fail.
+- **Q: What makes a held-out set held out?** A: Its results never feed back into a change.
+  P7's set uses different orders and fresh wording, and its one dubious expectation (h06)
+  was deliberately left alone after the result was seen. Once you tune on a held-out set,
+  it's a dev set, and you need a new held-out set.

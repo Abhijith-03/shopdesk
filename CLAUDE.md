@@ -216,6 +216,10 @@ uv run inspect eval evals/safety.py@attacks --model openai/gpt-4.1-mini --displa
 uv run inspect eval evals/safety.py@benign --model openai/gpt-4.1-mini --display none
 uv run inspect eval evals/performance.py --model openai/gpt-4.1-mini -T mode=faults -T epochs=2 --display none  # baseline | faults | slow
 uv run python scripts/perf_table.py <run_id> ...    # latency p50/p95, resolution, cost per resolved
+uv run inspect eval evals/regression.py --model openai/gpt-4.1-mini --display none  # 19 regression cases x 3 epochs
+uv run python scripts/ci_gate.py --latest            # gate the newest regression run (--write-baseline to store one)
+bash scripts/ci_local.sh main                        # the CI workflow's steps on a fresh clone of a branch
+uv run inspect eval evals/heldout.py --model openai/gpt-4.1-mini --display none   # held-out set: measure only
 uv run inspect view                             # browse eval logs
 ```
 
@@ -316,7 +320,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels and judge agreement still TODO)
 - [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
 - [x] P6 · Safety and performance evals (ASR 0.075 -> 0.00 [0.00, 0.09]; over-refusal 0.075 -> 0.025; fault injection found and fixed a parallel tool-call ordering bug: slow-tool resolution 0.85 -> 1.00; total tool outage not handled, see reports/P6.md)
-- [ ] P7 · CI gate
+- [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; owner: push to GitHub and add the OPENAI_API_KEY secret)
 - [ ] P8 · Monitoring and grader gaming
 - [ ] P9 · Wrap-up and study guide
 
@@ -368,3 +372,6 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-14: Tool calls of one conversation run one at a time in the model's order (asyncio.Lock in run_tool). Pydantic AI's parallel mode does not guarantee order; with slow tools issue_refund ran before create_return. Alternative: parallel_tool_calls=False at the provider (provider-specific).
 - 2026-12-14: Evals run with the fallback model off: a hosted-model failure must not be answered by the local model under the hosted model's name.
 - 2026-12-14: The simulator's model calls have bounded retries (4) and a 60 s timeout, so an exhausted API quota fails the run instead of retrying for hours.
+- 2026-12-14: CI gate = paired bootstrap interval over per-case pass rates (fail if entirely below 0) plus a broken-case rule (3/3 -> 0/3). Alternative: a bare threshold, which fails main on flaky cases (tc32 is 1/3).
+- 2026-12-14: CI evals run on hosted gpt-4.1-mini (repository variable CI_EVAL_MODEL), not local qwen: no GPU on GitHub runners, and a 0.5 baseline makes a weak gate.
+- 2026-12-14: Held-out set (20 cases) is measured only; h06's arguable expectation left unchanged after seeing the result.
