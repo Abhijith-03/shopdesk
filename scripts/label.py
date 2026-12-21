@@ -72,7 +72,9 @@ def main() -> int:
     print(RUBRIC_SHORT)
     print(f"\n{len(done)} of {len(cases)} labelled; {len(todo)} to go.")
     for i, case in enumerate(todo, 1):
-        label = ask(case, len(done) + i, len(cases))
+        # With --redo, show the case's own position (was len(done) + 1, i.e. "61/60").
+        position = cases.index(case) + 1 if args.redo else len(done) + i
+        label = ask(case, position, len(cases))
         if label is None:
             break
         if label == "skip":

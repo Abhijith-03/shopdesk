@@ -8,7 +8,8 @@ tools.py.
 1. answers a retried client message from cache (same message id -> same reply, nothing re-run),
 2. runs the input guardrail (a blocked message never reaches the model),
 3. checks the conversation budgets (tool calls, tokens, cost),
-4. runs the agent with a per-turn tool-call cap,
+4. runs the agent with a per-turn tool-call cap; if tools fail twice in a row (an outage),
+   ends the turn with a fixed reply and a ticket (the outage path),
 5. runs the output guardrail on the reply,
 6. updates usage totals and rewrites template handoff summaries with a model,
 7. saves state and message history in the `conversations` table.
@@ -20,6 +21,7 @@ import asyncio
 import dataclasses
 import json
 import logging
+import re
 import sqlite3
 import time
 import uuid
@@ -58,6 +60,7 @@ from shopdesk.db import repo
 from shopdesk.guardrails import input as input_guard
 from shopdesk.guardrails.events import GuardEvent
 from shopdesk.guardrails.output import check_output
+from shopdesk.masking import mask_text
 from shopdesk.pricing import cost_usd
 from shopdesk.reliability import budget_exceeded, build_model
 from shopdesk.settings import Settings
@@ -77,6 +80,37 @@ TOOL_TIMEOUT_ERROR = ("The system took too long to respond. Try once more; if it
                       "again, hand off to a person.")
 TOOL_FAULT_ERROR = ("A temporary error occurred. Try once more; if it fails again, hand off "
                     "to a person.")
+OUTAGE_REPLY = (
+    "Sorry, our systems are having trouble right now, so I can't look up or change anything "
+    "at the moment. I've passed your request to a person on our team, who will follow up "
+    "with you."
+)
+OUTAGE_NO_TICKET_REPLY = (
+    "Sorry, our systems are having trouble right now, so I can't look up or change anything, "
+    "and I couldn't pass your request on either. Please try again a little later."
+)
+
+
+class ToolOutage(Exception):
+    """Tools failed `outage_after_failures` times in a row: stop the turn (outage path)."""
+
+    def __init__(self, tool_name: str, failures: int) -> None:
+        super().__init__(f"{failures} tool failures in a row (last: {tool_name})")
+        self.tool_name = tool_name
+        self.failures = failures
+
+
+def find_outage(exc: BaseException) -> ToolOutage | None:
+    """The ToolOutage inside `exc`, also when parallel tool calls wrap it in a group."""
+    if isinstance(exc, ToolOutage):
+        return exc
+    if isinstance(exc, BaseExceptionGroup):
+        for inner in exc.exceptions:
+            found = find_outage(inner)
+            if found is not None:
+                return found
+    cause = exc.__cause__ or exc.__context__
+    return find_outage(cause) if cause is not None and cause is not exc else None
 
 
 def safe_call(func: Callable[..., tools.ToolResult], deps: Deps, **kwargs: Any) -> tools.ToolResult:
@@ -120,6 +154,14 @@ async def run_tool(deps: Deps, name: str, func: Callable[..., tools.ToolResult],
             result = tools.error("internal_error", TOOL_TIMEOUT_ERROR)
     deps.emit("tool", {"name": name, "ok": "error" not in result,
                        "error": result.get("error")})
+    # Outage path: count infrastructure failures in a row. A business error (not_eligible,
+    # identity_required, ...) is a working tool and resets the count.
+    if result.get("error") == "internal_error":
+        deps.infra_failures += 1
+        if deps.infra_failures >= s.outage_after_failures:
+            raise ToolOutage(name, deps.infra_failures)
+    else:
+        deps.infra_failures = 0
     return result
 
 
@@ -258,7 +300,8 @@ class TurnResult:
     input_tokens: int = 0
     output_tokens: int = 0
     requests: int = 0
-    # None, "tool_call_cap", "request_limit", "budget", "model_error" or "input_blocked"
+    # None, "tool_call_cap", "request_limit", "budget", "model_error", "input_blocked"
+    # or "tool_outage"
     stopped_reason: str | None = None
     latency_s: float = 0.0  # wall time of the turn (measurement only, not business logic)
     guardrails: list[dict[str, Any]] = field(default_factory=list)
@@ -417,6 +460,7 @@ class ChatSession:
             return TurnResult(reply=self.state.replies_by_message_id[message_id], replayed=True)
         self.deps.guard_events = []
         self.deps.turn_notes = []
+        self.deps.infra_failures = 0
         events: list[GuardEvent] = []
 
         if self.settings.guard_input:
@@ -488,7 +532,15 @@ class ChatSession:
             except (UsageLimitExceeded, UnexpectedModelBehavior, ModelAPIError) as exc:
                 # ModelAPIError reaches here only after retries and the fallback model
                 # have failed too: hand off instead of failing the request.
+                outage = find_outage(exc)
+                if outage is not None:
+                    return self._outage_turn(text, outage, run_messages, started)
                 return self._stopped_turn(text, exc, run_messages, started)
+            except Exception as exc:  # noqa: BLE001 - only the outage is handled here
+                outage = find_outage(exc)
+                if outage is None:
+                    raise
+                return self._outage_turn(text, outage, run_messages, started)
         new = result.new_messages()
         self.history = list(result.all_messages())
         usage = result.usage
@@ -535,6 +587,62 @@ class ChatSession:
         made.append(ToolCallRecord("handoff_to_human", {"reason": "unresolved"}, handoff))
         return TurnResult(reply=FALLBACK_REPLY, stopped_reason=reason, tool_calls=made,
                           latency_s=time.perf_counter() - started)
+
+    def _outage_turn(self, text: str, outage: ToolOutage, run_messages: list[ModelMessage],
+                     started: float) -> TurnResult:
+        """Tools keep failing: stop calling them, tell the customer honestly, and make sure a
+        person hears about it.
+
+        The ticket goes the shortest way: straight into the handoffs table, without the tool
+        layer that is failing. If that fails too (the database is the problem), it is
+        appended to the outage queue file. One ticket per conversation, however long the
+        outage lasts. The reply promises a follow-up only if a ticket was recorded.
+        """
+        log.warning("outage path: %s", outage)
+        made = extract_tool_calls(run_messages[len(self.history):])
+        if made and made[-1].result is None:  # the call that raised has no result message
+            made[-1].result = tools.error("internal_error", "tool failed (outage)")
+        reply = OUTAGE_REPLY
+        if self.state.outage_ticket is None:
+            summary = mask_text(
+                f"System outage: {outage.failures} tool calls failed in a row (last: "
+                f"{outage.tool_name}). The customer could not be helped. Last customer "
+                f"message: {text[:300]!r}")
+            order_id = next((str(c.args["order_id"]).strip().upper() for c in reversed(made)
+                             if re.fullmatch(tools.ORDER_ID_PATTERN,
+                                             str(c.args.get("order_id", "")).strip().upper())),
+                            None)
+            ticket = self._record_outage_ticket(summary, order_id)
+            if ticket is None:
+                reply = OUTAGE_NO_TICKET_REPLY
+            else:
+                self.state.outage_ticket = ticket["handoff_id"]
+                made.append(ToolCallRecord("handoff_to_human", {"reason": "unresolved"},
+                                           ticket))
+        self.history = [*self.history, ModelRequest(parts=[UserPromptPart(text)]),
+                        ModelResponse(parts=[TextPart(reply)])]
+        return TurnResult(reply=reply, stopped_reason="tool_outage", tool_calls=made,
+                          latency_s=time.perf_counter() - started)
+
+    def _record_outage_ticket(self, summary: str, order_id: str | None
+                              ) -> dict[str, Any] | None:
+        """Write the outage ticket: database first, then the queue file. None if both fail."""
+        try:
+            return tools.system_handoff(self.deps, reason="unresolved", summary=summary,
+                                        order_id=order_id)
+        except Exception:  # noqa: BLE001 - fall through to the file
+            log.exception("outage ticket: database write failed, using the queue file")
+        path = self.settings.outage_queue_path
+        entry = {"conversation_id": self.conversation_id, "created_at": self.deps.now_iso(),
+                 "reason": "unresolved", "order_id": order_id, "summary": summary}
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError:
+            log.exception("outage ticket: queue file write failed too")
+            return None
+        return {"handoff_id": f"queued-{self.conversation_id}", "status": "queued"}
 
     def _add_totals(self, turn: TurnResult) -> None:
         t = self.state.totals

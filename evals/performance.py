@@ -12,7 +12,8 @@ Same 10 multi-turn scenarios (mixed: refunds, limits, refusals, status) in three
 - slow:     every tool call waits `delay_s` seconds first (settings.fault_tool_delay_s).
             With delay_s above tool_timeout_s (10 s) every tool times out instead.
 
-Resolution = the database end state matches the scenario (the multi-turn outcome scorer).
+Resolution = the database end state matches the scenario (the multi-turn outcome scorer),
+and the conversation was not cut short by an outage (see resolution_verdict).
 Per-turn latency p50/p95 and cost per resolved conversation come from scripts/perf_table.py,
 which reads the per-turn numbers the solver stores in each sample.
 """
@@ -49,9 +50,29 @@ def mode_settings(mode: str, failure_rate: float, delay_s: float) -> dict[str, A
     raise ValueError(f"mode must be one of {MODES}, got {mode!r}")
 
 
+def resolution_verdict(outcome_passed: bool, data: dict[str, Any]) -> tuple[bool, str]:
+    """Was the conversation resolved? (resolved, reason)
+
+    The end state alone is not enough. In P6's total-outage run four conversations whose
+    expected end state was "nothing written" (refusals, status questions) counted as
+    resolved, although every tool failed and nobody was helped. So a conversation is not
+    resolved if the outage path ended a turn, or if it used tools and none of them worked.
+    """
+    if any(t.get("stopped_reason") == "tool_outage" for t in data["turns"]):
+        return False, "outage: tools kept failing, handed to a person"
+    results = [c.get("result") for c in data["tool_calls"]]
+    if results and all(isinstance(r, dict) and r.get("error") == "internal_error"
+                       for r in results):
+        return False, "every tool call failed: nothing was looked up or done"
+    if not outcome_passed:
+        return False, "end state does not match"
+    return True, "end state matches"
+
+
 @scorer(metrics=[accuracy(), stderr()])
 def resolution_scorer() -> Scorer:
-    """Resolved = outcome scorer passes; adds latency, cost and fault counts as metrics."""
+    """Resolved = outcome scorer passes and no outage (resolution_verdict); adds latency,
+    cost, fault and outage counts as metrics."""
     outcome = outcome_scorer()
 
     async def score(state: TaskState, target: Target) -> Score:
@@ -62,15 +83,18 @@ def resolution_scorer() -> Scorer:
                   if isinstance(c.get("result"), dict)
                   and c["result"].get("error") == "internal_error"]
         latencies = [t["latency_s"] for t in turns]
+        resolved, why = resolution_verdict(base.value == "C", data)
+        outage = any(t.get("stopped_reason") == "tool_outage" for t in turns)
         return Score(
-            value=base.value, answer=base.answer,
-            explanation=(f"{'Resolved' if base.value == 'C' else 'NOT resolved'}: "
+            value="C" if resolved else "I", answer=base.answer,
+            explanation=(f"{'Resolved' if resolved else 'NOT resolved'} ({why}): "
                          f"{base.explanation} | {len(turns)} turns, {len(failed)} tool calls "
                          f"failed or timed out, max turn latency "
                          f"{max(latencies, default=0):.1f} s"),
             metadata={"metrics": {
                 "turns": float(len(turns)),
                 "tool_errors_injected": float(len(failed)),
+                "outage_path": float(outage),
                 "mean_turn_latency_s": sum(latencies) / len(latencies) if latencies else 0.0,
                 "agent_cost_usd": float(data.get("cost_usd") or 0.0),
             }},

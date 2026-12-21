@@ -37,6 +37,8 @@ class Deps:
     on_event: Callable[[str, dict[str, Any]], None] | None = None
     turn_notes: list[str] = field(default_factory=list)
     rng: random.Random = field(default=None)  # type: ignore[assignment]  # fault injection
+    # Tool failures in a row this turn (timeouts, internal errors); see the outage path.
+    infra_failures: int = 0
     # (event loop, lock): tool calls of one conversation run one at a time (see tool_lock).
     _tool_lock: tuple[Any, Any] | None = field(default=None, repr=False)
 

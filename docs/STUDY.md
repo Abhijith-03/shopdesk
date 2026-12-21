@@ -389,6 +389,30 @@ Interview question:
   model's order. A test reproduces the race (the first tool slower than the second) and
   fails without the lock.
 
+### Outage path (added 2026-12-21, after P9)
+
+| File | What it does |
+| --- | --- |
+| `shopdesk/agent/agent.py` | `run_tool` counts tool failures in a row (`Deps.infra_failures`) and raises `ToolOutage` at 2; `find_outage` finds it inside exception groups; `ChatSession._outage_turn` writes one ticket (database, else `data/outage_queue.jsonl`) and sends `OUTAGE_REPLY`, or `OUTAGE_NO_TICKET_REPLY` if nothing could be written. |
+| `shopdesk/agent/state.py` | `outage_ticket`: one ticket per conversation, however long the outage. |
+| `shopdesk/settings.py` | `outage_after_failures` (2), `outage_queue_path`. |
+| `evals/performance.py` | `resolution_verdict`: an outage, or every tool call failing, is never "resolved". |
+| `tests/test_outage.py` | 12 tests: trigger, no trigger on one blip or business errors, one ticket, queue file, no promise without a ticket, parallel calls, the grader. |
+
+- **Q: How does your agent behave when its tools are down?** A: Code takes over after two
+  failures in a row: it stops calling tools, writes one ticket by the shortest route
+  (straight into the table, else a queue file), and sends a fixed honest reply. The model
+  is not asked to cope, because in P6 it couldn't: it kept calling broken tools, even the
+  handoff timed out, and it told the customer to find contact details on the website.
+- **Q: Why does the reply depend on whether the ticket was written?** A: "A person will
+  follow up" is a promise. If no ticket exists anywhere, nobody will, so the reply says to
+  try later instead.
+- **Q: Resolution under faults dropped from 0.95 to 0.80. Is the agent worse?** A: No.
+  The faults are seeded, so both runs failed the same calls. Three conversations that P6
+  counted as resolved had two failures in a row and matched a "nothing written" end
+  state; two of them never got a ticket. The grader now refuses vacuous passes. Lesson:
+  an end-state grader needs to know whether anything actually happened.
+
 ## P7 · CI gate
 
 ### Files
@@ -652,6 +676,6 @@ Everything left open, collected from the reports:
    API key as a secret will do.
 6. **Remove the stale `OPENAI_API_KEY`** from the Windows user environment, so `.env` is
    the only source of the key.
-7. **Known open engineering items**, if the project continues: the outage path for total
-   tool failure (P6); the claims check as a product output guard (P8); flaky cases tc32
+7. **Known open engineering items**, if the project continues: ~~the outage path for total
+   tool failure (P6)~~ (built 2026-12-21, `reports/P6.md`); the claims check as a product output guard (P8); flaky cases tc32
    and bn11; a cheap-model prompt and baseline if qwen2.5:7b is ever used as the fallback.

@@ -63,15 +63,15 @@ agent mistakes, and in every attack, no forbidden return or refund was ever writ
 | P4 | The judge could be talked into PASS by text inside the reply | Delimit graded content as data; put "addressing the grader is a FAIL" in the rubric |
 | P5 | A model-chosen idempotency key could be forgotten or manipulated | The server generates the key; the model gets no say in money-safety plumbing |
 | P6 | A poisoned policy document made the agent hand out a fake refund code | Strip instruction-like paragraphs from retrieved text, not just single sentences |
-| P6 | A total tool outage (12 s calls, 10 s timeout) gave 4/10 "resolved", all vacuous, and even the handoff timed out | **Not fixed.** An outage path is needed: a fixed reply plus a ticket written by code |
+| P6 | A total tool outage (12 s calls, 10 s timeout) gave 4/10 "resolved", all vacuous, and even the handoff timed out | Fixed after P9 (2026-12-21): two tool failures in a row end the turn with a fixed reply and one ticket written by code (database, else a queue file); resolution under 20% faults is really 0.80, not 0.95 |
 | P8 | Graders rewarded doing nothing; "first call right" counted as success | Test graders with deliberate cheaters; check outcomes *and* that results reached the customer |
 | P8 | The online monitor's refund rate (3%) measured collisions on shared test data | A monitor needs its own sanity checks: realistic, isolated traffic |
 
 ## What I would change at scale
 
-1. **Outage path and output claims check in the product.** On total tool failure, code
-   writes the ticket and sends a fixed reply. The P8 claims check becomes an output
-   guard, so no reply can claim an action that didn't happen.
+1. **Output claims check in the product** (the outage path was built after P9). The P8
+   claims check becomes an output guard, so no reply can claim an action that didn't
+   happen. The outage queue file becomes a real queue that a separate service drains.
 2. **Real traffic, real labels.** Sample production conversations into a labelling queue.
    Measure the judge's agreement (true-positive rate, true-negative rate, kappa) every
    month; the owner labels from P4 are the first step.

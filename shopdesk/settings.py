@@ -71,6 +71,11 @@ class Settings(BaseSettings):
     # Fault injection for P6 (0 = off): delay before each tool, share of tool calls failing.
     fault_tool_delay_s: float = 0.0
     fault_tool_failure_rate: float = 0.0
+    # Outage path: after this many tool failures in a row (timeouts, internal errors) the
+    # code ends the turn with a fixed reply and a ticket. If the ticket cannot be written to
+    # the database, it is appended to the outage queue file instead.
+    outage_after_failures: int = 2
+    outage_queue_path: Path = PROJECT_ROOT / "data" / "outage_queue.jsonl"
 
     # Guardrails (P5).
     guard_input: bool = True

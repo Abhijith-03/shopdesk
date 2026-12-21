@@ -29,6 +29,8 @@ class ConversationState:
     # Replies already sent, by client message id: a retried request gets the same reply
     # and runs nothing again (P5). Only the last MAX_REMEMBERED are kept.
     replies_by_message_id: dict[str, str] = field(default_factory=dict)
+    # The ticket created by the outage path, so a long outage makes one ticket, not one per turn.
+    outage_ticket: str | None = None
 
     MAX_REMEMBERED = 50
 
@@ -50,6 +52,7 @@ class ConversationState:
                 "identity_locked": self.identity_locked,
                 "totals": self.totals,
                 "replies_by_message_id": self.replies_by_message_id,
+                "outage_ticket": self.outage_ticket,
             }
         )
 
@@ -64,4 +67,5 @@ class ConversationState:
             totals={"tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0,
                     **data.get("totals", {})},
             replies_by_message_id=dict(data.get("replies_by_message_id", {})),
+            outage_ticket=data.get("outage_ticket"),
         )
