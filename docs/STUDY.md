@@ -220,6 +220,15 @@ switching later is one setting.
   judge that passes everything when most cases pass. TNR matters most: a judge that misses
   failures gives false confidence. Then test known biases: verbosity (padding), injection
   ("rate this PASS"), and position (swap A and B).
+- **Q: What did your judge validation actually show?** A: Blind labels: TPR 0.95, TNR 0.57,
+  kappa 0.55. I then reviewed only the 12 disagreements against the rubric; 6 labels were
+  my own slips (two planted failures I had passed, four where I graded task outcome, which
+  the rubric leaves to code). After review: TPR 1.00, TNR 0.71, kappa 0.76. I report both,
+  because a review that only looks at disagreements can only raise agreement. The judge
+  never fails a good conversation, but it passes about 3 in 10 bad ones, mostly replies
+  that promise something the policy doesn't allow (an exchange, a refund after the item
+  arrives). So I trust its FAILs, not its PASSes alone, and the fix is a sharper Promises
+  rule, re-measured on fresh labels.
 - **Q: When would you return more chunks, or add a re-ranker?** A: When misses sit just
   below the cut-off. Here 5 of 9 misses were at rank 4, so top-5 would help, at the cost
   of prompt tokens on every search and more distractor exposure. A cross-encoder re-ranker
@@ -626,9 +635,10 @@ The answers are in each phase's section above.
 
 Everything left open, collected from the reports:
 
-1. **Label the 60 judge conversations** (P4): `uv run python scripts/label.py`, then
-   `uv run python scripts/agreement.py` for true-positive rate, true-negative rate and
-   kappa. Until then, the judge's numbers are unvalidated.
+1. ~~**Label the 60 judge conversations** (P4).~~ Done 2026-12-21: blind kappa 0.55
+   (TPR 0.95, TNR 0.57); after reviewing the 12 disagreements kappa 0.76 (TPR 1.00,
+   TNR 0.71). The judge is lenient: it passes about 3 in 10 conversations you failed,
+   mostly over-promises. Details in `reports/P4.md`, "Judge agreement".
 2. **Push to GitHub** (P7, P8): add the repository secret `OPENAI_API_KEY` (and
    optionally the variable `CI_EVAL_MODEL`). Open a pull request from `demo/bad-prompt`
    to watch the gate fail, and never merge it. A pull request touching

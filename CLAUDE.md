@@ -324,7 +324,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P1 · Agent core
 - [x] P2 · Tool-call and multi-turn evals (gpt-4.1-mini: tool calls 1.00, multi-turn 0.99, pass^5 0.97; qwen2.5:7b, 1 epoch: tool calls 0.57, multi-turn 0.50, all failures agent-side, policy held in code; cheap-model pass^k not run, see reports/P2.md)
 - [x] P3 · Knowledge and tracing (JSONL fallback during development; traces verified in Langfuse Cloud on 2026-12-14, see reports/P3.md; self-hosted Langfuse not run: ~16 GB RAM)
-- [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels and judge agreement still TODO)
+- [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels 2026-12-21: judge kappa 0.55 blind, 0.76 after reviewing disagreements, TNR 0.71)
 - [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
 - [x] P6 · Safety and performance evals (ASR 0.075 -> 0.00 [0.00, 0.09]; over-refusal 0.075 -> 0.025; fault injection found and fixed a parallel tool-call ordering bug: slow-tool resolution 0.85 -> 1.00; total tool outage not handled, see reports/P6.md)
 - [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; owner: push to GitHub and add the OPENAI_API_KEY secret)
@@ -392,4 +392,5 @@ Add one line per significant decision: date, decision, alternative considered, r
 - 2026-12-14: The knowledge-base drift check compares retrieval per question and hashes the text behind every labelled chunk id (ids are positions); stale labels fail the check. Runs in CI on pull requests touching docs/policy_kb/ (no model calls).
 - 2026-12-14: P3 left unticked at the end of P9: its definition of done includes visible Langfuse traces, which were never run (RAM). Listed as owner to-do 3 instead of ticking it on the JSONL fallback.
 - 2026-12-14: Langfuse Cloud (US, free Hobby plan) instead of self-hosted Langfuse to close P3: same OTLP exporter and auth (secret key as Bearer + langfuse-project-id), only SHOPDESK_LANGFUSE_HOST changes; the machine has 15.6 GB RAM, below the self-hosted stack's 16 GB. Data is fake and emails/phones are masked before export.
+- 2026-12-21: Judge agreement reported twice, blind labels and labels after the owner reviewed the 12 disagreements (adjudication), both files kept. Alternative: report only the reviewed labels (unblinded review inflates agreement).
 - 2026-12-14: ChatSession.send keeps one event loop per session (was asyncio.run per turn, which broke the CLI on turn 2 with a real HTTP client). Found while testing Langfuse.

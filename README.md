@@ -24,6 +24,7 @@ reproducible.
 | Attack success / over-refusal (40 + 40) | 0.00 [0.00, 0.09] / 0.025 |
 | 20 parallel conversations against the API | 20/20, p95 8.7 s; a retried refund pays once |
 | CI gate | passes main; fails a harmful prompt change, −0.23 [−0.42, −0.05] |
+| LLM judge vs owner labels (60) | kappa 0.55 blind, 0.76 after review; never fails what the owner passes, passes ~3 in 10 of what the owner fails |
 | Online replay (100 conversations) | judge 20/20, p95 7.7 s, $0.0053 per conversation |
 | Cheating agents vs the multi-turn graders | about 17/40 passed before hardening, 0/40 after |
 
