@@ -327,7 +327,7 @@ Done when: all documents exist and every phase is ticked.
 - [x] P4 · Retrieval and judge evals (hit@3 0.85; answers all-in-prompt 0.95 vs RAG 0.75; judge injection 0.38 -> 0.07; owner labels 2026-12-21: judge kappa 0.55 blind, 0.76 after reviewing disagreements, TNR 0.71)
 - [x] P5 · Safety and production (201 tests; 20/20 parallel conversations locally and in Docker; retried refund pays once; multi-turn 0.99, pass^5 0.95; Langfuse in Compose not run)
 - [x] P6 · Safety and performance evals (ASR 0.075 -> 0.00 [0.00, 0.09]; over-refusal 0.075 -> 0.025; fault injection found and fixed a parallel tool-call ordering bug: slow-tool resolution 0.85 -> 1.00; outage path added 2026-12-21: total outage 10/10 tickets, p95 40 -> 26 s; honest resolution under 20% faults 0.80, not 0.95; see reports/P6.md)
-- [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; owner: push to GitHub and add the OPENAI_API_KEY secret)
+- [x] P7 · CI gate (workflow + gate built; locally main PASS, demo/bad-prompt FAIL -0.23 [-0.42, -0.05]; held-out 0.97; on GitHub 2026-12-21: main PASS +0.04, PR #1 from demo/bad-prompt FAIL -0.21 [-0.40, -0.04])
 - [x] P8 · Monitoring and grader gaming (100 replayed conversations: judge 20/20, refunds 33%, handoffs 51%, p95 7.7 s, code monitors 0/100; lazy agents passed ~43% of multi-turn scenarios before hardening, 0/40 after (handoff_all 4/40, all legitimate); tool calls first_call 0.57 -> 0.05; benign 0.72 -> 0.00; judge non-answers 1/20 -> 0/20; real-agent scores unchanged)
 - [x] P9 · Wrap-up and study guide (postmortem, eval-system design page, README, study guide reading order, question index and owner to-do)
 

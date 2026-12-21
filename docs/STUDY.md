@@ -663,10 +663,10 @@ Everything left open, collected from the reports:
    (TPR 0.95, TNR 0.57); after reviewing the 12 disagreements kappa 0.76 (TPR 1.00,
    TNR 0.71). The judge is lenient: it passes about 3 in 10 conversations you failed,
    mostly over-promises. Details in `reports/P4.md`, "Judge agreement".
-2. **Push to GitHub** (P7, P8): add the repository secret `OPENAI_API_KEY` (and
-   optionally the variable `CI_EVAL_MODEL`). Open a pull request from `demo/bad-prompt`
-   to watch the gate fail, and never merge it. A pull request touching
-   `docs/policy_kb/` shows the drift workflow.
+2. ~~**Push to GitHub** (P7, P8).~~ Done 2026-12-21: main passes the gate on GitHub
+   (+0.04 [+0.00, +0.11]); pull request #1 from `demo/bad-prompt` fails it (−0.21
+   [−0.40, −0.04], 4 regression cases broken). Never merge #1. Optional: a pull request
+   touching `docs/policy_kb/` shows the drift workflow.
 3. **Langfuse: done in Langfuse Cloud** (2026-12-14; P3 ticked). Left: delete the key
    pair that was pasted into chat and put a new one in `.env` yourself. Self-hosted
    Langfuse in Compose (needs about 16 GB RAM) is optional: `infra/langfuse/README.md`.
